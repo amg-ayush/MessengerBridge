@@ -39,7 +39,7 @@ public static class BridgeApplication
         {
             if (args is not ([] or [_checkMode or _statusMode or _retryFailedMode]))
             {
-                Console.Error.WriteLine($"Usage: MessengerBridge [{_checkMode} | {_statusMode} | {_retryFailedMode}]");
+                Console.Error.WriteLine($"Использование: MessengerBridge [{_checkMode} | {_statusMode} | {_retryFailedMode}]");
 
                 return _exitUsageError;
             }
@@ -58,7 +58,7 @@ public static class BridgeApplication
             Console.Error.WriteLine((ex is InvalidOperationException) ? ex.Message : SafeError.Describe(ex));
             if (ex is IOException)
             {
-                Console.Error.WriteLine("Check the data path and that another bridge instance isn't running.");
+                Console.Error.WriteLine("Проверьте путь к базе данных и убедитесь, что другой экземпляр моста не запущен.");
             }
 
             return _exitFailure;
@@ -85,7 +85,7 @@ public static class BridgeApplication
         if (mode == _retryFailedMode)
         {
             int count = await store.RetryFailed(options.Telegram.ChatId, options.Max.ChatId);
-            Console.WriteLine($"Requeued {count} failed message part(s) using current ChatId settings.");
+            Console.WriteLine($"Частей сообщений возвращено в очередь с текущими идентификаторами чатов: {count}.");
 
             return _exitSuccess;
         }
@@ -97,8 +97,8 @@ public static class BridgeApplication
             return _exitSuccess;
         }
 
-        Console.WriteLine("MessengerBridge: Telegram <-> MAX. Stop with Ctrl+C.");
-        Console.WriteLine($"Database: {options.DatabasePath}");
+        Console.WriteLine("MessengerBridge: Telegram <-> MAX. Для остановки нажмите Ctrl+C.");
+        Console.WriteLine($"Файл базы данных: {options.DatabasePath}");
         await host.RunAsync();
 
         return Environment.ExitCode;
@@ -108,9 +108,9 @@ public static class BridgeApplication
     {
         using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(ApiTransport.RequestTimeoutSeconds));
         await services.GetRequiredService<TelegramClient>().Verify(timeout.Token);
-        Console.WriteLine("Telegram: OK (bot, group, administrator, no Webhook).");
+        Console.WriteLine("Telegram: проверка пройдена. Подключение, группа и права бота в порядке, активных вебхуков нет.");
         await services.GetRequiredService<MaxClient>().Verify(timeout.Token);
-        Console.WriteLine("MAX: OK (TLS, bot, group, administrator, no Webhook).");
+        Console.WriteLine("MAX: проверка пройдена. TLS, группа и права бота в порядке, активных вебхуков нет.");
     }
 
     private static async Task ShowStatus(BridgeStore store)
@@ -123,7 +123,7 @@ public static class BridgeApplication
 
         if (status.Count == 0)
         {
-            Console.WriteLine("Queue is empty; no cursors saved yet.");
+            Console.WriteLine("Очередь пуста. Курсоры ещё не сохранены.");
         }
     }
 }

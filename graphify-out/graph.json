@@ -2279,7 +2279,7 @@
             "receiver_type": "SqliteConnection",
             "lang": "csharp",
             "arity": 0,
-            "line": "L534",
+            "line": "L542",
             "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
           },
           {
@@ -2287,14 +2287,14 @@
             "receiver_type": "SemaphoreSlim",
             "lang": "csharp",
             "arity": 0,
-            "line": "L535",
+            "line": "L543",
             "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
           }
         ]
       },
       "norm_label": "bridgestore.dispose()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L532"
+      "source_location": "L540"
     },
     {
       "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
@@ -2499,7 +2499,7 @@
             "receiver_type": "List",
             "lang": "csharp",
             "arity": 1,
-            "line": "L504",
+            "line": "L512",
             "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
           }
         ]
@@ -2631,7 +2631,7 @@
             "receiver_type": "SemaphoreSlim",
             "lang": "csharp",
             "arity": 1,
-            "line": "L547",
+            "line": "L555",
             "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
           },
           {
@@ -2639,14 +2639,14 @@
             "receiver_type": "SemaphoreSlim",
             "lang": "csharp",
             "arity": 0,
-            "line": "L554",
+            "line": "L562",
             "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
           }
         ]
       },
       "norm_label": "bridgestore.locked()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L545"
+      "source_location": "L553"
     },
     {
       "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
@@ -7365,7 +7365,7 @@
       "node_kind": "heading",
       "norm_label": "документация api",
       "source_file": "README.md",
-      "source_location": "L283"
+      "source_location": "L284"
     },
     {
       "id": "readme_настройки_и_секреты",
@@ -7377,7 +7377,7 @@
       "node_kind": "heading",
       "norm_label": "настроики и секреты",
       "source_file": "README.md",
-      "source_location": "L58"
+      "source_location": "L59"
     },
     {
       "id": "readme_опросы",
@@ -7389,7 +7389,7 @@
       "node_kind": "heading",
       "norm_label": "опросы",
       "source_file": "README.md",
-      "source_location": "L230"
+      "source_location": "L231"
     },
     {
       "id": "readme_очередь_и_восстановление",
@@ -7401,7 +7401,7 @@
       "node_kind": "heading",
       "norm_label": "очередь и восстановление",
       "source_file": "README.md",
-      "source_location": "L134"
+      "source_location": "L135"
     },
     {
       "id": "readme_первый_запуск_и_курсоры",
@@ -7413,7 +7413,7 @@
       "node_kind": "heading",
       "norm_label": "первыи запуск и курсоры",
       "source_file": "README.md",
-      "source_location": "L117"
+      "source_location": "L118"
     },
     {
       "id": "readme_перенос_на_другой_компьютер_или_сервер",
@@ -7425,7 +7425,7 @@
       "node_kind": "heading",
       "norm_label": "перенос на другои компьютер или сервер",
       "source_file": "README.md",
-      "source_location": "L259"
+      "source_location": "L260"
     },
     {
       "id": "readme_поддерживаемые_сообщения_и_вложения",
@@ -7437,7 +7437,7 @@
       "node_kind": "heading",
       "norm_label": "поддерживаемые сообщения и вложения",
       "source_file": "README.md",
-      "source_location": "L199"
+      "source_location": "L200"
     },
     {
       "id": "readme_проверки_и_сборка",
@@ -7449,7 +7449,7 @@
       "node_kind": "heading",
       "norm_label": "проверки и сборка",
       "source_file": "README.md",
-      "source_location": "L246"
+      "source_location": "L247"
     },
     {
       "id": "readme_сертификат_max",
@@ -7461,7 +7461,7 @@
       "node_kind": "heading",
       "norm_label": "сертификат max",
       "source_file": "README.md",
-      "source_location": "L100"
+      "source_location": "L101"
     },
     {
       "id": "readme_структура_решения",
@@ -7473,7 +7473,7 @@
       "node_kind": "heading",
       "norm_label": "структура решения",
       "source_file": "README.md",
-      "source_location": "L269"
+      "source_location": "L270"
     },
     {
       "id": "validation",
@@ -14725,7 +14725,7 @@
         "ref_token": "CancellationToken"
       },
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L545",
+      "source_location": "L553",
       "weight": 1.0
     },
     {
@@ -14965,7 +14965,7 @@
         "ref_token": "Func"
       },
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L545",
+      "source_location": "L553",
       "weight": 1.0
     },
     {
@@ -16887,7 +16887,7 @@
         "ref_token": "Task"
       },
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L545",
+      "source_location": "L553",
       "weight": 1.0
     },
     {
@@ -17675,7 +17675,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0
     },
     {
@@ -17686,7 +17686,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L117",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -17697,7 +17697,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L134",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -17719,7 +17719,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L199",
+      "source_location": "L200",
       "weight": 1.0
     },
     {
@@ -17730,7 +17730,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L230",
+      "source_location": "L231",
       "weight": 1.0
     },
     {
@@ -17741,7 +17741,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L246",
+      "source_location": "L247",
       "weight": 1.0
     },
     {
@@ -17752,7 +17752,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L259",
+      "source_location": "L260",
       "weight": 1.0
     },
     {
@@ -17763,7 +17763,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L269",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -17774,7 +17774,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L283",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
@@ -17785,7 +17785,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -19761,7 +19761,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L532",
+      "source_location": "L540",
       "weight": 1.0
     },
     {
@@ -19772,7 +19772,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L545",
+      "source_location": "L553",
       "weight": 1.0
     },
     {
@@ -22443,5 +22443,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "fd28931549dc95b832d8eb25ee6f77c8a4ee7046"
+  "built_at_commit": "7f2aab854de7e1aa339d7bed43ee68d6ce090eb2"
 }

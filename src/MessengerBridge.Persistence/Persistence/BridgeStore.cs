@@ -501,7 +501,15 @@ public sealed class BridgeStore : IDisposable
         {
             while (reader.Read())
             {
-                lines.Add($"{reader.GetString(0)} -> {((reader.GetString(0) == "Telegram") ? "MAX" : "Telegram")}: {reader.GetString(1)}={reader.GetInt64(2)}");
+                string status = reader.GetString(1);
+                string label = status switch
+                {
+                    "pending" => "ожидают отправки",
+                    "sent" => "доставлено",
+                    "failed" => "ошибки отправки",
+                    _ => $"неизвестное состояние ({status})"
+                };
+                lines.Add($"{reader.GetString(0)} -> {((reader.GetString(0) == "Telegram") ? "MAX" : "Telegram")}: {label} = {reader.GetInt64(2)}");
             }
         }
 
@@ -510,7 +518,7 @@ public sealed class BridgeStore : IDisposable
         {
             while (reader.Read())
             {
-                lines.Add($"{reader.GetString(0)} -> {((reader.GetString(0) == "Telegram") ? "MAX" : "Telegram")}: links={reader.GetInt64(1)}");
+                lines.Add($"{reader.GetString(0)} -> {((reader.GetString(0) == "Telegram") ? "MAX" : "Telegram")}: связи сообщений = {reader.GetInt64(1)}");
             }
         }
 
@@ -519,7 +527,7 @@ public sealed class BridgeStore : IDisposable
         {
             while (reader.Read())
             {
-                lines.Add($"{reader.GetString(0)} cursor={reader.GetInt64(1)}");
+                lines.Add($"{reader.GetString(0)}: курсор = {reader.GetInt64(1)}");
             }
         }
 

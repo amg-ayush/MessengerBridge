@@ -515,10 +515,10 @@ public sealed class BridgeTests : IDisposable
         Assert.Equal("🎃 Глеб из Телеграм\n\nОжидает", remainingPending.Text);
 
         IReadOnlyList<string> status = await store.GetStatus();
-        Assert.Contains("Telegram -> MAX: links=3", status);
-        Assert.Contains("Telegram -> MAX: failed=1", status);
-        Assert.Contains("Telegram -> MAX: pending=1", status);
-        Assert.DoesNotContain(status, s => s.Contains("sent=", StringComparison.Ordinal));
+        Assert.Contains("Telegram -> MAX: связи сообщений = 3", status);
+        Assert.Contains("Telegram -> MAX: ошибки отправки = 1", status);
+        Assert.Contains("Telegram -> MAX: ожидают отправки = 1", status);
+        Assert.DoesNotContain(status, s => s.Contains("доставлено =", StringComparison.Ordinal));
     }
 
     /// <summary>
