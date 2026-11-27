@@ -5,7 +5,7 @@ namespace MessengerBridge.Clients;
 /// <summary>
 /// Вспомогательные операции чтения текстовых полей и данных автора из JSON API.
 /// </summary>
-internal static class JsonFields
+public static class JsonFields
 {
     /// <summary>
     /// Читает строковое поле JSON-объекта без преобразования других типов.

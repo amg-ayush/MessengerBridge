@@ -4,7 +4,7 @@ namespace MessengerBridge.Tests;
 /// Подменяет HTTP-транспорт в тестах, передавая запросы заданному обработчику.
 /// </summary>
 /// <param name="send">Обработчик, проверяющий запрос и формирующий тестовый ответ.</param>
-internal sealed class FakeHandler(Func<HttpRequestMessage, Task<HttpResponseMessage>> send) : HttpMessageHandler
+public sealed class FakeHandler(Func<HttpRequestMessage, Task<HttpResponseMessage>> send) : HttpMessageHandler
 {
     /// <summary>
     /// Передаёт запрос тестовому обработчику без обращения к сети.
