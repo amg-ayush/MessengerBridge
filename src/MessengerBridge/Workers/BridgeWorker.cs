@@ -29,7 +29,8 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 ReceiveAsync(telegram, options.Max.ChatId, stoppingToken),
                 ReceiveAsync(max, options.Telegram.ChatId, stoppingToken),
                 RelayAsync(Platform.Telegram, max, stoppingToken),
-                RelayAsync(Platform.Max, telegram, stoppingToken));
+                RelayAsync(Platform.Max, telegram, stoppingToken),
+                MaintainStoreAsync(stoppingToken));
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { }
         catch (Exception ex)
@@ -186,6 +187,39 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
         catch (Exception ex)
         {
             StopForConfiguration(destination.Platform, ex);
+        }
+    }
+
+    /// <summary>
+    /// Периодически удаляет устаревшие доставленные записи очереди и уплотняет SQLite при включённом RetentionDays.
+    /// </summary>
+    /// <param name="ct">Токен остановки сервиса.</param>
+    /// <returns>Задача обслуживания базы данных до отмены работы моста.</returns>
+    private async Task MaintainStoreAsync(CancellationToken ct)
+    {
+        if (options.RetentionDays is not { } retentionDays)
+        {
+            return;
+        }
+
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                int deleted = await store.CleanupAsync(retentionDays, ct: ct);
+                if (deleted > 0)
+                {
+                    logger.LogInformation("Database compacted: removed {Count} delivered queue part(s).", deleted);
+                }
+
+                await Task.Delay(TimeSpan.FromHours(6), ct);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
+            catch (Exception ex)
+            {
+                logger.LogWarning("Database cleanup failed: {Reason}.", SafeError.Describe(ex));
+                await Task.Delay(TimeSpan.FromHours(6), ct);
+            }
         }
     }
 }

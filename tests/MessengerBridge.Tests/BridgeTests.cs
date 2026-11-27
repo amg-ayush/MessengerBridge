@@ -372,11 +372,20 @@ public sealed class BridgeTests : IDisposable
         {
             Telegram = new EndpointOptions { ChatId = -1 },
             Max = new EndpointOptions { ChatId = -2, SendIntervalMilliseconds = 200 },
-            SendIntervalMilliseconds = 4500
+            SendIntervalMilliseconds = 4500,
+            RetentionDays = 0
         };
         legacy.Validate(requireTokens: false);
         Assert.Equal(4500, legacy.GetSendIntervalMilliseconds(Platform.Telegram));
         Assert.Equal(200, legacy.GetSendIntervalMilliseconds(Platform.Max));
+
+        BridgeOptions disabledRetention = new()
+        {
+            Telegram = new EndpointOptions { ChatId = -1 },
+            Max = new EndpointOptions { ChatId = -2 },
+            RetentionDays = null
+        };
+        disabledRetention.Validate(requireTokens: false);
 
         BridgeOptions lowTelegram = new()
         {
@@ -392,15 +401,13 @@ public sealed class BridgeTests : IDisposable
         };
         Assert.Throws<InvalidOperationException>(() => lowMax.Validate(requireTokens: false));
 
-        string appsettingsPath = Path.GetFullPath(
-            Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
-        IConfigurationRoot config = new ConfigurationBuilder()
-            .AddJsonFile(appsettingsPath, optional: false)
-            .Build();
-        BridgeOptions bound = config.GetSection("Bridge").Get<BridgeOptions>()!;
-        bound.Validate(requireTokens: false);
-        Assert.Equal(3100, bound.GetSendIntervalMilliseconds(Platform.Telegram));
-        Assert.Equal(300, bound.GetSendIntervalMilliseconds(Platform.Max));
+        BridgeOptions negativeRetention = new()
+        {
+            Telegram = new EndpointOptions { ChatId = -1 },
+            Max = new EndpointOptions { ChatId = -2 },
+            RetentionDays = -1
+        };
+        Assert.Throws<InvalidOperationException>(() => negativeRetention.Validate(requireTokens: false));
     }
 
     /// <summary>
@@ -441,6 +448,119 @@ public sealed class BridgeTests : IDisposable
     }
 
     /// <summary>
+    /// Проверяет очистку текста и вложений при доставке, удаление устаревших записей outbox и сохранность message_links и дедупликации.
+    /// </summary>
+    /// <returns>Задача проверки SQLite.</returns>
+    [Fact]
+    public async Task MarkSentClearsPayloadSavesLinksAndCleanupCompactsOutboxWithoutResending()
+    {
+        using BridgeStore store = new(Db);
+        string longText = new('A', 4000);
+        PollBatch oldBatch = new(10, [new("old-msg", -1, "Аня", longText)]);
+        PollBatch freshBatch = new(11, [new("fresh-msg", -1, "Борис", "Свежее")]);
+        PollBatch activeBatch = new(12, [new("failed-msg", -1, "Вера", "Сбой"), new("pending-msg", -1, "Глеб", "Ожидает")]);
+
+        Assert.Equal(2, await store.SaveBatchAsync(Platform.Telegram, -2, oldBatch));
+        Assert.Equal(1, await store.SaveBatchAsync(Platform.Telegram, -2, freshBatch));
+        Assert.Equal(2, await store.SaveBatchAsync(Platform.Telegram, -2, activeBatch));
+
+        OutboxItem part0 = (await store.GetNextAsync(Platform.Telegram))!;
+        await store.MarkSentAsync(part0.Id, "max-part-0");
+        OutboxItem part1 = (await store.GetNextAsync(Platform.Telegram))!;
+        await store.MarkSentAsync(part1.Id, "max-part-1");
+        OutboxItem freshItem = (await store.GetNextAsync(Platform.Telegram))!;
+        await store.MarkSentAsync(freshItem.Id, "max-fresh");
+        OutboxItem failedItem = (await store.GetNextAsync(Platform.Telegram))!;
+        await store.MarkErrorAsync(failedItem.Id, "Ошибка API: 400", TimeSpan.Zero, true);
+
+        Assert.Equal("max-part-0", await store.GetTargetMessageIdAsync(Platform.Telegram, -1, "old-msg"));
+        Assert.Equal(["max-part-0", "max-part-1"], await store.GetTargetMessageIdsAsync(Platform.Telegram, -1, "old-msg"));
+        Assert.Equal("old-msg", await store.GetSourceMessageIdAsync(Platform.Telegram, -2, "max-part-1"));
+
+        DateTimeOffset now = new(2026, 11, 27, 12, 0, 0, TimeSpan.Zero);
+        using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
+        {
+            connection.Open();
+            using SqliteCommand cmd = connection.CreateCommand();
+            cmd.CommandText = "SELECT text,attachment FROM outbox WHERE source_message_id='old-msg'";
+            using (SqliteDataReader reader = cmd.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    Assert.Equal("", reader.GetString(0));
+                    Assert.True(reader.IsDBNull(1));
+                }
+            }
+
+            cmd.CommandText = "UPDATE outbox SET sent_at=$old WHERE source_message_id='old-msg'; UPDATE outbox SET sent_at=$fresh WHERE source_message_id='fresh-msg';";
+            cmd.Parameters.AddWithValue("$old", now.AddDays(-31).UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss"));
+            cmd.Parameters.AddWithValue("$fresh", now.AddDays(-5).UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss"));
+            cmd.ExecuteNonQuery();
+        }
+
+        Assert.Equal(2, await store.CleanupAsync(30, now));
+        Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, oldBatch));
+        Assert.Equal(["max-part-0", "max-part-1"], await store.GetTargetMessageIdsAsync(Platform.Telegram, -1, "old-msg"));
+
+        Assert.Equal(1, await store.CleanupAsync(0, now));
+        Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, freshBatch));
+        Assert.Equal("fresh-msg", await store.GetSourceMessageIdAsync(Platform.Telegram, -2, "max-fresh"));
+
+        OutboxItem remainingPending = (await store.GetNextAsync(Platform.Telegram))!;
+        Assert.Equal("🎃 Глеб из Телеграм\n\nОжидает", remainingPending.Text);
+
+        IReadOnlyList<string> status = await store.GetStatusAsync();
+        Assert.Contains("Telegram -> MAX: links=3", status);
+        Assert.Contains("Telegram -> MAX: failed=1", status);
+        Assert.Contains("Telegram -> MAX: pending=1", status);
+        Assert.DoesNotContain(status, s => s.Contains("sent=", StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// Проверяет перенос прежних сопоставлений из outbox в message_links и очистку текста у ранее доставленных записей.
+    /// </summary>
+    /// <returns>Задача проверки миграции БД.</returns>
+    [Fact]
+    public async Task UpgradeMigratesSentIdsToMessageLinksAndScrubsLegacyPayload()
+    {
+        using (BridgeStore store = new(Db))
+        {
+            await store.SaveBatchAsync(Platform.Max, -1, new PollBatch(7, [new("mid.legacy", -2, "Иван", "Секретный текст")]));
+            OutboxItem item = (await store.GetNextAsync(Platform.Max))!;
+            await store.MarkSentAsync(item.Id, "tg-999");
+        }
+
+        using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
+        {
+            connection.Open();
+            using SqliteCommand cmd = connection.CreateCommand();
+            cmd.CommandText = """
+                DROP TABLE message_links;
+                UPDATE outbox SET text='Старый текст', attachment='{"Type":"image"}' WHERE source_message_id='mid.legacy';
+                """;
+            cmd.ExecuteNonQuery();
+        }
+
+        using (BridgeStore upgraded = new(Db))
+        {
+            Assert.Equal("tg-999", await upgraded.GetTargetMessageIdAsync(Platform.Max, -2, "mid.legacy"));
+            Assert.Equal("mid.legacy", await upgraded.GetSourceMessageIdAsync(Platform.Max, -1, "tg-999"));
+            Assert.Equal(0, await upgraded.CleanupAsync(30));
+        }
+
+        using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
+        {
+            connection.Open();
+            using SqliteCommand cmd = connection.CreateCommand();
+            cmd.CommandText = "SELECT text,attachment FROM outbox WHERE source_message_id='mid.legacy'";
+            using SqliteDataReader reader = cmd.ExecuteReader();
+            Assert.True(reader.Read());
+            Assert.Equal("", reader.GetString(0));
+            Assert.True(reader.IsDBNull(1));
+        }
+    }
+
+    /// <summary>
     /// Проверяет заголовок авторизации MAX, передачу marker и идентификатор отправленного сообщения.
     /// </summary>
     /// <returns>Задача выполнения проверки.</returns>
@@ -463,6 +583,28 @@ public sealed class BridgeTests : IDisposable
         Assert.Contains("marker=83040", requests[0]);
         Assert.Equal("mid.sent", await client.SendAsync(-80442349966802, "Пепси", default));
         Assert.Equal("/messages?chat_id=-80442349966802", requests[1]);
+    }
+
+    /// <summary>
+    /// Проверяет привязку appsettings.json, переопределение интервалов и отключение RetentionDays через конфигурацию.
+    /// </summary>
+    [Fact]
+    public void AppsettingsAndConfigurationBindingResolveIntervalsAndRetention()
+    {
+        string appsettingsPath = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
+        IConfigurationRoot config = new ConfigurationBuilder()
+            .AddJsonFile(appsettingsPath, optional: false)
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Bridge:RetentionDays"] = ""
+            })
+            .Build();
+        BridgeOptions bound = config.GetSection("Bridge").Get<BridgeOptions>()!;
+        bound.Validate(requireTokens: false);
+        Assert.Equal(3100, bound.GetSendIntervalMilliseconds(Platform.Telegram));
+        Assert.Equal(300, bound.GetSendIntervalMilliseconds(Platform.Max));
+        Assert.Null(bound.RetentionDays);
     }
 
     /// <summary>

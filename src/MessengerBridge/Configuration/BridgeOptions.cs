@@ -28,6 +28,11 @@ public sealed class BridgeOptions
     public const int MinMaxSendIntervalMilliseconds = 100;
 
     /// <summary>
+    /// Срок хранения доставленных записей очереди в днях по умолчанию.
+    /// </summary>
+    public const int DefaultRetentionDays = 30;
+
+    /// <summary>
     /// Настройки подключения к Telegram и идентификатор исходной группы.
     /// </summary>
     public EndpointOptions Telegram { get; set; } = new();
@@ -51,6 +56,10 @@ public sealed class BridgeOptions
     /// Устаревшая общая пауза между отправками в миллисекундах; применяется как резерв для направлений без собственной настройки.
     /// </summary>
     public int? SendIntervalMilliseconds { get; set; }
+    /// <summary>
+    /// Срок хранения доставленных записей в outbox в днях; 0 удаляет их при ближайшей очистке, null отключает удаление.
+    /// </summary>
+    public int? RetentionDays { get; set; } = DefaultRetentionDays;
     /// <summary>
     /// Значок в начале заголовка пересылаемых сообщений; пустая строка убирает значок.
     /// </summary>
@@ -95,6 +104,11 @@ public sealed class BridgeOptions
         {
             throw new InvalidOperationException(
                 $"Bridge:Max:SendIntervalMilliseconds должен быть не меньше {MinMaxSendIntervalMilliseconds}.");
+        }
+
+        if (RetentionDays < 0)
+        {
+            throw new InvalidOperationException("Bridge:RetentionDays должен быть неотрицательным числом или null.");
         }
 
         if (string.IsNullOrWhiteSpace(DatabasePath))

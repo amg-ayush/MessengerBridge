@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using MessengerBridge.Services;
 using Microsoft.Data.Sqlite;
@@ -41,6 +42,8 @@ public sealed class BridgeStore : IDisposable
         }.ToString());
         _connection.Open();
         using SqliteCommand cmd = _connection.CreateCommand();
+        cmd.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='message_links'";
+        bool hadMessageLinks = cmd.ExecuteScalar() is not null;
         cmd.CommandText = """
             PRAGMA journal_mode=WAL;
             PRAGMA synchronous=FULL;
@@ -65,6 +68,18 @@ public sealed class BridgeStore : IDisposable
                 UNIQUE(source, source_chat_id, source_message_id, part)
             );
             CREATE INDEX IF NOT EXISTS ix_outbox_pending ON outbox(source, status, id);
+            CREATE TABLE IF NOT EXISTS message_links (
+                source TEXT NOT NULL,
+                source_chat_id INTEGER NOT NULL,
+                source_message_id TEXT NOT NULL,
+                part INTEGER NOT NULL,
+                destination_chat_id INTEGER NOT NULL,
+                target_message_id TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                PRIMARY KEY (source, source_chat_id, source_message_id, part)
+            );
+            CREATE INDEX IF NOT EXISTS ix_message_links_target
+                ON message_links(source, destination_chat_id, target_message_id);
             """;
         cmd.ExecuteNonQuery();
         // Existing databases retain cursors, delivery history and pending text messages.
@@ -80,6 +95,18 @@ public sealed class BridgeStore : IDisposable
         if (!hasAttachment)
         {
             cmd.CommandText = "ALTER TABLE outbox ADD COLUMN attachment TEXT";
+            cmd.ExecuteNonQuery();
+        }
+        if (!hadMessageLinks)
+        {
+            cmd.CommandText = """
+                INSERT OR IGNORE INTO message_links
+                    (source,source_chat_id,source_message_id,part,destination_chat_id,target_message_id,created_at)
+                SELECT source,source_chat_id,source_message_id,part,destination_chat_id,target_message_id,
+                    COALESCE(sent_at,created_at)
+                FROM outbox
+                WHERE status='sent' AND target_message_id IS NOT NULL
+                """;
             cmd.ExecuteNonQuery();
         }
     }
@@ -143,7 +170,11 @@ public sealed class BridgeStore : IDisposable
                 cmd.CommandText = """
                     INSERT OR IGNORE INTO outbox
                         (source,source_chat_id,source_message_id,part,destination_chat_id,text,attachment)
-                    VALUES ($source,$chat,$message,$part,$destination,$text,$attachment)
+                    SELECT $source,$chat,$message,$part,$destination,$text,$attachment
+                    WHERE NOT EXISTS (
+                        SELECT 1 FROM message_links
+                        WHERE source=$source AND source_chat_id=$chat AND source_message_id=$message AND part=$part
+                    )
                     """;
                 cmd.Parameters.AddWithValue("$source", source.ToString());
                 cmd.Parameters.AddWithValue("$chat", message.SourceChatId);
@@ -207,7 +238,7 @@ public sealed class BridgeStore : IDisposable
     }, ct);
 
     /// <summary>
-    /// Отмечает часть доставленной и сохраняет идентификатор сообщения получателя.
+    /// Отмечает часть доставленной, очищает её содержимое в очереди и сохраняет связь идентификаторов.
     /// </summary>
     /// <param name="id">Идентификатор записи очереди.</param>
     /// <param name="targetId">Идентификатор отправленного сообщения в целевом мессенджере.</param>
@@ -215,14 +246,175 @@ public sealed class BridgeStore : IDisposable
     /// <returns>Число обновлённых записей.</returns>
     public Task<int> MarkSentAsync(long id, string targetId, CancellationToken ct = default) => LockedAsync(() =>
     {
+        using SqliteTransaction transaction = _connection.BeginTransaction();
+        int updated;
+        using (SqliteCommand cmd = _connection.CreateCommand())
+        {
+            cmd.Transaction = transaction;
+            cmd.CommandText = """
+                UPDATE outbox SET status='sent',target_message_id=$target,
+                    sent_at=CURRENT_TIMESTAMP,last_error=NULL,text='',attachment=NULL
+                WHERE id=$id
+                """;
+            cmd.Parameters.AddWithValue("$target", targetId);
+            cmd.Parameters.AddWithValue("$id", id);
+            updated = cmd.ExecuteNonQuery();
+        }
+
+        if (updated > 0)
+        {
+            using SqliteCommand linkCmd = _connection.CreateCommand();
+            linkCmd.Transaction = transaction;
+            linkCmd.CommandText = """
+                INSERT INTO message_links
+                    (source,source_chat_id,source_message_id,part,destination_chat_id,target_message_id)
+                SELECT source,source_chat_id,source_message_id,part,destination_chat_id,$target
+                FROM outbox WHERE id=$id
+                ON CONFLICT(source,source_chat_id,source_message_id,part) DO UPDATE SET
+                    destination_chat_id=excluded.destination_chat_id,
+                    target_message_id=excluded.target_message_id,
+                    created_at=CURRENT_TIMESTAMP
+                """;
+            linkCmd.Parameters.AddWithValue("$target", targetId);
+            linkCmd.Parameters.AddWithValue("$id", id);
+            linkCmd.ExecuteNonQuery();
+        }
+
+        transaction.Commit();
+        return updated;
+    }, ct);
+
+    /// <summary>
+    /// Удаляет доставленные записи очереди старше заданного срока хранения, очищает их остаточные данные и уплотняет БД.
+    /// </summary>
+    /// <param name="retentionDays">Срок хранения доставленных записей в днях; 0 удаляет все записи со статусом sent.</param>
+    /// <param name="utcNow">Опорное время UTC для расчёта срока; null использует текущее время.</param>
+    /// <param name="ct">Токен отмены операции.</param>
+    /// <returns>Число удалённых из outbox доставленных записей.</returns>
+    public Task<int> CleanupAsync(int retentionDays, DateTimeOffset? utcNow = null, CancellationToken ct = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(retentionDays);
+        return LockedAsync(() =>
+        {
+            int deleted;
+            int scrubbed;
+            using (SqliteTransaction transaction = _connection.BeginTransaction())
+            {
+                using (SqliteCommand deleteCmd = _connection.CreateCommand())
+                {
+                    deleteCmd.Transaction = transaction;
+                    if (retentionDays == 0)
+                    {
+                        deleteCmd.CommandText = "DELETE FROM outbox WHERE status='sent'";
+                    }
+                    else
+                    {
+                        string cutoff = (utcNow ?? DateTimeOffset.UtcNow)
+                            .AddDays(-retentionDays)
+                            .UtcDateTime
+                            .ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+                        deleteCmd.CommandText = "DELETE FROM outbox WHERE status='sent' AND COALESCE(sent_at,created_at)<=$cutoff";
+                        deleteCmd.Parameters.AddWithValue("$cutoff", cutoff);
+                    }
+
+                    deleted = deleteCmd.ExecuteNonQuery();
+                }
+
+                using (SqliteCommand scrubCmd = _connection.CreateCommand())
+                {
+                    scrubCmd.Transaction = transaction;
+                    scrubCmd.CommandText = "UPDATE outbox SET text='',attachment=NULL WHERE status='sent' AND (text!='' OR attachment IS NOT NULL)";
+                    scrubbed = scrubCmd.ExecuteNonQuery();
+                }
+
+                transaction.Commit();
+            }
+
+            if (deleted > 0 || scrubbed > 0)
+            {
+                using SqliteCommand compactCmd = _connection.CreateCommand();
+                compactCmd.CommandText = "VACUUM; PRAGMA wal_checkpoint(TRUNCATE);";
+                compactCmd.ExecuteNonQuery();
+            }
+
+            return deleted;
+        }, ct);
+    }
+
+    /// <summary>
+    /// Находит идентификатор первого или основного отправленного сообщения в целевом чате по исходному сообщению.
+    /// </summary>
+    /// <param name="source">Платформа исходного сообщения.</param>
+    /// <param name="sourceChatId">Идентификатор исходного чата.</param>
+    /// <param name="sourceMessageId">Идентификатор сообщения на исходной платформе.</param>
+    /// <param name="ct">Токен отмены операции.</param>
+    /// <returns>Идентификатор отправленного сообщения либо null, если связь не найдена.</returns>
+    public Task<string?> GetTargetMessageIdAsync(Platform source, long sourceChatId, string sourceMessageId,
+        CancellationToken ct = default) => LockedAsync(() =>
+    {
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = """
-            UPDATE outbox SET status='sent',target_message_id=$target,
-                sent_at=CURRENT_TIMESTAMP,last_error=NULL WHERE id=$id
+            SELECT target_message_id FROM message_links
+            WHERE source=$source AND source_chat_id=$chat AND source_message_id=$message
+            ORDER BY part LIMIT 1
             """;
-        cmd.Parameters.AddWithValue("$target", targetId);
-        cmd.Parameters.AddWithValue("$id", id);
-        return cmd.ExecuteNonQuery();
+        cmd.Parameters.AddWithValue("$source", source.ToString());
+        cmd.Parameters.AddWithValue("$chat", sourceChatId);
+        cmd.Parameters.AddWithValue("$message", sourceMessageId);
+        return cmd.ExecuteScalar() as string;
+    }, ct);
+
+    /// <summary>
+    /// Находит все идентификаторы отправленных частей сообщения в целевом чате.
+    /// </summary>
+    /// <param name="source">Платформа исходного сообщения.</param>
+    /// <param name="sourceChatId">Идентификатор исходного чата.</param>
+    /// <param name="sourceMessageId">Идентификатор сообщения на исходной платформе.</param>
+    /// <param name="ct">Токен отмены операции.</param>
+    /// <returns>Упорядоченный по номеру части список идентификаторов отправленных сообщений.</returns>
+    public Task<IReadOnlyList<string>> GetTargetMessageIdsAsync(Platform source, long sourceChatId, string sourceMessageId,
+        CancellationToken ct = default) => LockedAsync(() =>
+    {
+        List<string> ids = [];
+        using SqliteCommand cmd = _connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT target_message_id FROM message_links
+            WHERE source=$source AND source_chat_id=$chat AND source_message_id=$message
+            ORDER BY part
+            """;
+        cmd.Parameters.AddWithValue("$source", source.ToString());
+        cmd.Parameters.AddWithValue("$chat", sourceChatId);
+        cmd.Parameters.AddWithValue("$message", sourceMessageId);
+        using SqliteDataReader reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            ids.Add(reader.GetString(0));
+        }
+
+        return (IReadOnlyList<string>)ids;
+    }, ct);
+
+    /// <summary>
+    /// Находит исходный идентификатор сообщения по идентификатору сообщения, отправленного ботом в целевом чате.
+    /// </summary>
+    /// <param name="source">Исходная платформа, с которой сообщение было переслано.</param>
+    /// <param name="destinationChatId">Идентификатор целевого чата, в котором находится отправленное сообщение.</param>
+    /// <param name="targetMessageId">Идентификатор отправленного сообщения в целевом чате.</param>
+    /// <param name="ct">Токен отмены операции.</param>
+    /// <returns>Идентификатор исходного сообщения либо null, если связь не найдена.</returns>
+    public Task<string?> GetSourceMessageIdAsync(Platform source, long destinationChatId, string targetMessageId,
+        CancellationToken ct = default) => LockedAsync(() =>
+    {
+        using SqliteCommand cmd = _connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT source_message_id FROM message_links
+            WHERE source=$source AND destination_chat_id=$destination AND target_message_id=$target
+            ORDER BY part LIMIT 1
+            """;
+        cmd.Parameters.AddWithValue("$source", source.ToString());
+        cmd.Parameters.AddWithValue("$destination", destinationChatId);
+        cmd.Parameters.AddWithValue("$target", targetMessageId);
+        return cmd.ExecuteScalar() as string;
     }, ct);
 
     /// <summary>
@@ -286,6 +478,15 @@ public sealed class BridgeStore : IDisposable
             while (reader.Read())
             {
                 lines.Add($"{reader.GetString(0)} -> {(reader.GetString(0) == "Telegram" ? "MAX" : "Telegram")}: {reader.GetString(1)}={reader.GetInt64(2)}");
+            }
+        }
+
+        cmd.CommandText = "SELECT source,COUNT(*) FROM message_links GROUP BY source ORDER BY source";
+        using (SqliteDataReader reader = cmd.ExecuteReader())
+        {
+            while (reader.Read())
+            {
+                lines.Add($"{reader.GetString(0)} -> {(reader.GetString(0) == "Telegram" ? "MAX" : "Telegram")}: links={reader.GetInt64(1)}");
             }
         }
 
