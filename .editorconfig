@@ -1,77 +1,1577 @@
+# main v2.0.3 Roslynator v5.0.1
+
 root = true
 
-[*]
-charset = utf-8
-end_of_line = crlf
-insert_final_newline = false
-trim_trailing_whitespace = true
+[*.{cs,xaml,ts,js,proto,md,json,razor}]
+charset = utf-8-bom
 
+# Файлы C#
 [*.cs]
-indent_style = space
+
+
+#### Основные параметры EditorConfig ####
+
+
+# Отступы и интервалы
 indent_size = 4
+indent_style = space
 tab_width = 4
 
-csharp_style_qualification_for_field = false:warning
-csharp_style_qualification_for_property = false:warning
-csharp_style_qualification_for_method = false:warning
-csharp_style_qualification_for_event = false:warning
-dotnet_diagnostic.IDE0003.severity = warning
+# Предпочтения для новых строк
+end_of_line = crlf
+insert_final_newline = unset
 
-# private fields: _camelCase
-dotnet_naming_rule.private_fields_should_be_underscore.severity = warning
-dotnet_naming_rule.private_fields_should_be_underscore.symbols = private_fields
-dotnet_naming_rule.private_fields_should_be_underscore.style = underscore_camel_case
 
-dotnet_naming_symbols.private_fields.applicable_kinds = field
-dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+#### Рекомендации по написанию кода .NET ####
 
-dotnet_naming_style.underscore_camel_case.required_prefix = _
-dotnet_naming_style.underscore_camel_case.capitalization = camel_case
 
-csharp_style_var_for_built_in_types = false:warning
-csharp_style_var_when_type_is_apparent = false:warning
-csharp_style_var_elsewhere = false:warning
+# Упорядочение Using
+dotnet_separate_import_directive_groups = false
+dotnet_sort_system_directives_first = true
+file_header_template = unset
 
-# Object creation
-dotnet_style_object_initializer = true:warning
-dotnet_style_collection_initializer = true:warning
-dotnet_style_prefer_collection_expression = when_types_exactly_match:warning
+# Предпочтения для this
+# При текущих значениях (`false`) работает только в редакторе и при `dotnet format`: IDE0003 на `dotnet build` не выдаётся (IDE0009 при значении `true` — выдаётся)
+# IDE0009 при этих значениях не активен: квалификацию требует только `true`. Фикс IDE0003 при `dotnet format` удаляет комментарий внутри выражения
+dotnet_style_qualification_for_event = false:warning
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_property = false:warning
 
-# new()
-csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
+# Параметры использования ключевых слов языка и типов BCL
+# Работают только в редакторе и при `dotnet format` (IDE0049); на `dotnet build` проверяет RCS1013
+# Единственный дефект фикса — удаление комментария внутри выражения: `new System.Text /* … */ .StringBuilder()` → `new StringBuilder()`. Значение не меняется
+dotnet_style_predefined_type_for_locals_parameters_members = true:error
+dotnet_style_predefined_type_for_member_access = true:error
 
-# Pattern matching
-csharp_style_prefer_pattern_matching = true:warning
+# Предпочтения для скобок
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:none
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity
+
+# Предпочтения модификатора
+dotnet_style_require_accessibility_modifiers = never:none
+
+# Выражения уровень предпочтения
+dotnet_style_coalesce_expression = true
+dotnet_style_collection_initializer = true
+dotnet_style_explicit_tuple_names = true:warning
+dotnet_style_namespace_match_folder = true
+dotnet_style_null_propagation = true
+dotnet_style_object_initializer = true
+dotnet_style_operator_placement_when_wrapping = beginning_of_line
+dotnet_style_prefer_auto_properties = true
+dotnet_style_prefer_compound_assignment = true
+dotnet_style_prefer_conditional_expression_over_assignment = true
+# IDE0046 при `false` не активен: предпочтение указывает на `if-else`, а правило требует обратного. Обратное направление на SDK 10.0.402 тоже ничего не выдаёт
+dotnet_style_prefer_conditional_expression_over_return = false:warning
+dotnet_style_prefer_foreach_explicit_cast_in_source = when_strongly_typed
+dotnet_style_prefer_inferred_anonymous_type_member_names = true
+dotnet_style_prefer_inferred_tuple_names = true
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
+dotnet_style_prefer_simplified_boolean_expressions = true
+dotnet_style_prefer_simplified_interpolation = true:warning
+dotnet_style_prefer_collection_expression = true
+
+# Предпочтения для полей
+dotnet_style_readonly_field = true
+
+# Настройки параметров
+dotnet_code_quality_unused_parameters = all
+
+# Предпочтения для новых строк
+dotnet_style_allow_statement_immediately_after_block_experimental = false
+
+
+#### Рекомендации по написанию кода C# ####
+
+
+# Предпочтения var
+csharp_style_var_elsewhere = false:none
+csharp_style_var_for_built_in_types = false:none
+csharp_style_var_when_type_is_apparent = true:none
+
+# Члены, заданные выражениями
+# У properties, indexers и accessors оставлен warning осознанно, но у фикса есть дефект: если внутри аксессора
+# стоит директива препроцессора, правится только активная ветка, и в Release получается некомпилируемый код (diagcheck IDE0025, IDE0026, IDE0027)
+csharp_style_expression_bodied_accessors = when_on_single_line:warning
+csharp_style_expression_bodied_constructors = false:none
+csharp_style_expression_bodied_indexers = when_on_single_line:warning
+csharp_style_expression_bodied_lambdas = when_on_single_line:warning
+csharp_style_expression_bodied_local_functions = when_on_single_line:warning
+csharp_style_expression_bodied_methods = when_on_single_line
+csharp_style_expression_bodied_operators = when_on_single_line:warning
+csharp_style_expression_bodied_properties = when_on_single_line:warning
+
+# Настройки соответствия шаблонов
+csharp_style_pattern_matching_over_as_with_null_check = true
+csharp_style_pattern_matching_over_is_with_cast_check = true:warning
+csharp_style_prefer_extended_property_pattern = true:warning
 csharp_style_prefer_not_pattern = true:warning
-csharp_style_pattern_matching_over_as_with_null_check = true:warning
+csharp_style_prefer_pattern_matching = true:suggestion
+# suggestion: меняется порядок вычисления цели присваивания и индекса (diagcheck IDE0066)
+csharp_style_prefer_switch_expression = true:suggestion
 
-# null
-dotnet_style_coalesce_expression = true:warning
-dotnet_style_null_propagation = true:warning
+# Настройки проверки на null
 csharp_style_conditional_delegate_call = true:warning
 
+# Предпочтения модификатора
+csharp_prefer_static_local_function = false:none
+csharp_preferred_modifier_order = public,private,protected,internal,file,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,required,volatile,async
+csharp_style_prefer_readonly_struct = true:warning
+
+# Предпочтения для блоков кода
+csharp_prefer_braces = true
+csharp_prefer_simple_using_statement = true:warning
+csharp_style_namespace_declarations = file_scoped
+csharp_style_prefer_method_group_conversion = true
+csharp_style_prefer_top_level_statements = false:silent
+# suggestion: инициализатор поля выполняется до базового конструктора — виртуальный вызов видит другое состояние (diagcheck IDE0290)
 csharp_style_prefer_primary_constructors = true:suggestion
 
-# using должны находиться снаружи namespace
-csharp_using_directive_placement = outside_namespace:suggestion
+# Выражения уровень предпочтения
+csharp_prefer_simple_default_expression = true
+csharp_style_deconstructed_variable_declaration = true:warning
+csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
+csharp_style_inlined_variable_declaration = true:warning
+csharp_style_prefer_index_operator = false:none
+csharp_style_prefer_null_check_over_type_check = true:warning
+csharp_style_prefer_range_operator = false:none
+csharp_style_prefer_tuple_swap = true:warning
+csharp_style_prefer_utf8_string_literals = true:warning
+csharp_style_throw_expression = false
+csharp_style_unused_value_assignment_preference = discard_variable
+csharp_style_unused_value_expression_statement_preference = discard_variable
 
-# System.* первыми
-dotnet_sort_system_directives_first = true
+# предпочтения для директивы using
+csharp_using_directive_placement = outside_namespace
 
-# Удалять ненужные using
+# Предпочтения для новых строк
+# IDE2004 при `true` не активен: правило требует обратного (пустая строка после двоеточия запрещена)
+csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = true:warning
+csharp_style_allow_embedded_statements_on_same_line_experimental = false
+
+
+#### Правила форматирования C# ####
+
+
+# Предпочтения для новых строк
+csharp_new_line_before_catch = true
+csharp_new_line_before_else = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_open_brace = all
+csharp_new_line_between_query_expression_clauses = true
+
+# Предпочтения для отступов
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+csharp_indent_case_contents = true
+csharp_indent_case_contents_when_block = false
+csharp_indent_labels = one_less_than_current
+csharp_indent_switch_labels = true
+
+# Предпочтения для интервалов
+csharp_space_after_cast = false
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_after_comma = true
+csharp_space_after_dot = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_semicolon_in_for_statement = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_around_declaration_statements = ignore
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_before_comma = false
+csharp_space_before_dot = false
+csharp_space_before_open_square_brackets = false
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_between_empty_square_brackets = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_between_square_brackets = false
+
+# Предпочтения переноса
+csharp_preserve_single_line_blocks = true
+csharp_preserve_single_line_statements = false
+
+
+#### Стили именования ####
+
+
+# Правила именования
+dotnet_naming_rule.interface_should_be_begins_with_i.severity = warning
+dotnet_naming_rule.interface_should_be_begins_with_i.symbols = interface
+dotnet_naming_rule.interface_should_be_begins_with_i.style = begins_with_i
+
+dotnet_naming_rule.types_should_be_pascal_case.severity = warning
+dotnet_naming_rule.types_should_be_pascal_case.symbols = types
+dotnet_naming_rule.types_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.namespaces_should_be_pascal_case.severity = warning
+dotnet_naming_rule.namespaces_should_be_pascal_case.symbols = namespaces
+dotnet_naming_rule.namespaces_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.non_field_members_should_be_pascal_case.severity = warning
+dotnet_naming_rule.non_field_members_should_be_pascal_case.symbols = non_field_members
+dotnet_naming_rule.non_field_members_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.private_or_internal_field_should_be_begins_with__.severity = warning
+dotnet_naming_rule.private_or_internal_field_should_be_begins_with__.symbols = private_or_internal_field
+dotnet_naming_rule.private_or_internal_field_should_be_begins_with__.style = begins_with__
+
+dotnet_naming_rule.public_field_should_be_pascal_case.severity = warning
+dotnet_naming_rule.public_field_should_be_pascal_case.symbols = public_field
+dotnet_naming_rule.public_field_should_be_pascal_case.style = pascal_case
+
+dotnet_naming_rule.variable_should_be_camel_case.severity = warning
+dotnet_naming_rule.variable_should_be_camel_case.symbols = variable
+dotnet_naming_rule.variable_should_be_camel_case.style = camel_case
+
+dotnet_naming_rule.param_should_be_camel_case.severity = warning
+dotnet_naming_rule.param_should_be_camel_case.symbols = param
+dotnet_naming_rule.param_should_be_camel_case.style = camel_case
+
+dotnet_naming_rule.type_param_should_be_begins_with_t.severity = warning
+dotnet_naming_rule.type_param_should_be_begins_with_t.symbols = type_param
+dotnet_naming_rule.type_param_should_be_begins_with_t.style = begins_with_t
+
+dotnet_naming_rule.local_function_should_be_pascal_case.severity = warning
+dotnet_naming_rule.local_function_should_be_pascal_case.symbols = local_function
+dotnet_naming_rule.local_function_should_be_pascal_case.style = pascal_case
+
+# Спецификации символов
+dotnet_naming_symbols.interface.applicable_kinds = interface
+dotnet_naming_symbols.interface.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.interface.required_modifiers = 
+
+dotnet_naming_symbols.types.applicable_kinds = class, struct, interface, enum
+dotnet_naming_symbols.types.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.types.required_modifiers = 
+
+dotnet_naming_symbols.namespaces.applicable_kinds = namespace
+dotnet_naming_symbols.namespaces.applicable_accessibilities = *
+dotnet_naming_symbols.namespaces.required_modifiers =
+
+dotnet_naming_symbols.non_field_members.applicable_kinds = property, event, method, delegate
+dotnet_naming_symbols.non_field_members.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.non_field_members.required_modifiers = 
+
+dotnet_naming_symbols.private_or_internal_field.applicable_kinds = field
+dotnet_naming_symbols.private_or_internal_field.applicable_accessibilities = internal, private, private_protected
+dotnet_naming_symbols.private_or_internal_field.required_modifiers =
+
+dotnet_naming_symbols.public_field.applicable_kinds = field
+dotnet_naming_symbols.public_field.applicable_accessibilities = public, protected, protected_internal
+dotnet_naming_symbols.public_field.required_modifiers =
+
+dotnet_naming_symbols.variable.applicable_kinds = local
+dotnet_naming_symbols.variable.applicable_accessibilities = local
+dotnet_naming_symbols.variable.required_modifiers =
+
+dotnet_naming_symbols.param.applicable_kinds = parameter
+dotnet_naming_symbols.param.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.param.required_modifiers =
+
+dotnet_naming_symbols.type_param.applicable_kinds = type_parameter
+dotnet_naming_symbols.type_param.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_symbols.type_param.required_modifiers =
+
+dotnet_naming_symbols.local_function.applicable_kinds = local_function
+dotnet_naming_symbols.local_function.applicable_accessibilities = local
+dotnet_naming_symbols.local_function.required_modifiers =
+
+# Стили именования
+dotnet_naming_style.pascal_case.required_prefix = 
+dotnet_naming_style.pascal_case.required_suffix = 
+dotnet_naming_style.pascal_case.word_separator = 
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.begins_with_i.required_prefix = I
+dotnet_naming_style.begins_with_i.required_suffix = 
+dotnet_naming_style.begins_with_i.word_separator = 
+dotnet_naming_style.begins_with_i.capitalization = pascal_case
+
+dotnet_naming_style.begins_with_t.required_prefix = T
+dotnet_naming_style.begins_with_t.required_suffix =
+dotnet_naming_style.begins_with_t.word_separator =
+dotnet_naming_style.begins_with_t.capitalization = pascal_case
+
+dotnet_naming_style.begins_with__.required_prefix = _
+dotnet_naming_style.begins_with__.required_suffix =
+dotnet_naming_style.begins_with__.word_separator =
+dotnet_naming_style.begins_with__.capitalization = camel_case
+
+dotnet_naming_style.camel_case.required_prefix =
+dotnet_naming_style.camel_case.required_suffix =
+dotnet_naming_style.camel_case.word_separator =
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+
+#### Roslynator ####
+
+
+dotnet_analyzer_diagnostic.category-roslynator.severity = warning
+
+roslynator_prefix_field_identifier_with_underscore = true
+
+
+#### Отключено ####
+
+
+# Add blank line before #endregion
+dotnet_diagnostic.rcs0005.severity = none
+
+# Add blank line before using directive list
+dotnet_diagnostic.rcs0006.severity = none
+
+# Add blank line between accessors
+dotnet_diagnostic.rcs0007.severity = none
+
+# Add blank line between single-line declarations
+dotnet_diagnostic.rcs0012.severity = none
+
+# Add blank line between single-line declarations of different kind
+dotnet_diagnostic.rcs0013.severity = none
+
+# Add new line after switch label
+dotnet_diagnostic.rcs0024.severity = none
+
+# Put constructor initializer on its own line
+dotnet_diagnostic.rcs0029.severity = none
+
+# Add new line before statement
+dotnet_diagnostic.rcs0033.severity = none
+
+# Remove blank line between single-line declarations of same kind
+dotnet_diagnostic.rcs0036.severity = none
+
+# Use carriage return + linefeed as new line
+dotnet_diagnostic.rcs0044.severity = none
+
+# Use linefeed as new line
+dotnet_diagnostic.rcs0045.severity = none
+
+# Put initializer on a single line
+dotnet_diagnostic.rcs0048.severity = none
+
+# Add blank line after top comment
+dotnet_diagnostic.rcs0049.severity = none
+
+# Fix formatting of a list
+dotnet_diagnostic.rcs0053.severity = none
+
+# Normalize whitespace at the end of a file
+dotnet_diagnostic.rcs0058.severity = none
+
+# Add/remove line after file scoped namespace declaration
+dotnet_diagnostic.rcs0060.severity = none
+
+# Add/remove blank line between switch sections
+dotnet_diagnostic.rcs0061.severity = none
+
+# Put expression body on its own line
+dotnet_diagnostic.rcs0062.severity = none
+
+# Add braces (when expression spans over multiple lines)
+dotnet_diagnostic.rcs1001.severity = none
+
+# Remove braces
+dotnet_diagnostic.rcs1002.severity = none
+
+# Add braces to if-else (when expression spans over multiple lines)
+dotnet_diagnostic.rcs1003.severity = none
+
+# Remove braces from if-else
+dotnet_diagnostic.rcs1004.severity = none
+
+# Use explicitly/implicitly typed array
+dotnet_diagnostic.rcs1014.severity = none
+
+# Use block body or expression body
+dotnet_diagnostic.rcs1016.severity = none
+
+# Add/remove accessibility modifiers
+dotnet_diagnostic.rcs1018.severity = none
+
+# Order modifiers
+dotnet_diagnostic.rcs1019.severity = none
+
+# Convert lambda expression body to expression body
+dotnet_diagnostic.rcs1021.severity = none
+
+# Remove unnecessary braces in switch section
+dotnet_diagnostic.rcs1031.severity = none
+
+# Asynchronous method name should end with 'Async'
+dotnet_diagnostic.rcs1046.severity = none
+
+# Simplify boolean comparison
+dotnet_diagnostic.rcs1049.severity = none
+
+# Avoid usage of using alias directive
+dotnet_diagnostic.rcs1056.severity = none
+
+# Remove redundant base constructor call
+dotnet_diagnostic.rcs1071.severity = none
+
+# Optimize LINQ method call (ломает LINQ-запросы EF Core)
+dotnet_diagnostic.rcs1077.severity = none
+
+# Use "" or 'string.Empty'
+dotnet_diagnostic.rcs1078.severity = none
+
+# Add/remove 'ConfigureAwait(false)' call
+dotnet_diagnostic.rcs1090.severity = none
+
+# Declare using directive on top level
+dotnet_diagnostic.rcs1094.severity = none
+
+# Use 'HasFlag' method or bitwise operator
+dotnet_diagnostic.rcs1096.severity = none
+
+# Convert 'if' to assignment
+dotnet_diagnostic.rcs1103.severity = none
+
+# Simplify conditional expression
+dotnet_diagnostic.rcs1104.severity = none
+
+# Add 'static' modifier to all partial class declarations
+dotnet_diagnostic.rcs1108.severity = none
+
+# Combine 'Enumerable.Where' method chain
+dotnet_diagnostic.rcs1112.severity = none
+
+# Inline local variable
+dotnet_diagnostic.rcs1124.severity = none
+
+# Add braces to if-else
+dotnet_diagnostic.rcs1126.severity = none
+
+# Use coalesce expression
+dotnet_diagnostic.rcs1128.severity = none
+
+# Add summary to documentation comment
+dotnet_diagnostic.rcs1138.severity = none
+
+# Add summary element to documentation comment
+dotnet_diagnostic.rcs1139.severity = none
+
+# Add exception to documentation comment
+dotnet_diagnostic.rcs1140.severity = none
+
+# Add 'param' element to documentation comment
+dotnet_diagnostic.rcs1141.severity = none
+
+# Add 'typeparam' element to documentation comment
+dotnet_diagnostic.rcs1142.severity = none
+
+# Avoid chain of assignments
+dotnet_diagnostic.rcs1162.severity = none
+
+# Value type object is never equal to null
+dotnet_diagnostic.rcs1166.severity = none
+
+# Remove redundant async/await
+# none: фикс снимает `async`, и исключение летит при вызове, а не из задачи; пропадает AsyncStateMachineAttribute (diagcheck RCS1174)
+dotnet_diagnostic.rcs1174.severity = none
+
+# Convert comment to documentation comment
+dotnet_diagnostic.rcs1181.severity = none
+
+# Add or remove region name
+dotnet_diagnostic.rcs1189.severity = none
+
+# Implement exception constructors
+dotnet_diagnostic.rcs1194.severity = none
+
+# Optimize StringBuilder.Append/AppendLine call
+dotnet_diagnostic.rcs1197.severity = none
+
+# Unnecessary null check
+# none: удаление проверки на null меняет результат — вместо False получается исключение, получатель читается один раз вместо двух (diagcheck RCS1199)
+dotnet_diagnostic.rcs1199.severity = none
+
+# Use conditional access instead of conditional expression
+# none: `?.` попадает в `on` group-join внутри IQueryable — сборка падает с CS8072 (diagcheck RCS1206)
+dotnet_diagnostic.rcs1206.severity = none
+
+# Reduce 'if' nesting
+dotnet_diagnostic.rcs1208.severity = none
+
+# Remove redundant assignment
+dotnet_diagnostic.rcs1212.severity = none
+
+# Use pattern matching instead of combination of 'as' operator and null check
+dotnet_diagnostic.rcs1221.severity = none
+
+# Mark publicly visible type with DebuggerDisplay attribute
+dotnet_diagnostic.rcs1223.severity = none
+
+# Add paragraph to documentation comment
+dotnet_diagnostic.rcs1226.severity = none
+
+# Make parameter ref read-only
+dotnet_diagnostic.rcs1231.severity = none
+
+# Avoid nested ?: operators
+dotnet_diagnostic.rcs1238.severity = none
+
+# Use element access
+dotnet_diagnostic.rcs1246.severity = none
+
+# Fix documentation comment tag
+dotnet_diagnostic.rcs1247.severity = none
+
+# Use implicit/explicit object creation
+dotnet_diagnostic.rcs1250.severity = none
+
+# Format documentation comment summary
+dotnet_diagnostic.rcs1253.severity = none
+
+# Invalid argument null check
+dotnet_diagnostic.rcs1256.severity = none
+
+# Add/remove trailing comma
+dotnet_diagnostic.rcs1260.severity = none
+
+# Simplify numeric comparison
+# none: `(a - b) > 0` превращает в `a > b` — результат меняется при переполнении, для беззнаковых, NaN, decimal и int? (diagcheck RCS1268)
+dotnet_diagnostic.rcs1268.severity = none
+
+
+#### Рекомендации ####
+
+
+# Put type parameter constraint on its own line
+dotnet_diagnostic.rcs0034.severity = suggestion
+
+# Fix formatting of a call chain
+dotnet_diagnostic.rcs0054.severity = suggestion
+
+# Merge 'else' with nested 'if'
+dotnet_diagnostic.rcs1006.severity = suggestion
+
+# Remove 'partial' modifier from type with a single part
+dotnet_diagnostic.rcs1043.severity = suggestion
+
+roslynator_conditional_operator_condition_parentheses_style = omit_when_condition_is_single_token
+# Applicable to: rcs1051
+
+# Add/remove parentheses from condition in conditional operator
+dotnet_diagnostic.rcs1051.severity = suggestion
+
+# Declare each attribute separately
+# suggestion: фикс теряет `return:`/`assembly:`/`module:` — атрибуты переезжают на метод или следующий класс (diagcheck RCS1052)
+dotnet_diagnostic.rcs1052.severity = suggestion
+
+# Declare each type in separate file
+dotnet_diagnostic.rcs1060.severity = suggestion
+
+# Merge 'if' with nested 'if'
+# suggestion: объединение в `a && b` вызывает пользовательские `operator false`/`&` с побочными эффектами (diagcheck RCS1061)
+dotnet_diagnostic.rcs1061.severity = suggestion
+
+# Remove redundant constructor
+dotnet_diagnostic.rcs1074.severity = suggestion
+
+# Use --/++ operator instead of assignment
+dotnet_diagnostic.rcs1089.severity = suggestion
+
+# Remove redundant field initialization
+# suggestion: удаление `= 0.0m` меняет масштаб decimal — `0.0` превращается в `0` в выводе и JSON (diagcheck RCS1129)
+dotnet_diagnostic.rcs1129.severity = suggestion
+
+# Remove redundant overriding member
+dotnet_diagnostic.rcs1132.severity = suggestion
+
+# Remove redundant cast
+# suggestion: ударное приведение бывает проверкой — фикс убирает `InvalidCastException`; меняет семантику упаковки структур и узлы выражений-деревьев (diagcheck RCS1151)
+dotnet_diagnostic.rcs1151.severity = suggestion
+
+# Sort enum members
+# suggestion: у неявного члена после перестановки меняется числовое значение (`A = 1, B = 0, C` → `C` = 2) — это контракт типа (diagcheck RCS1154)
+dotnet_diagnostic.rcs1154.severity = suggestion
+
+# Use StringComparison when comparing strings
+dotnet_diagnostic.rcs1155.severity = suggestion
+
+# Use string.Length instead of comparison with empty string
+# suggestion: для `const bool` фикс даёт неконстантное выражение и CS0133 (diagcheck RCS1156)
+dotnet_diagnostic.rcs1156.severity = suggestion
+
+# Use EventHandler<T>
+# suggestion: меняет тип события — подписчики со своим делегатом перестают компилироваться (14 ошибок в diagcheck RCS1159)
+dotnet_diagnostic.rcs1159.severity = suggestion
+
+# Unused type parameter
+# suggestion: фикс удаляет параметр типа, а вызовы оставляют явные аргументы типа — сборка падает (17 ошибок в diagcheck RCS1164)
+dotnet_diagnostic.rcs1164.severity = suggestion
+
+# Unconstrained type parameter checked for null
+dotnet_diagnostic.rcs1165.severity = suggestion
+
+# Parameter name differs from base name
+dotnet_diagnostic.rcs1168.severity = suggestion
+
+# Use read-only auto-implemented property
+# suggestion: удалённый `private set` ломает заполнение свойства через `[JsonInclude]` и рефлексию (diagcheck RCS1170)
+dotnet_diagnostic.rcs1170.severity = suggestion
+
+# Simplify lazy initialization
+# suggestion: `??=` на `readonly`-поле или свойстве без сеттера не компилируется; фикс теряет `.Value` (diagcheck RCS1171)
+dotnet_diagnostic.rcs1171.severity = suggestion
+
+# Unnecessary assignment
+# suggestion: `default` в позиции `return` типизируется иначе (null вместо 0); лямбда видит старое значение; удаляется инициализатор с побочным эффектом (diagcheck RCS1179)
+dotnet_diagnostic.rcs1179.severity = suggestion
+
+# Inline lazy initialization
+dotnet_diagnostic.rcs1180.severity = suggestion
+
+# Split variable declaration
+# suggestion: в `using A a = …, b = …;` фикс теряет `using` и `Dispose` не вызывается; на метке перед объявлением падает и не исправляет ничего (diagcheck RCS1081)
+dotnet_diagnostic.rcs1081.severity = suggestion
+
+# Use Regex instance instead of static method
+dotnet_diagnostic.rcs1186.severity = suggestion
+
+# Avoid unnecessary boxing of value type
+dotnet_diagnostic.rcs1198.severity = suggestion
+
+# Use method chaining
+dotnet_diagnostic.rcs1201.severity = suggestion
+
+# Use AttributeUsageAttribute
+dotnet_diagnostic.rcs1203.severity = suggestion
+
+# Order named arguments according to the order of parameters
+# suggestion: фикс переставляет имена вместе с выражениями, а C# вычисляет аргументы в порядке записи — меняется порядок вызовов и `await` (diagcheck RCS1205)
+dotnet_diagnostic.rcs1205.severity = suggestion
+
+# Remove unnecessary 'else'
+dotnet_diagnostic.rcs1211.severity = suggestion
+
+roslynator_unity_code_analysis.enabled = false
+# Applicable to: rcs1213
+
+# Remove unused member declaration
+dotnet_diagnostic.rcs1213.severity = suggestion
+
+# Expression is always equal to true/false
+# suggestion: правило нужно как сигнал об ошибке, но фикс закрепляет её: вызовы, `++` и исключения в операнде пропадают, для `double? == NaN` добавляется исключение (diagcheck RCS1215)
+dotnet_diagnostic.rcs1215.severity = suggestion
+
+# Merge preprocessor directives
+dotnet_diagnostic.rcs1222.severity = suggestion
+
+# Use async/await when necessary
+dotnet_diagnostic.rcs1229.severity = suggestion
+
+# Use short-circuiting operator
+# suggestion: `b = b & Check()` превращает в `b = b && Check()` — вызов пропадает; для `bool?` код не компилируется (CS0019) (diagcheck RCS1233, dupes P07)
+dotnet_diagnostic.rcs1233.severity = suggestion
+
+# Use exception filter
+# suggestion: фильтр вычисляется до внутреннего `finally`, соседний `catch (Exception)` начинает ловить больше, а исключение из условия теряется (diagcheck RCS1236)
+dotnet_diagnostic.rcs1236.severity = suggestion
+
+# Implement non-generic counterpart
+dotnet_diagnostic.rcs1241.severity = suggestion
+
+# Do not pass non-read-only struct by read-only reference
+# suggestion: без `in` появляются дублирующие сигнатуры и рассинхрон с переопределением; второй проход вставляет заглушку `throw new NotImplementedException()` (diagcheck RCS1242)
+dotnet_diagnostic.rcs1242.severity = suggestion
+
+roslynator_null_check_style = pattern_matching
+# Applicable to: rcs1248
+
+# Normalize null check
+dotnet_diagnostic.rcs1248.severity = suggestion
+
+# Remove empty syntax
+# suggestion: удаление пустого `finally` объединяет области видимости (CS0128), сдвигает `Dispose` и стирает код в неактивной директиве (diagcheck RCS1259)
+dotnet_diagnostic.rcs1259.severity = suggestion
+
+
+#### Предупреждения ####
+
+
+roslynator_blank_line_between_using_directives = never
+# Applicable to: rcs0015
+
+# Add/remove blank line between using directives
+dotnet_diagnostic.rcs0015.severity = warning
+
+roslynator_accessor_braces_style = single_line_when_expression_is_on_single_line
+# Applicable to: rcs0020
+
+# Format accessor's braces on a single line or multiple lines
+dotnet_diagnostic.rcs0020.severity = warning
+
+# Use spaces instead of tab
+dotnet_diagnostic.rcs0046.severity = warning
+
+roslynator_equals_token_new_line = after
+# Applicable to: rcs0052
+
+# Place new line after/before equals token
+dotnet_diagnostic.rcs0052.severity = warning
+
+# Fix formatting of a binary expression chain
+dotnet_diagnostic.rcs0055.severity = warning
+
+# Normalize whitespace at the beginning of a file
+dotnet_diagnostic.rcs0057.severity = warning
+
+# Remove redundant parentheses
+dotnet_diagnostic.rcs1032.severity = warning
+
+# Remove redundant 'sealed' modifier
+dotnet_diagnostic.rcs1034.severity = warning
+
+# Remove trailing white-space
+dotnet_diagnostic.rcs1037.severity = warning
+
+# Remove argument list from attribute
+dotnet_diagnostic.rcs1039.severity = warning
+
+# Non-asynchronous method name should not end with 'Async'
+dotnet_diagnostic.rcs1047.severity = warning
+
+# Use lambda expression instead of anonymous method
+dotnet_diagnostic.rcs1048.severity = warning
+
+roslynator_object_creation_parentheses_style = omit
+# Applicable to: rcs1050
+
+# Include/omit parentheses when creating new object
+dotnet_diagnostic.rcs1050.severity = warning
+
+# Remove unnecessary case label
+dotnet_diagnostic.rcs1069.severity = warning
+
+# Add braces to switch section with multiple statements
+dotnet_diagnostic.rcs1111.severity = warning
+
+# Declare enum member with zero value (when enum has FlagsAttribute)
+dotnet_diagnostic.rcs1135.severity = warning
+
+# Enum should declare explicit values
+dotnet_diagnostic.rcs1161.severity = warning
+
+# Declare enum value as combination of names
+dotnet_diagnostic.rcs1191.severity = warning
+
+# Call 'Enumerable.ThenBy' instead of 'Enumerable.OrderBy'
+# Не срабатывает: регрессия Roslynator 5.0.1 — анализатор загружен и выполняется, но молчит на 31 проверенной форме, включая документированную. Соседние RCS1097/RCS1080 в том же анализаторе работают
+dotnet_diagnostic.rcs1200.severity = warning
+
+# Convert interpolated string to concatenation
+dotnet_diagnostic.rcs1217.severity = warning
+
+# Use pattern matching instead of combination of 'is' operator and cast operator
+dotnet_diagnostic.rcs1220.severity = warning
+
+# Validate arguments correctly
+dotnet_diagnostic.rcs1227.severity = warning
+
+# Unnecessary explicit use of enumerator
+dotnet_diagnostic.rcs1230.severity = warning
+
+# Unnecessary null-forgiving operator
+dotnet_diagnostic.rcs1249.severity = warning
+
+# Unnecessary enum flag
+dotnet_diagnostic.rcs1258.severity = warning
+
+# Resource can be disposed asynchronously
+dotnet_diagnostic.rcs1261.severity = warning
+
+# Use raw string literal
+dotnet_diagnostic.rcs1266.severity = warning
+
+# Use string interpolation instead of 'string.Concat'
+dotnet_diagnostic.rcs1267.severity = warning
+
+
+#### Ошибки ####
+
+
+# Add blank line after embedded statement
+dotnet_diagnostic.rcs0001.severity = error
+
+# Add blank line after #region
+dotnet_diagnostic.rcs0002.severity = error
+
+# Add blank line after using directive list
+dotnet_diagnostic.rcs0003.severity = error
+
+# Add blank line between declaration and documentation comment
+dotnet_diagnostic.rcs0009.severity = error
+
+# Add blank line between declarations
+dotnet_diagnostic.rcs0010.severity = error
+
+roslynator_blank_line_between_single_line_accessors = false
+# Applicable to: rcs0011
+
+# Add/remove blank line between single-line accessors
+dotnet_diagnostic.rcs0011.severity = error
+
+# Put attribute list on its own line
+dotnet_diagnostic.rcs0016.severity = error
+
+roslynator_block_braces_style = multi_line
+# Applicable to: rcs0021
+
+# Format block's braces on a single line or multiple lines
+dotnet_diagnostic.rcs0021.severity = error
+
+# Format type declaration's braces
+dotnet_diagnostic.rcs0023.severity = error
+
+# Put full accessor on its own line
+dotnet_diagnostic.rcs0025.severity = error
+
+roslynator_binary_operator_new_line = before
+# Applicable to: rcs0027
+
+# Place new line after/before binary operator
+dotnet_diagnostic.rcs0027.severity = error
+
+roslynator_conditional_operator_new_line = before
+# Applicable to: rcs0028
+
+# Place new line after/before '?:' operator
+dotnet_diagnostic.rcs0028.severity = error
+
+# Put enum member on its own line
+dotnet_diagnostic.rcs0031.severity = error
+
+roslynator_arrow_token_new_line = after
+# Applicable to: rcs0032
+
+# Place new line after/before arrow token
+dotnet_diagnostic.rcs0032.severity = error
+
+# Remove new line before base list
+dotnet_diagnostic.rcs0039.severity = error
+
+# Remove new line between 'if' keyword and 'else' keyword
+dotnet_diagnostic.rcs0041.severity = error
+
+# Put auto-accessors on a single line
+dotnet_diagnostic.rcs0042.severity = error
+
+# Add blank line before top declaration
+dotnet_diagnostic.rcs0050.severity = error
+
+roslynator_new_line_before_while_in_do_statement = false
+# Applicable to: rcs0051
+
+# Add/remove new line before 'while' in 'do' statement
+dotnet_diagnostic.rcs0051.severity = error
+
+roslynator_max_line_length = 250
+# Applicable to: rcs0056
+
+# A line is too long
+dotnet_diagnostic.rcs0056.severity = error
+
+roslynator_null_conditional_operator_new_line = before
+# Applicable to: rcs0059
+
+# Place new line after/before null-conditional operator
+dotnet_diagnostic.rcs0059.severity = error
+
+roslynator_blank_line_between_closing_brace_and_switch_section = false
+# Applicable to: rcs0063
+
+# Remove unnecessary blank line
+dotnet_diagnostic.rcs0063.severity = error
+
+# Simplify nested using statement
+dotnet_diagnostic.rcs1005.severity = error
+
+# Use predefined type
+dotnet_diagnostic.rcs1013.severity = error
+
+# Simplify Nullable<T> to T?
+dotnet_diagnostic.rcs1020.severity = error
+
+# Remove redundant boolean literal
+dotnet_diagnostic.rcs1033.severity = error
+
+# Remove enum default underlying type
+dotnet_diagnostic.rcs1042.severity = error
+
+# Avoid semicolon at the end of declaration
+dotnet_diagnostic.rcs1055.severity = error
+
+# Avoid locking on publicly accessible instance
+dotnet_diagnostic.rcs1059.severity = error
+
+# Simplify logical negation
+dotnet_diagnostic.rcs1068.severity = error
+
+# Remove redundant default switch section
+dotnet_diagnostic.rcs1070.severity = error
+
+# Convert 'if' to 'return' statement
+dotnet_diagnostic.rcs1073.severity = error
+
+# Avoid empty catch clause that catches System.Exception
+dotnet_diagnostic.rcs1075.severity = error
+
+# Throwing of new NotImplementedException
+dotnet_diagnostic.rcs1079.severity = error
+
+# Remove file with no code
+dotnet_diagnostic.rcs1093.severity = error
+
+# Remove redundant 'ToString' call
+dotnet_diagnostic.rcs1097.severity = error
+
+# Constant values should be placed on right side of comparisons
+dotnet_diagnostic.rcs1098.severity = error
+
+# Default label should be the last label in a switch section
+dotnet_diagnostic.rcs1099.severity = error
+
+# Unnecessary interpolation
+dotnet_diagnostic.rcs1105.severity = error
+
+# Remove redundant 'ToCharArray' call
+dotnet_diagnostic.rcs1107.severity = error
+
+# Declare type inside namespace
+dotnet_diagnostic.rcs1110.severity = error
+
+# Use 'string.IsNullOrEmpty' method
+dotnet_diagnostic.rcs1113.severity = error
+
+# Remove redundant delegate creation
+dotnet_diagnostic.rcs1114.severity = error
+
+# Mark local variable as const
+dotnet_diagnostic.rcs1118.severity = error
+
+# Bitwise operation on enum without Flags attribute
+dotnet_diagnostic.rcs1130.severity = error
+
+# Remove redundant Dispose/Close call
+dotnet_diagnostic.rcs1133.severity = error
+
+# Remove redundant statement
+dotnet_diagnostic.rcs1134.severity = error
+
+# Merge switch sections with equivalent content
+dotnet_diagnostic.rcs1136.severity = error
+
+# Simplify coalesce expression
+dotnet_diagnostic.rcs1143.severity = error
+
+# Remove redundant 'as' operator
+dotnet_diagnostic.rcs1145.severity = error
+
+# Composite enum value contains undefined flag
+dotnet_diagnostic.rcs1157.severity = error
+
+# Abstract type should not have public constructors
+dotnet_diagnostic.rcs1160.severity = error
+
+# Use 'is' operator instead of 'as' operator
+dotnet_diagnostic.rcs1172.severity = error
+
+# Use coalesce expression instead of 'if'
+dotnet_diagnostic.rcs1173.severity = error
+
+# Unused 'this' parameter
+dotnet_diagnostic.rcs1175.severity = error
+
+# Remove redundant base interface
+dotnet_diagnostic.rcs1182.severity = error
+
+# Use constant instead of field
+dotnet_diagnostic.rcs1187.severity = error
+
+# Remove redundant auto-property initialization
+dotnet_diagnostic.rcs1188.severity = error
+
+# Join string expressions
+dotnet_diagnostic.rcs1190.severity = error
+
+# Unnecessary usage of verbatim string literal
+dotnet_diagnostic.rcs1192.severity = error
+
+# Overriding member should not change 'params' modifier
+dotnet_diagnostic.rcs1193.severity = error
+
+# Use ^ operator
+dotnet_diagnostic.rcs1195.severity = error
+
+# Call extension method as instance method
+dotnet_diagnostic.rcs1196.severity = error
+
+# Avoid NullReferenceException
+dotnet_diagnostic.rcs1202.severity = error
+
+# Use EventArgs.Empty
+dotnet_diagnostic.rcs1204.severity = error
+
+# Order type parameter constraints
+dotnet_diagnostic.rcs1209.severity = error
+
+# Return completed task instead of returning null
+dotnet_diagnostic.rcs1210.severity = error
+
+# Unnecessary interpolated string
+dotnet_diagnostic.rcs1214.severity = error
+
+# Unnecessary unsafe context
+dotnet_diagnostic.rcs1216.severity = error
+
+# Simplify code branching
+dotnet_diagnostic.rcs1218.severity = error
+
+# Make method an extension method
+dotnet_diagnostic.rcs1224.severity = error
+
+# Make class sealed
+dotnet_diagnostic.rcs1225.severity = error
+
+# Unused element in documentation comment
+dotnet_diagnostic.rcs1228.severity = error
+
+# Order elements in documentation comment
+dotnet_diagnostic.rcs1232.severity = error
+
+# Optimize method call
+dotnet_diagnostic.rcs1235.severity = error
+
+# Use 'for' statement instead of 'while' statement
+dotnet_diagnostic.rcs1239.severity = error
+
+# Operator is unnecessary
+dotnet_diagnostic.rcs1240.severity = error
+
+# Duplicate word in a comment
+dotnet_diagnostic.rcs1243.severity = error
+
+# Remove unnecessary braces from record declaration
+dotnet_diagnostic.rcs1251.severity = error
+
+roslynator_infinite_loop_style = while
+# Applicable to: rcs1252
+
+# Normalize usage of infinite loop
+dotnet_diagnostic.rcs1252.severity = error
+
+roslynator_enum_flag_value_style = shift_operator
+# Applicable to: rcs1254
+
+# Normalize format of enum flag value
+dotnet_diagnostic.rcs1254.severity = error
+
+# Use enum field explicitly
+dotnet_diagnostic.rcs1257.severity = error
+
+# Unnecessary raw string literal
+dotnet_diagnostic.rcs1262.severity = error
+
+# Invalid reference in a documentation comment
+dotnet_diagnostic.rcs1263.severity = error
+
+roslynator_use_var = when_type_is_obvious
+# Applicable to: rcs1264
+
+# Use 'var' or explicit type
+dotnet_diagnostic.rcs1264.severity = error
+
+# Remove redundant catch block
+dotnet_diagnostic.rcs1265.severity = error
+
+
+#### Compiler diagnostic fixes ####
+
+
+roslynator_compiler_diagnostic_fix.cs0162.enabled = false
+roslynator_compiler_diagnostic_fix.cs0221.enabled = false
+roslynator_compiler_diagnostic_fix.cs0266.enabled = false
+roslynator_compiler_diagnostic_fix.cs0759.enabled = false
+roslynator_compiler_diagnostic_fix.cs1591.enabled = false
+roslynator_compiler_diagnostic_fix.cs8604.enabled = false
+
+
+#### Настройки анализатора MS ####
+
+
+#### IDE ####
+
+
+# IDE0004: Удаление ненужного приведения
+# none: в проекциях IQueryable исчезает узел Convert — EF получает другое дерево выражения (diagcheck IDE0004)
+dotnet_diagnostic.IDE0004.severity = none
+
+# IDE0028: Инициализацию коллекции можно упростить
+dotnet_diagnostic.IDE0028.severity = none
+
+# IDE0037: Имя можно упростить
+dotnet_diagnostic.IDE0037.severity = none
+
+# IDE0058: Значение выражения никогда не используется
+dotnet_diagnostic.IDE0058.severity = none
+
+# IDE0160: Преобразовать в namespace с заданной областью видимости блока
+dotnet_diagnostic.IDE0160.severity = none
+
+# IDE0160: Преобразовать в namespace с заданной областью видимости файла
+dotnet_diagnostic.IDE0161.severity = none
+
+# IDE0305: Используйте выражение для работы с коллекциями
+dotnet_diagnostic.IDE0305.severity = none
+
+# IDE2002: Между последовательными фигурными скобками не должно быть пустых строк
+dotnet_diagnostic.IDE2002.severity = none
+
+
+# IDE0017: Инициализацию объекта можно упростить
+dotnet_diagnostic.IDE0017.severity = suggestion
+
+# IDE0022: Использовать тело выражения для метода
+dotnet_diagnostic.IDE0022.severity = suggestion
+
+# IDE0045: Использовать условное выражение для присваивания
+# suggestion: меняется порядок вычисления получателя/индекса и приоритет исключений (diagcheck IDE0045)
+dotnet_diagnostic.IDE0045.severity = suggestion
+
+# IDE0051: Удалите неиспользуемые закрытые члены
+dotnet_diagnostic.IDE0051.severity = suggestion
+
+# IDE0059: Ненужное присваивание значения
+dotnet_diagnostic.IDE0059.severity = suggestion
+
+# IDE0130: Пространство имен не соответствует структуре папок
+dotnet_diagnostic.IDE0130.severity = suggestion
+
+# IDE0270: Использовать выражение объединения (проверка на null)
+# suggestion: после исключения остаётся старое значение поля, пропускается сеттер и меняется тип `var` (diagcheck IDE0270)
+dotnet_diagnostic.IDE0270.severity = suggestion
+
+# IDE0300: Использовать выражение коллекции для массива
+# suggestion: пустой массив становится общим экземпляром, вызов уходит в перегрузку с ReadOnlySpan (diagcheck IDE0300)
+dotnet_diagnostic.IDE0300.severity = suggestion
+
+# IDE0301: Использовать выражение коллекции для пустых коллекций
+# suggestion: теряется синглтон `X.Empty`, не вызывается его геттер и выбирается другая перегрузка (diagcheck IDE0301)
+dotnet_diagnostic.IDE0301.severity = suggestion
+
+# IDE0302: Использовать выражение коллекции для stackalloc
+dotnet_diagnostic.IDE0302.severity = suggestion
+
+# IDE0303: Использовать выражение коллекции для Create()
+dotnet_diagnostic.IDE0303.severity = suggestion
+
+# IDE0306: Использовать выражение коллекции для new
+dotnet_diagnostic.IDE0306.severity = suggestion
+
+# IDE0390: Сделать метод синхронным (async-метод без await)
+dotnet_diagnostic.IDE0390.severity = suggestion
+
+
+# IDE0001: Упростить имя
+dotnet_diagnostic.IDE0001.severity = warning
+
+# IDE0002: Упрощение доступа для элементов
+dotnet_diagnostic.IDE0002.severity = warning
+
+# IDE0005: Удаление ненужных директив using
 dotnet_diagnostic.IDE0005.severity = warning
 
-csharp_style_namespace_declarations = file_scoped:warning
+# IDE0030: Использовать выражение объединения (nullable)
+dotnet_diagnostic.IDE0030.severity = warning
 
-csharp_prefer_braces = true:warning
+# IDE0036: Порядок модификаторов (порядок задаёт csharp_preferred_modifier_order)
+dotnet_diagnostic.IDE0036.severity = warning
 
-# Требовать модификаторы доступа, кроме членов интерфейсов
-dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+# IDE0055: Исправление форматирования
+dotnet_diagnostic.IDE0055.severity = warning
 
+# IDE0074: Использовать составное присваивание объединения (??=)
+dotnet_diagnostic.IDE0074.severity = warning
+
+# IDE0330 Использовать "System.Threading.Lock"
+dotnet_diagnostic.IDE0330.severity = warning
+
+# IDE1006: Стили именования
+dotnet_diagnostic.IDE1006.severity = warning
+
+
+# IDE0019: Использовать сопоставление шаблонов (as с проверкой на null)
+dotnet_diagnostic.IDE0019.severity = error
+
+# IDE0065: Директивы using должны находиться вне namespace
+dotnet_diagnostic.IDE0065.severity = error
+
+# IDE0075: Упростить условное выражение
+dotnet_diagnostic.IDE0075.severity = error
+
+
+#### CA ####
+
+
+# CA1068: Параметры CancellationToken должны быть последними
+dotnet_diagnostic.CA1068.severity = suggestion
+
+# CA1711: Идентификаторы не должны иметь неверных суффиксов
+dotnet_diagnostic.CA1711.severity = suggestion
+
+# CA1822: Пометьте члены как статические
+dotnet_diagnostic.CA1822.severity = suggestion
+
+# CA1826: Используйте свойство вместо метода Linq Enumerable
+# suggestion: на явной реализации интерфейса фикс даёт CS0021; для пустой коллекции вместо InvalidOperationException летит ArgumentOutOfRangeException, а Last() вычисляет источник дважды (diagcheck CA1826)
+dotnet_diagnostic.CA1826.severity = suggestion
+
+# CA1834: Используйте StringBuilder.Append(char) для одно символьных строк
+# suggestion: `const string C = "a"` превращает в `const char C = 'a'`, и `C.Equals("a")` начинает возвращать false (diagcheck CA1834)
+dotnet_diagnostic.CA1834.severity = suggestion
+
+# CA1861: Избегайте массивов констант в качестве аргументов
+# suggestion: фикс выносит литерал в общее статическое поле; если вызываемый метод меняет массив, следующий вызов видит изменённые данные (diagcheck CA1861)
+dotnet_diagnostic.CA1861.severity = suggestion
+
+# CA1864: Предпочитать метод IDictionary.TryAdd(TKey, TValue)"
+# suggestion: фикс переносит `Add` впереди других операторов тела `if` — запись добавляется, даже если прежний код бросил исключение до неё (diagcheck CA1864)
+dotnet_diagnostic.CA1864.severity = suggestion
+
+# CA2254: Шаблон логирования должен быть статическим
+# suggestion: меняется шаблон и набор свойств в логе, для null и массивов меняется текст сообщения (diagcheck CA2254)
+dotnet_diagnostic.CA2254.severity = suggestion
+
+
+# CA1060: Переместите P/Invokes в класс NativeMethods
+dotnet_diagnostic.CA1060.severity = warning
+
+# CA1064: Исключения должны быть открытыми
+dotnet_diagnostic.CA1064.severity = warning
+
+# CA1713: Имена событий не должны содержать префикс "before" или "after"
+dotnet_diagnostic.CA1713.severity = warning
+
+# CA1724: Имена типов не должны совпадать с пространствами имен
+dotnet_diagnostic.CA1724.severity = warning
+
+# CA1806: Не игнорируйте результаты метода
+dotnet_diagnostic.CA1806.severity = warning
+
+# CA1842: Не используйте WhenAll с одной задачей
+dotnet_diagnostic.CA1842.severity = warning
+
+# CA1843: Не используйте WaitAll с одной задачей
+dotnet_diagnostic.CA1843.severity = warning
+
+# CA1847: Использовать знаковый литерал для поиска одного знака
+dotnet_diagnostic.CA1847.severity = warning
+
+# CA1859: Используйте конкретные типы, если это возможно для повышения производительности
+dotnet_diagnostic.CA1859.severity = warning
+
+# CA1869: Избегайте создания нового экземпляра "JsonSerializerOptions" для каждой операции сериализации. Выполняйте кэширование и повторно используйте экземпляры
+dotnet_diagnostic.CA1869.severity = warning
+
+# CA2201: Тип исключения зарезервирован средой выполнения
+dotnet_diagnostic.CA2201.severity = warning
+
+# CA2249: Рекомендуется использовать String.Contains вместо String.IndexOf
+dotnet_diagnostic.CA2249.severity = warning
+
+# CA2250: Использование ThrowIfCancellationRequested
+dotnet_diagnostic.CA2250.severity = warning
+
+# CA2253: Именованные заполнители не должны быть числовыми значениями
+dotnet_diagnostic.CA2253.severity = warning
+
+# CA2263: Предпочитать универсальную перегрузку, если тип известен
+dotnet_diagnostic.CA2263.severity = warning
+
+# Безопасность: категория включает правила, включённые по умолчанию
+# Проверены и не срабатывают в этом шаблоне, ключа не требуют:
+#   CA2255 — сборка шаблона исполняемая, а правило рассчитано на библиотеки;
+#   CA2258 — правило только для Visual Basic, шаблон на C#;
+#   CA2266 — программ на основе файла с точкой входа нет;
+#   CA3075 — категория Security делает правило действующим, но ни одна из 55 проверенных форм XML не дала срабатывания;
+#   CA3077 — то же: level=warning в SARIF, срабатываний нет ни на одной проверенной форме, включая документированную.
+dotnet_analyzer_diagnostic.category-Security.severity = warning
+
+# CA5358: Не используйте небезопасные режимы шифрования (выключено по умолчанию, категория его не включает)
+dotnet_diagnostic.CA5358.severity = warning
+
+
+# CA1065: Не вызывайте исключения в непредвиденных местах
+dotnet_diagnostic.CA1065.severity = error
+
+# CA1825: Избегайте выделения массива нулевой длины
+dotnet_diagnostic.CA1825.severity = error
+
+# CA1827: Не используйте Count()/LongCount() при использовании Any()
+dotnet_diagnostic.CA1827.severity = error
+
+# CA1828: Не используйте CountAsync/LongCountAsync при использовании AnyAsync
+dotnet_diagnostic.CA1828.severity = error
+
+# CA1829: Используйте свойство Length/Count вместо метода Enumerable.Count
+dotnet_diagnostic.CA1829.severity = error
+
+# CA1830: Предпочитайте строго типизированные перегрузки методов Добавления и вставки в StringBuilder
+dotnet_diagnostic.CA1830.severity = error
+
+# CA1835: Предпочитать перегрузки методов ReadAsync/WriteAsync, основанные на памяти, в классах, основанных на потоках
+dotnet_diagnostic.CA1835.severity = error
+
+# CA1836: Предпочитать IsEmpty over Count при наличии
+dotnet_diagnostic.CA1836.severity = error
+
+# CA1837: Используйте Environment.ProcessId вместо Process.GetCurrentProcess(). Идентификатор
+dotnet_diagnostic.CA1837.severity = error
+
+# CA1839. Использование Environment.ProcessPath вместо Process.GetCurrentProcess().MainModule.FileName
+dotnet_diagnostic.CA1839.severity = error
+
+# CA1840. Использование Environment.CurrentManagedThreadId вместо Thread.CurrentThread.ManagedThreadId
+dotnet_diagnostic.CA1840.severity = error
+
+# CA1841: Предпочтение словарных методов Contains
+dotnet_diagnostic.CA1841.severity = error
+
+# CA1845: Используйте string.Concat на основе диапазона
+dotnet_diagnostic.CA1845.severity = error
+
+# CA1846: Предпочтение AsSpan вместо Substring
+dotnet_diagnostic.CA1846.severity = error
+
+# CA1853: Ненужный вызов "Dictionary.ContainsKey(key)"
+dotnet_diagnostic.CA1853.severity = error
+
+# CA1854: Предпочитать IDictionary.TryGetValue(TKey, out TValue) метод
+dotnet_diagnostic.CA1854.severity = error
+
+# CA1858: Используйте StartsWith вместо IndexOf
+dotnet_diagnostic.CA1858.severity = error
+
+# CA1868: Ненужный вызов "Contains" для наборов
+dotnet_diagnostic.CA1868.severity = error
+
+# CA1870: Использование кэшированного экземпляра SearchValues
+dotnet_diagnostic.CA1870.severity = error
+
+# CA2017: Несоответствие счетчика параметров
+dotnet_diagnostic.CA2017.severity = error
+
+# CA2208: Правильно создавайте экземпляры аргументов исключений
+dotnet_diagnostic.CA2208.severity = error
+
+# CA2214: Не вызывайте переопределяемые методы в конструкторах
+dotnet_diagnostic.CA2214.severity = error
+
+# CA2219: Не создавайте исключения в предложениях исключений
+dotnet_diagnostic.CA2219.severity = error
+
+# CA2244: Не повторяйте инициализации индексированного элемента
+dotnet_diagnostic.CA2244.severity = error
+
+# CA2247: Аргумент TaskCompletionSource содержит перечисление TaskContinuationsOptions вместо TaskCreationOptions
+dotnet_diagnostic.CA2247.severity = error
+
+# CA2248: Укажите правильный аргумент перечисления для Enum.HasFlag
+dotnet_diagnostic.CA2248.severity = error
+
+# CA2260: Правильно реализуйте универсальные математические интерфейсы
+dotnet_diagnostic.CA2260.severity = error
+
+# CA2261: Не используйте ConfigureAwaitOptions.SuppressThrowing его Task<TResult>
+dotnet_diagnostic.CA2261.severity = error
+
+# CA2264: Не передайте значимый тип в ArgumentNullException.ThrowIfNull
+dotnet_diagnostic.CA2264.severity = error
+
+
+#### CS ####
+
+
+# CS1591: Отсутствует комментарий XML
+dotnet_diagnostic.CS1591.severity = none
+
+
+# CS0219: Переменная назначена, но ее значение не используется
+dotnet_diagnostic.CS0219.severity = suggestion
+
+# CS0472: Результат сравнения значения типа с null всегда одинаков
+# suggestion: удаляется проверка отсутствующей строки left join — в проекции EF теряется различие null и значения (diagcheck CS0472)
+dotnet_diagnostic.CS0472.severity = suggestion
+
+# CS0612: Является устаревшим
+dotnet_diagnostic.CS0612.severity = suggestion
+
+# CS0618: Является устаревшим
+dotnet_diagnostic.CS0618.severity = suggestion
+
+# CS1717: Присвоение той же переменной
+# suggestion: фикс подставляет `this.` в предположении, что имелось в виду поле; при затенении локальной переменной поведение молча меняется (diagcheck CS1717)
+dotnet_diagnostic.CS1717.severity = suggestion
+
+# CS1718: Сравнение с той же переменной
+# suggestion: фикс подставляет `this.`, и гарантированно истинное сравнение превращается в сравнение с полем — результат меняется (diagcheck CS1718)
+dotnet_diagnostic.CS1718.severity = suggestion
+
+# CS8524: Выражение switch не обрабатывает значение по умолчанию
+dotnet_diagnostic.CS8524.severity = suggestion
+
+# CS8618: Поле, не допускающее значения NULL, должно содержать значение, отличное от NULL
+# suggestion: фикс добавляет `required` к приватным полям публичных классов → CS9032; меняет публичный API (TMC)
+dotnet_diagnostic.CS8618.severity = suggestion
+
+
+# CS0162: Обнаружен недостижимый код
+dotnet_diagnostic.CS0162.severity = warning
+
+
+# CS0464: Результатом сравнения с пустым значением типа "тип" всегда является "false"
+dotnet_diagnostic.CS0464.severity = error
+
+# CS0652: Сравнение с целочисленной константой не имеет смысла, константа находится вне диапазона значений типа
+dotnet_diagnostic.CS0652.severity = error
+
+# CS0665: if (i = true)
+dotnet_diagnostic.CS0665.severity = error
+
+# CS0728: Неправильное назначение аргумента оператора using или lock
+dotnet_diagnostic.CS0728.severity = error
+
+# CS1058: Предыдущее предложение catch уже перехватывает все исключения
+dotnet_diagnostic.CS1058.severity = error
+
+# CS8073: Результат сравнения структуры с null всегда одинаков
+dotnet_diagnostic.CS8073.severity = error
+
+
+#### Дубли ####
+
+
+# Add braces
+dotnet_diagnostic.rcs1007.severity = none
+dotnet_diagnostic.IDE0011.severity = error
+
+# Add new line before embedded statement
+dotnet_diagnostic.rcs0030.severity = none
+dotnet_diagnostic.IDE2001.severity = error
+
+# Add blank line between closing brace and next statement
+dotnet_diagnostic.rcs0008.severity = none
+dotnet_diagnostic.IDE2003.severity = error
+
+# Use 'Count/Length' property instead of 'Any' method
+# suggestion: меняет тип исключения, обращения к Count/перечислителю и может изменить результат (diagcheck RCS1080)
+dotnet_diagnostic.rcs1080.severity = suggestion
+# CA1860: Избегайте использования метода расширения "Enumerable.Any()"
+dotnet_diagnostic.CA1860.severity = none
+
+# Remove original exception from throw statement
+# Roslynator отключён: `ex = new Wrapper(ex); throw ex;` превращает в `throw;`, и обёртка теряется
+dotnet_diagnostic.rcs1044.severity = none
+# CA2200: Повторное порождение перехваченного исключения изменяет сведения стека
+dotnet_diagnostic.CA2200.severity = error
+
+# Use nameof operator
+dotnet_diagnostic.rcs1015.severity = none
+# CA1507: Используйте nameof вместо string
+dotnet_diagnostic.CA1507.severity = warning
+
+# Use compound assignment
+# Roslynator отключён: `Next().Value = Next().Value + 1` превращает в `+= 1`, и число вызовов Next() меняется
+dotnet_diagnostic.rcs1058.severity = none
+dotnet_diagnostic.IDE0054.severity = error
+
+# Use auto-implemented property
+dotnet_diagnostic.rcs1085.severity = none
+# warning: удаляет поле — рефлексия его не находит, меняется порядок инициализации (diagcheck IDE0032)
+dotnet_diagnostic.IDE0032.severity = warning
+
+# Make field read-only
+dotnet_diagnostic.rcs1169.severity = none
+# warning: при другой ветви директивы сборка падает с CS0191, запись через рефлексию теряется (diagcheck IDE0044)
 dotnet_diagnostic.IDE0044.severity = warning
 
-# Сделать поле readonly
-dotnet_diagnostic.IDE0044.severity = warning
+# Use conditional access
+# none: `?.` попадает в join-ключ query-syntax IQueryable — сборка падает с CS8072, ломается 9 из 11 подавлений (diagcheck RCS1146)
+dotnet_diagnostic.rcs1146.severity = none
+# none: фикс `x != null ? x.P : null` → `x?.P` попадает в query-syntax IQueryable (EF), где `?.` запрещён → CS8072 (diagcheck IDE0031)
+dotnet_diagnostic.IDE0031.severity = none
 
-# Удалять ненужные using
-dotnet_diagnostic.IDE0005.severity = warning
+# Use coalesce expression instead of conditional expression
+# none: для nullable-типа фикс выдаёт некомпилируемый код `(decimal??)x ?? q` — CS1525/CS1003 (diagcheck RCS1084)
+dotnet_diagnostic.rcs1084.severity = none
+# none: фикс схлопывает двойное чтение получателя и обходит перегруженные ==/!= (diagcheck IDE0029)
+dotnet_diagnostic.IDE0029.severity = none
+
+# Simplify 'default' expression
+dotnet_diagnostic.rcs1244.severity = none
+dotnet_diagnostic.IDE0034.severity = error
+
+# Add parentheses when necessary
+dotnet_diagnostic.rcs1123.severity = none
+dotnet_diagnostic.IDE0048.severity = error
+
+# Duplicate enum value
+# suggestion: фикс заменяет повтор ссылкой на член; на взаимных ссылках получается циклическое определение (CS0110), а второй проход меняет результат первого (diagcheck RCS1234)
+dotnet_diagnostic.rcs1234.severity = suggestion
+# CA1069: Перечисления не должны иметь повторяющиеся значения
+dotnet_diagnostic.CA1069.severity = none
+
+# Simplify argument null check
+dotnet_diagnostic.rcs1255.severity = warning
+# CA1510 отключён: `if (value == null) throw new ArgumentNullException(nameof(other))` превращает в `ThrowIfNull(value)`, и ParamName меняется
+dotnet_diagnostic.CA1510.severity = none
+
+# Unused parameter
+dotnet_diagnostic.rcs1163.severity = warning
+# IDE0060: Удалите неиспользуемый параметр
+dotnet_diagnostic.IDE0060.severity = warning
+
+
+#### Сочетания с правилами .NET ####
+
+
+# Static member in generic type should use a type parameter
+# Roslynator: не флагует члены с T в сигнатуре (`Result<T>.Ok(T)`) и видит internal-типы. Автофикса нет ни у одной стороны
+dotnet_diagnostic.rcs1158.severity = error
+# CA1000: Не объявляйте статические элементы в универсальных типах
+dotnet_diagnostic.CA1000.severity = none
+
+# Make class static
+# suggestion: фикс делает `static` базовый класс (CS0709) и тип, используемый как аргумент типа (CS0718), и ломает сборку.
+dotnet_diagnostic.rcs1102.severity = suggestion
+# CA1052: Статические классы-держатели должны быть Static или NotInheritable (тот же фикс и те же поломки)
+dotnet_diagnostic.CA1052.severity = none
+
+# CA1852: Seal internal types
+# Это не пара RCS1102. Отключено: фикс ставит `sealed` классу с `virtual`-членом (CS0549)
+dotnet_diagnostic.CA1852.severity = none
+
+# Use anonymous function or method group
+roslynator_use_anonymous_function_or_method_group = method_group
+dotnet_diagnostic.rcs1207.severity = warning
+dotnet_diagnostic.IDE0039.severity = none
+
+# IDE0200: Remove unnecessary lambda expression
+# none — включена сторона RCS1207 (см. выше): её фикс безопаснее и срабатывает на тех же формах.
+# У IDE0200 снятие `async`-обёртки переносит исключение из задачи в место вызова делегата,
+# а получатель `x => Current.Transform(x)` привязывается один раз вместо вызова (diagcheck IDE0200)
+dotnet_diagnostic.IDE0200.severity = none
