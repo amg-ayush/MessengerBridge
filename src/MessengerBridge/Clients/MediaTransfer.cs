@@ -7,10 +7,14 @@ namespace MessengerBridge.Clients;
 /// </summary>
 public static class MediaTransfer
 {
-    /// <summary>Предел загрузки файлов в облачный Telegram Bot API: 50 МиБ.</summary>
+    /// <summary>
+    /// Предел загрузки файлов в облачный Telegram Bot API: 50 МиБ.
+    /// </summary>
     public const long MaxBytes = 50L * 1024 * 1024;
 
-    /// <summary>Проверяет абсолютный HTTPS-адрес без встроенных учётных данных.</summary>
+    /// <summary>
+    /// Проверяет абсолютный HTTPS-адрес без встроенных учётных данных.
+    /// </summary>
     /// <param name="url">Ссылка, полученная от API мессенджера.</param>
     /// <returns>Проверенный адрес файла.</returns>
     /// <exception cref="AttachmentException">Ссылка отсутствует или имеет недопустимый формат.</exception>
@@ -27,7 +31,9 @@ public static class MediaTransfer
         return address;
     }
 
-    /// <summary>Скачивает файл, следуя не более чем пяти HTTPS-перенаправлениям без передачи авторизации.</summary>
+    /// <summary>
+    /// Скачивает файл, следуя не более чем пяти HTTPS-перенаправлениям без передачи авторизации.
+    /// </summary>
     /// <param name="http">HTTP-клиент без заголовка авторизации бота.</param>
     /// <param name="url">Адрес загрузки.</param>
     /// <param name="attachment">Описание файла.</param>

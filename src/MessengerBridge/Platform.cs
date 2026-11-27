@@ -5,9 +5,13 @@ namespace MessengerBridge;
 /// </summary>
 public enum Platform
 {
-    /// <summary>Мессенджер Telegram.</summary>
+    /// <summary>
+    /// Мессенджер Telegram.
+    /// </summary>
     Telegram = 0,
 
-    /// <summary>Мессенджер MAX.</summary>
+    /// <summary>
+    /// Мессенджер MAX.
+    /// </summary>
     Max = 1
 }

@@ -5,10 +5,14 @@ using Xunit;
 
 namespace MessengerBridge.Tests;
 
-/// <summary>Проверяет корректность текстовых копий опросов и явное обозначение ограничений голосования.</summary>
+/// <summary>
+/// Проверяет корректность текстовых копий опросов и явное обозначение ограничений голосования.
+/// </summary>
 public sealed class PollTests
 {
-    /// <summary>Проверяет пересылку опроса с вопросом, вариантами, данными API и ссылкой публичной группы.</summary>
+    /// <summary>
+    /// Проверяет пересылку опроса с вопросом, вариантами, данными API и ссылкой публичной группы.
+    /// </summary>
     [Fact]
     public void TelegramPollCopyIncludesSnapshotAndOriginalLink()
     {
@@ -34,7 +38,9 @@ public sealed class PollTests
         Assert.Empty(message.Attachments!);
     }
 
-    /// <summary>Проверяет ссылки приватных супергрупп и отсутствие вымышленных ссылок обычных групп.</summary>
+    /// <summary>
+    /// Проверяет ссылки приватных супергрупп и отсутствие вымышленных ссылок обычных групп.
+    /// </summary>
     /// <param name="type">Тип исходного чата.</param>
     /// <param name="id">Идентификатор чата.</param>
     /// <param name="hasLink">Должна ли присутствовать ссылка на сообщение.</param>
@@ -62,7 +68,9 @@ public sealed class PollTests
         }
     }
 
-    /// <summary>Проверяет закрытый опрос с несколькими вариантами без суммирования голосов вместо числа участников.</summary>
+    /// <summary>
+    /// Проверяет закрытый опрос с несколькими вариантами без суммирования голосов вместо числа участников.
+    /// </summary>
     [Fact]
     public void ClosedMultipleChoicePollKeepsVoterTotal()
     {
@@ -76,7 +84,9 @@ public sealed class PollTests
         Assert.DoesNotContain("Проголосовало участников: 4.", text);
     }
 
-    /// <summary>Проверяет, что текстовая копия викторины не раскрывает правильный вариант и объяснение.</summary>
+    /// <summary>
+    /// Проверяет, что текстовая копия викторины не раскрывает правильный вариант и объяснение.
+    /// </summary>
     [Fact]
     public void QuizCopyDoesNotRevealCorrectAnswer()
     {
@@ -91,7 +101,9 @@ public sealed class PollTests
         Assert.DoesNotContain("правильный", text);
     }
 
-    /// <summary>Проверяет отсутствие вымышленных нулевых результатов и настроек в неполных событиях.</summary>
+    /// <summary>
+    /// Проверяет отсутствие вымышленных нулевых результатов и настроек в неполных событиях.
+    /// </summary>
     [Fact]
     public void PartialPollDoesNotInventResultsOrMode()
     {
@@ -103,7 +115,9 @@ public sealed class PollTests
         Assert.DoesNotContain("Статус на момент пересылки:", text);
     }
 
-    /// <summary>Проверяет понятное пояснение при встрече недокументированного типа опроса MAX без догадок о его схеме.</summary>
+    /// <summary>
+    /// Проверяет понятное пояснение при встрече недокументированного типа опроса MAX без догадок о его схеме.
+    /// </summary>
     [Fact]
     public void MaxPollClearlyReportsUnsupportedVoting()
     {
@@ -116,7 +130,9 @@ public sealed class PollTests
         Assert.DoesNotContain("[Вложение MAX: poll]", text);
     }
 
-    /// <summary>Разбирает тестовый JSON с независимым временем жизни.</summary>
+    /// <summary>
+    /// Разбирает тестовый JSON с независимым временем жизни.
+    /// </summary>
     /// <param name="json">Строка тестового сценария.</param>
     /// <returns>Копия корневого JSON-элемента.</returns>
     private static JsonElement Json(string json)

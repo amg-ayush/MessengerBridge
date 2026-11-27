@@ -4,10 +4,14 @@ using MessengerBridge.Clients;
 
 namespace MessengerBridge.Services;
 
-/// <summary>Извлекает медиа, подписи и ссылки без потери нетекстового содержимого.</summary>
+/// <summary>
+/// Извлекает медиа, подписи и ссылки без потери нетекстового содержимого.
+/// </summary>
 public static class MessageContent
 {
-    /// <summary>Читает подпись, скрытые ссылки, источник пересылки и текстовые представления специальных сообщений Telegram.</summary>
+    /// <summary>
+    /// Читает подпись, скрытые ссылки, источник пересылки и текстовые представления специальных сообщений Telegram.
+    /// </summary>
     /// <param name="message">Объект сообщения Telegram.</param>
     /// <returns>Текст, пригодный для пересылки без привязки к разметке платформы.</returns>
     public static string TelegramText(JsonElement message)
@@ -84,7 +88,9 @@ public static class MessageContent
         return body;
     }
 
-    /// <summary>Выбирает исходный файл Telegram, включая наибольший размер фотографии.</summary>
+    /// <summary>
+    /// Выбирает исходный файл Telegram, включая наибольший размер фотографии.
+    /// </summary>
     /// <param name="message">Объект сообщения Telegram.</param>
     /// <returns>Описание файла либо пустой список для текстового сообщения.</returns>
     public static IReadOnlyList<MessageAttachment> TelegramAttachments(JsonElement message)
@@ -144,7 +150,9 @@ public static class MessageContent
         return [];
     }
 
-    /// <summary>Читает текст MAX, скрытые ссылки, контакты, геопозиции и пояснения неподдерживаемых вложений.</summary>
+    /// <summary>
+    /// Читает текст MAX, скрытые ссылки, контакты, геопозиции и пояснения неподдерживаемых вложений.
+    /// </summary>
     /// <param name="body">Объект содержимого сообщения MAX.</param>
     /// <returns>Текст сообщения с доступными внешними ссылками; пустая строка, если тело отсутствует.</returns>
     public static string MaxText(JsonElement body)
@@ -221,7 +229,9 @@ public static class MessageContent
         return text.Trim();
     }
 
-    /// <summary>Извлекает все доступные файлы MAX; видео сохраняет токен для получения MP4.</summary>
+    /// <summary>
+    /// Извлекает все доступные файлы MAX; видео сохраняет токен для получения MP4.
+    /// </summary>
     /// <param name="body">Содержимое сообщения MAX.</param>
     /// <param name="messageId">Идентификатор внешнего сообщения MAX для обновления ссылки; null использует mid из body.</param>
     /// <returns>Упорядоченный список медиафайлов.</returns>
@@ -253,7 +263,9 @@ public static class MessageContent
         return result;
     }
 
-    /// <summary>Формирует строку источника пересланного сообщения Telegram из forward_origin или устаревших полей.</summary>
+    /// <summary>
+    /// Формирует строку источника пересланного сообщения Telegram из forward_origin или устаревших полей.
+    /// </summary>
     /// <param name="message">Объект сообщения Telegram.</param>
     /// <returns>Заголовок источника пересылки либо null, если сообщение не пересылалось.</returns>
     public static string? TelegramForwardLabel(JsonElement message)
@@ -292,7 +304,9 @@ public static class MessageContent
         return (message.Number("forward_date") is not null) ? "Пересланное сообщение" : null;
     }
 
-    /// <summary>Формирует строку источника пересланного сообщения MAX из объекта link.</summary>
+    /// <summary>
+    /// Формирует строку источника пересланного сообщения MAX из объекта link.
+    /// </summary>
     /// <param name="link">Объект LinkedMessage с типом forward.</param>
     /// <returns>Заголовок источника пересылки.</returns>
     public static string MaxForwardLabel(JsonElement link)
@@ -306,7 +320,9 @@ public static class MessageContent
         return (!string.IsNullOrWhiteSpace(senderName)) ? $"Переслано от {senderName}" : "Пересланное сообщение";
     }
 
-    /// <summary>Объединяет подпись источника пересылки, текст пересланного сообщения и признак наличия медиа.</summary>
+    /// <summary>
+    /// Объединяет подпись источника пересылки, текст пересланного сообщения и признак наличия медиа.
+    /// </summary>
     /// <param name="originLabel">Строка вида «Переслано от ...» или «Пересланное сообщение».</param>
     /// <param name="bodyText">Текст пересланного сообщения.</param>
     /// <param name="hasAttachments">Есть ли у пересланного сообщения вложения.</param>
@@ -328,14 +344,18 @@ public static class MessageContent
             : $"{originLabel}:\n[Пересланное сообщение без доступного содержимого]";
     }
 
-    /// <summary>Форматирует название исходного чата или канала и необязательную подпись автора.</summary>
+    /// <summary>
+    /// Форматирует название исходного чата или канала и необязательную подпись автора.
+    /// </summary>
     private static string FormatOriginChat(JsonElement origin, string chatProperty)
     {
         string chatName = (origin.TryGetProperty(chatProperty, out JsonElement chat)) ? chat.ChatName() : "";
         return WithSignature(chatName, origin.Text("author_signature"));
     }
 
-    /// <summary>Добавляет подпись автора к названию чата или канала, если оба присутствуют.</summary>
+    /// <summary>
+    /// Добавляет подпись автора к названию чата или канала, если оба присутствуют.
+    /// </summary>
     private static string WithSignature(string name, string? signature)
     {
         string? trimmed = signature?.Trim();
@@ -347,7 +367,9 @@ public static class MessageContent
         return (!string.IsNullOrWhiteSpace(name)) ? name : trimmed ?? "";
     }
 
-    /// <summary>Формирует текст подписи пересылки в зависимости от типа источника Telegram.</summary>
+    /// <summary>
+    /// Формирует текст подписи пересылки в зависимости от типа источника Telegram.
+    /// </summary>
     private static string FormatForwardLabelByKind(string? type, string name)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -363,7 +385,9 @@ public static class MessageContent
         };
     }
 
-    /// <summary>Создаёт описание файла Telegram с именем, типом и размером.</summary>
+    /// <summary>
+    /// Создаёт описание файла Telegram с именем, типом и размером.
+    /// </summary>
     /// <param name="file">JSON-объект файла.</param>
     /// <param name="type">Нормализованный тип вложения.</param>
     /// <param name="name">Имя по умолчанию.</param>
@@ -373,7 +397,9 @@ public static class MessageContent
         new(type, FileId: file.Text("file_id"), FileName: file.Text("file_name") ?? name,
             Size: file.Number("file_size"), ContentType: file.Text("mime_type") ?? mime);
 
-    /// <summary>Возвращает массив вложений либо пустой список.</summary>
+    /// <summary>
+    /// Возвращает массив вложений либо пустой список.
+    /// </summary>
     /// <param name="body">Содержимое MAX.</param>
     /// <returns>Вложения без изменения исходного JSON.</returns>
     private static JsonElement.ArrayEnumerator Attachments(JsonElement body) =>
@@ -383,20 +409,26 @@ public static class MessageContent
             ? array.EnumerateArray()
             : default;
 
-    /// <summary>Читает размер изображения для выбора наибольшего варианта.</summary>
+    /// <summary>
+    /// Читает размер изображения для выбора наибольшего варианта.
+    /// </summary>
     /// <param name="item">JSON-объект изображения.</param>
     /// <param name="field">Ширина или высота.</param>
     /// <returns>Значение поля либо 0.</returns>
     private static long Number(JsonElement item, string field) => item.Number(field) ?? 0;
 
-    /// <summary>Дописывает скрытую ссылку, если она ещё не присутствует в тексте.</summary>
+    /// <summary>
+    /// Дописывает скрытую ссылку, если она ещё не присутствует в тексте.
+    /// </summary>
     /// <param name="text">Исходный текст.</param>
     /// <param name="url">URL либо null.</param>
     /// <returns>Текст с доступным адресом ссылки.</returns>
     private static string AddLink(string text, string? url) => (string.IsNullOrWhiteSpace(url) || text.Contains(url, StringComparison.Ordinal))
         ? text : text + "\n" + url;
 
-    /// <summary>Дописывает географические координаты и ссылку на карту.</summary>
+    /// <summary>
+    /// Дописывает географические координаты и ссылку на карту.
+    /// </summary>
     /// <param name="text">Исходный текст.</param>
     /// <param name="location">Объект с latitude и longitude.</param>
     /// <returns>Текст с местоположением.</returns>
@@ -414,7 +446,9 @@ public static class MessageContent
         return text + $"\nГеопозиция: {lat}, {lon}\nhttps://maps.google.com/?q={lat},{lon}";
     }
 
-    /// <summary>Сохраняет внешние ссылки кнопок без переноса действий бота.</summary>
+    /// <summary>
+    /// Сохраняет внешние ссылки кнопок без переноса действий бота.
+    /// </summary>
     /// <param name="text">Исходный текст.</param>
     /// <param name="rows">Двумерный массив кнопок.</param>
     /// <returns>Текст с адресами кнопок.</returns>

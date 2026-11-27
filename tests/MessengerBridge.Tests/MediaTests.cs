@@ -10,10 +10,14 @@ using Xunit;
 
 namespace MessengerBridge.Tests;
 
-/// <summary>Проверяет передачу файлов между реальными клиентами через подставной HTTP-транспорт.</summary>
+/// <summary>
+/// Проверяет передачу файлов между реальными клиентами через подставной HTTP-транспорт.
+/// </summary>
 public sealed class MediaTests
 {
-    /// <summary>Проверяет фото без текста, выбор наибольшего размера и скрытую ссылку в подписи.</summary>
+    /// <summary>
+    /// Проверяет фото без текста, выбор наибольшего размера и скрытую ссылку в подписи.
+    /// </summary>
     [Fact]
     public void TelegramPhotoAndCaptionLinksArePreserved()
     {
@@ -39,7 +43,9 @@ public sealed class MediaTests
         Assert.Equal("🎃 Анна из Телеграм", Assert.Single(MessageFormatter.Format(Platform.Telegram, batch.Messages[0])));
     }
 
-    /// <summary>Проверяет типы Telegram, которые раньше отбрасывались вместе с сообщением.</summary>
+    /// <summary>
+    /// Проверяет типы Telegram, которые раньше отбрасывались вместе с сообщением.
+    /// </summary>
     /// <param name="field">Поле исходного медиа.</param>
     /// <param name="type">Ожидаемый тип для передачи.</param>
     [Theory]
@@ -61,7 +67,9 @@ public sealed class MediaTests
         Assert.Equal("source-file", attachment.FileId);
     }
 
-    /// <summary>Проверяет передачу статического кадра и видеосоставляющей live photo без дублирования кадра совместимости.</summary>
+    /// <summary>
+    /// Проверяет передачу статического кадра и видеосоставляющей live photo без дублирования кадра совместимости.
+    /// </summary>
     [Fact]
     public void LivePhotoKeepsPhotoAndVideoOnce()
     {
@@ -78,7 +86,9 @@ public sealed class MediaTests
         Assert.Equal("video", attachments[1].Type);
     }
 
-    /// <summary>Проверяет несколько вложений MAX, ссылки, геопозицию и текстовый резерв для стикера.</summary>
+    /// <summary>
+    /// Проверяет несколько вложений MAX, ссылки, геопозицию и текстовый резерв для стикера.
+    /// </summary>
     [Fact]
     public void MaxAttachmentsLinksAndSpecialContentArePreserved()
     {
@@ -107,7 +117,9 @@ public sealed class MediaTests
         Assert.Contains("[Стикер MAX: sticker-code]", message.Text);
     }
 
-    /// <summary>Проверяет миграцию прежней базы, отсутствие повторных вложений и сохранение токена после перезапуска.</summary>
+    /// <summary>
+    /// Проверяет миграцию прежней базы, отсутствие повторных вложений и сохранение токена после перезапуска.
+    /// </summary>
     /// <returns>Задача проверки SQLite.</returns>
     [Fact]
     public async Task MediaQueueMigratesOldDatabaseAndPersistsPreparedToken()
@@ -175,7 +187,9 @@ public sealed class MediaTests
         }
     }
 
-    /// <summary>Проверяет полную передачу фото Telegram в MAX и повтор без повторной загрузки при обработке вложения.</summary>
+    /// <summary>
+    /// Проверяет полную передачу фото Telegram в MAX и повтор без повторной загрузки при обработке вложения.
+    /// </summary>
     /// <returns>Задача проверки HTTP-запросов.</returns>
     [Fact]
     public async Task TelegramPhotoUploadsToMaxAndRetriesUsingSameToken()
@@ -239,7 +253,9 @@ public sealed class MediaTests
         Assert.Equal(2, sends);
     }
 
-    /// <summary>Проверяет XML-ответы загрузки аудио и видео, а также JSON-токен произвольного файла MAX.</summary>
+    /// <summary>
+    /// Проверяет XML-ответы загрузки аудио и видео, а также JSON-токен произвольного файла MAX.
+    /// </summary>
     /// <param name="type">Исходный тип Telegram.</param>
     /// <param name="uploadType">Тип загрузки MAX.</param>
     /// <returns>Задача проверки этапов загрузки.</returns>
@@ -282,7 +298,9 @@ public sealed class MediaTests
         Assert.Equal("ready", prepared.UploadedToken);
     }
 
-    /// <summary>Проверяет скачивание MAX и multipart-отправку основных типов в Telegram с сохранением подписи и байтов.</summary>
+    /// <summary>
+    /// Проверяет скачивание MAX и multipart-отправку основных типов в Telegram с сохранением подписи и байтов.
+    /// </summary>
     /// <param name="type">Тип исходного вложения.</param>
     /// <param name="method">Ожидаемый метод Telegram.</param>
     /// <param name="field">Ожидаемое multipart-поле файла.</param>
@@ -332,7 +350,9 @@ public sealed class MediaTests
         Assert.Equal("123", await telegram.SendAttachmentAsync(-1, "[MAX] Борис\nПодпись https://example.com", attachment, max, default));
     }
 
-    /// <summary>Проверяет извлечение retry_after при HTTP 200 OK с ok=false в SendAttachmentAsync Telegram.</summary>
+    /// <summary>
+    /// Проверяет извлечение retry_after при HTTP 200 OK с ok=false в SendAttachmentAsync Telegram.
+    /// </summary>
     /// <returns>Задача проверки обработки ошибки.</returns>
     [Fact]
     public async Task TelegramSendAttachmentOkFalseWith200ExtractsRetryAfter()
@@ -355,7 +375,9 @@ public sealed class MediaTests
         Assert.Equal(17, error.RetryAfterSeconds);
     }
 
-    /// <summary>Проверяет обновление истёкшей ссылки по сообщению MAX, выбор нужного файла и удаление временного файла.</summary>
+    /// <summary>
+    /// Проверяет обновление истёкшей ссылки по сообщению MAX, выбор нужного файла и удаление временного файла.
+    /// </summary>
     /// <returns>Задача проверки загрузки.</returns>
     [Fact]
     public async Task MaxDownloadRefreshesMatchingAttachmentAndDeletesTemporaryFile()
@@ -393,7 +415,9 @@ public sealed class MediaTests
         Assert.False(File.Exists(temporaryPath));
     }
 
-    /// <summary>Проверяет пересылку медиа из MAX в link.message и обновление ссылки через внешнее сообщение.</summary>
+    /// <summary>
+    /// Проверяет пересылку медиа из MAX в link.message и обновление ссылки через внешнее сообщение.
+    /// </summary>
     /// <returns>Задача проверки пересланного вложения MAX.</returns>
     [Fact]
     public async Task MaxForwardedAttachmentIsExtractedAndRefreshesFromLinkMessage()
@@ -435,7 +459,9 @@ public sealed class MediaTests
         Assert.Equal(new byte[] { 7, 8 }, bytes);
     }
 
-    /// <summary>Проверяет подпись источника пересылки для пересланного фото Telegram без текста.</summary>
+    /// <summary>
+    /// Проверяет подпись источника пересылки для пересланного фото Telegram без текста.
+    /// </summary>
     [Fact]
     public void TelegramForwardedPhotoWithoutCaptionIncludesForwardOrigin()
     {
@@ -450,7 +476,9 @@ public sealed class MediaTests
         Assert.Equal("fwd-photo", Assert.Single(message.Attachments!).FileId);
     }
 
-    /// <summary>Проверяет ограничение размеров до сетевого запроса и запрет небезопасных URL.</summary>
+    /// <summary>
+    /// Проверяет ограничение размеров до сетевого запроса и запрет небезопасных URL.
+    /// </summary>
     /// <returns>Задача проверки ограничений.</returns>
     [Fact]
     public async Task OversizedAndUnsafeAttachmentsAreRejectedWithoutNetwork()
@@ -467,14 +495,18 @@ public sealed class MediaTests
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("https://secret@cdn.example/file"));
     }
 
-    /// <summary>Создаёт JSON-ответ подставного сервера.</summary>
+    /// <summary>
+    /// Создаёт JSON-ответ подставного сервера.
+    /// </summary>
     /// <param name="json">Тело ответа.</param>
     /// <param name="status">HTTP-статус.</param>
     /// <returns>Ответ с JSON-содержимым.</returns>
     private static HttpResponseMessage Response(string json, HttpStatusCode status = HttpStatusCode.OK) =>
         new(status) { Content = new StringContent(json) };
 
-    /// <summary>Разбирает тестовый JSON с независимым временем жизни.</summary>
+    /// <summary>
+    /// Разбирает тестовый JSON с независимым временем жизни.
+    /// </summary>
     /// <param name="json">Тестовый JSON.</param>
     /// <returns>Копия корневого элемента.</returns>
     private static JsonElement Json(string json)

@@ -151,14 +151,18 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         return new PollBatch(next, messages);
     }
 
-    /// <summary>Проверяет служебные псевдо-боты Telegram, представляющие анонимных администраторов и каналы.</summary>
+    /// <summary>
+    /// Проверяет служебные псевдо-боты Telegram, представляющие анонимных администраторов и каналы.
+    /// </summary>
     /// <param name="sender">JSON-объект отправителя from.</param>
     /// <returns>true для GroupAnonymousBot и Channel_Bot.</returns>
     private static bool IsTelegramPseudoBot(JsonElement sender) =>
         sender.Number("id") is 1087968824 or 136817688
             || sender.Text("username") is "GroupAnonymousBot" or "Channel_Bot";
 
-    /// <summary>Выбирает отображаемое имя отправителя с учётом каналов, анонимных администраторов и подписи.</summary>
+    /// <summary>
+    /// Выбирает отображаемое имя отправителя с учётом каналов, анонимных администраторов и подписи.
+    /// </summary>
     /// <param name="message">Объект сообщения Telegram.</param>
     /// <param name="hasSenderChat">Признак наличия поля sender_chat.</param>
     /// <param name="senderChat">Объект чата-отправителя.</param>
@@ -220,7 +224,9 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// </summary>
     public void Dispose() => http.Dispose();
 
-    /// <summary>Получает свежую ссылку getFile и скачивает исходный файл через прокси Telegram.</summary>
+    /// <summary>
+    /// Получает свежую ссылку getFile и скачивает исходный файл через прокси Telegram.
+    /// </summary>
     /// <param name="attachment">Описание исходного файла.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Временный файл для загрузки в MAX.</returns>
@@ -239,7 +245,9 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         return await MediaTransfer.DownloadAsync(http, url, attachment, ct);
     }
 
-    /// <summary>Оставляет исходное описание: Telegram загружает файл непосредственно при отправке.</summary>
+    /// <summary>
+    /// Оставляет исходное описание: Telegram загружает файл непосредственно при отправке.
+    /// </summary>
     /// <param name="attachment">Описание файла.</param>
     /// <param name="source">Клиент исходной платформы.</param>
     /// <param name="ct">Токен отмены.</param>
@@ -247,7 +255,9 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     public Task<MessageAttachment> PrepareAttachmentAsync(MessageAttachment attachment, IMessengerClient source, CancellationToken ct) =>
         Task.FromResult(attachment);
 
-    /// <summary>Скачивает файл MAX и отправляет multipart-запрос с подписью в Telegram.</summary>
+    /// <summary>
+    /// Скачивает файл MAX и отправляет multipart-запрос с подписью в Telegram.
+    /// </summary>
     /// <param name="chatId">Идентификатор группы Telegram.</param>
     /// <param name="text">Подпись с автором и источником.</param>
     /// <param name="attachment">Описание исходного файла.</param>

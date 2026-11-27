@@ -245,7 +245,9 @@ public sealed class BridgeStore : IDisposable
             (reader.IsDBNull(5)) ? null : JsonSerializer.Deserialize<MessageAttachment>(reader.GetString(5))) : null;
     }, ct);
 
-    /// <summary>Сохраняет токен загрузки до попытки отправить сообщение с вложением.</summary>
+    /// <summary>
+    /// Сохраняет токен загрузки до попытки отправить сообщение с вложением.
+    /// </summary>
     /// <param name="id">Идентификатор записи очереди.</param>
     /// <param name="attachment">Подготовленное вложение.</param>
     /// <param name="ct">Токен отмены.</param>

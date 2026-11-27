@@ -45,7 +45,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <returns>Корневой JSON-элемент ответа API.</returns>
     private Task<JsonElement> GetAsync(string path, CancellationToken ct) => ApiAsync(HttpMethod.Get, path, null, ct);
 
-    /// <summary>Вызывает API MAX с авторизацией только для запросов к его базовому адресу.</summary>
+    /// <summary>
+    /// Вызывает API MAX с авторизацией только для запросов к его базовому адресу.
+    /// </summary>
     /// <param name="method">Метод HTTP.</param>
     /// <param name="path">Относительный путь API.</param>
     /// <param name="body">Тело JSON либо null.</param>
@@ -187,7 +189,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         return new PollBatch(next, messages);
     }
 
-    /// <summary>Формирует резервный идентификатор для пересланного сообщения MAX, если body отсутствует.</summary>
+    /// <summary>
+    /// Формирует резервный идентификатор для пересланного сообщения MAX, если body отсутствует.
+    /// </summary>
     /// <param name="message">Объект сообщения MAX.</param>
     /// <param name="linkedMid">Идентификатор исходного сообщения в link, если доступен.</param>
     /// <returns>Стабильный идентификатор для очереди либо null при отсутствии полей.</returns>
@@ -227,7 +231,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// </summary>
     public void Dispose() => _http.Dispose();
 
-    /// <summary>Обновляет ссылку на исходное вложение MAX и скачивает файл без передачи токена бота CDN.</summary>
+    /// <summary>
+    /// Обновляет ссылку на исходное вложение MAX и скачивает файл без передачи токена бота CDN.
+    /// </summary>
     /// <param name="attachment">Описание файла и исходного сообщения.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Временный файл для отправки в Telegram.</returns>
@@ -277,7 +283,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         return await MediaTransfer.DownloadAsync(_http, MediaTransfer.Address(url).AbsoluteUri, attachment with { FileName = name }, ct);
     }
 
-    /// <summary>Загружает вложение в MAX и возвращает токен, который нужно сохранить до отправки сообщения.</summary>
+    /// <summary>
+    /// Загружает вложение в MAX и возвращает токен, который нужно сохранить до отправки сообщения.
+    /// </summary>
     /// <param name="attachment">Исходное описание или ранее подготовленное вложение.</param>
     /// <param name="source">Клиент для скачивания исходного файла.</param>
     /// <param name="ct">Токен отмены.</param>
@@ -329,7 +337,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         };
     }
 
-    /// <summary>Отправляет подготовленное вложение MAX, повторно используя сохранённый токен.</summary>
+    /// <summary>
+    /// Отправляет подготовленное вложение MAX, повторно используя сохранённый токен.
+    /// </summary>
     /// <param name="chatId">Идентификатор целевого чата.</param>
     /// <param name="text">Подпись с автором и источником.</param>
     /// <param name="attachment">Вложение с токеном загрузки.</param>
@@ -354,7 +364,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             ?? throw new JsonException("В ответе API отсутствует идентификатор сообщения.");
     }
 
-    /// <summary>Собирает вложения из основного тела сообщения и вложенного пересланного сообщения MAX.</summary>
+    /// <summary>
+    /// Собирает вложения из основного тела сообщения и вложенного пересланного сообщения MAX.
+    /// </summary>
     /// <param name="message">Объект сообщения MAX.</param>
     /// <param name="outerMid">Идентификатор внешнего сообщения MAX.</param>
     /// <returns>Список вложений с привязанным идентификатором для обновления ссылок.</returns>
