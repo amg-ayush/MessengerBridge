@@ -110,11 +110,13 @@ public static class MediaTransfer
                 }
 
                 output.Position = 0;
+
                 return new MediaFile(output, name, mime);
             }
             catch
             {
                 await output.DisposeAsync();
+
                 throw;
             }
         }

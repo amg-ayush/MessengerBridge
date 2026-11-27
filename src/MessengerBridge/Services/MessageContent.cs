@@ -82,6 +82,7 @@ public static class MessageContent
         if (TelegramForwardLabel(message) is { } forwardLabel)
         {
             bool hasAttachments = TelegramAttachments(message).Any(a => !string.IsNullOrWhiteSpace(a.FileId));
+
             return FormatForwardedBlock(forwardLabel, body, hasAttachments);
         }
 
@@ -281,6 +282,7 @@ public static class MessageContent
                 "channel" => FormatOriginChat(origin, "chat"),
                 _ => ""
             };
+
             return FormatForwardLabelByKind(type, name);
         }
 
@@ -288,6 +290,7 @@ public static class MessageContent
         {
             string chatName = WithSignature(fwdChat.ChatName(), message.Text("forward_signature"));
             string? chatType = (fwdChat.Text("type") == "channel") ? "channel" : "chat";
+
             return FormatForwardLabelByKind(chatType, chatName);
         }
 
@@ -350,6 +353,7 @@ public static class MessageContent
     private static string FormatOriginChat(JsonElement origin, string chatProperty)
     {
         string chatName = (origin.TryGetProperty(chatProperty, out JsonElement chat)) ? chat.ChatName() : "";
+
         return WithSignature(chatName, origin.Text("author_signature"));
     }
 
@@ -443,6 +447,7 @@ public static class MessageContent
 
         string lat = latitude.GetDouble().ToString(CultureInfo.InvariantCulture);
         string lon = longitude.GetDouble().ToString(CultureInfo.InvariantCulture);
+
         return text + $"\nГеопозиция: {lat}, {lon}\nhttps://maps.google.com/?q={lat},{lon}";
     }
 

@@ -82,6 +82,7 @@ public static class ApiTransport
                     && code.TryGetInt32(out int errorCode))
                     ? errorCode
                     : (int)HttpStatusCode.InternalServerError;
+
                 throw CreateException(root, status, headerRetryAfter);
             }
 
@@ -150,6 +151,7 @@ public static class ApiTransport
         }
 
         using var doc = JsonDocument.Parse(json);
+
         return doc.RootElement.Clone();
     }
 

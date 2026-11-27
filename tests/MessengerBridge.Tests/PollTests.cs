@@ -138,6 +138,7 @@ public sealed class PollTests
     private static JsonElement Json(string json)
     {
         using var document = JsonDocument.Parse(json);
+
         return document.RootElement.Clone();
     }
 }

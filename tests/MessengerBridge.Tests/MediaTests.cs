@@ -204,6 +204,7 @@ public sealed class MediaTests
             }
 
             Assert.Equal("/file/bot1:fake/photos/a.jpg", request.RequestUri.AbsolutePath);
+
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) });
         });
         int uploads = 0;
@@ -218,6 +219,7 @@ public sealed class MediaTests
                 HttpContent content = Assert.Single(form);
                 Assert.Equal("data", content.Headers.ContentDisposition!.Name!.Trim('"'));
                 Assert.Equal(bytes, await content.ReadAsByteArrayAsync());
+
                 return Response("""{"photos":{"photo-id":{"token":"uploaded-photo"}}}""");
             }
 
@@ -225,6 +227,7 @@ public sealed class MediaTests
             if (request.RequestUri.AbsolutePath == "/uploads")
             {
                 Assert.Equal("?type=image", request.RequestUri.Query);
+
                 return Response("""{"url":"https://upload.example/photo"}""");
             }
 
@@ -232,6 +235,7 @@ public sealed class MediaTests
             Assert.Equal("[Telegram] Анна", body.GetProperty("text").GetString());
             Assert.Equal("image", body.GetProperty("attachments")[0].GetProperty("type").GetString());
             Assert.Equal("uploaded-photo", body.GetProperty("attachments")[0].GetProperty("payload").GetProperty("token").GetString());
+
             return (++sends == 1)
                 ? Response("""{"code":"attachment.not.ready","message":"sensitive-content"}""", HttpStatusCode.BadRequest)
                 : Response("""{"message":{"body":{"mid":"sent-photo"}}}""");
@@ -278,10 +282,12 @@ public sealed class MediaTests
                 Assert.False(request.Headers.Contains("Authorization"));
                 MultipartFormDataContent form = Assert.IsType<MultipartFormDataContent>(request.Content);
                 Assert.Equal(new byte[] { 3, 2, 1 }, await Assert.Single(form).ReadAsByteArrayAsync());
+
                 return Response((uploadType == "file") ? """{"fileId":99,"token":"ready"}""" : "<retval>1</retval>");
             }
 
             Assert.Equal("?type=" + uploadType, request.RequestUri.Query);
+
             return Response((uploadType == "file")
                 ? """{"url":"https://upload.example/file"}"""
                 : """{"url":"https://upload.example/media","token":"ready"}""");
@@ -322,11 +328,13 @@ public sealed class MediaTests
             if (request.RequestUri!.Host == "cdn.example")
             {
                 Assert.False(request.Headers.Contains("Authorization"));
+
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) });
             }
 
             Assert.Equal("max-secret", Assert.Single(request.Headers.GetValues("Authorization")));
             Assert.Equal("/videos/video-token", request.RequestUri.AbsolutePath);
+
             return Task.FromResult(Response("""{"urls":{"mp4_720":"https://cdn.example/video.mp4"}}"""));
         });
         using FakeHandler telegramHandler = new(async request =>
@@ -337,6 +345,7 @@ public sealed class MediaTests
             Assert.Equal("-1", await parts["chat_id"].ReadAsStringAsync());
             Assert.Equal("[MAX] Борис\nПодпись https://example.com", await parts["caption"].ReadAsStringAsync());
             Assert.Equal(bytes, await parts[field].ReadAsByteArrayAsync());
+
             return Response("""{"ok":true,"result":{"message_id":123}}""");
         });
         BridgeOptions options = new()
@@ -388,6 +397,7 @@ public sealed class MediaTests
             {
                 Assert.Equal("/messages?message_ids=mid.old", request.RequestUri.PathAndQuery);
                 Assert.Equal("max-secret", Assert.Single(request.Headers.GetValues("Authorization")));
+
                 return Task.FromResult(Response("""
                     {"messages":[{"body":{"mid":"mid.old","attachments":[
                       {"type":"image","payload":{"url":"https://cdn.example/first.jpg","token":"a"}},
@@ -397,6 +407,7 @@ public sealed class MediaTests
 
             Assert.Equal("https://cdn.example/fresh.jpg", request.RequestUri.AbsoluteUri);
             Assert.False(request.Headers.Contains("Authorization"));
+
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([5, 6]) });
         });
         using MaxClient max = new(new HttpClient(handler) { BaseAddress = new Uri("https://max.example/") },
@@ -441,6 +452,7 @@ public sealed class MediaTests
             if (request.RequestUri!.Host == "max.example")
             {
                 Assert.Equal("/messages?message_ids=mid.outer", request.RequestUri.PathAndQuery);
+
                 return Task.FromResult(Response("""
                     {"messages":[{"body":{"mid":"mid.outer"},"link":{"type":"forward","message":{"mid":"mid.orig","attachments":[
                       {"type":"image","payload":{"url":"https://cdn.example/fresh-fwd.jpg","token":"fwd-img"}}]}}}]}
@@ -448,6 +460,7 @@ public sealed class MediaTests
             }
 
             Assert.Equal("https://cdn.example/fresh-fwd.jpg", request.RequestUri.AbsoluteUri);
+
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([7, 8]) });
         });
         using MaxClient max = new(new HttpClient(handler) { BaseAddress = new Uri("https://max.example/") },
@@ -512,6 +525,7 @@ public sealed class MediaTests
     private static JsonElement Json(string json)
     {
         using var document = JsonDocument.Parse(json);
+
         return document.RootElement.Clone();
     }
 }

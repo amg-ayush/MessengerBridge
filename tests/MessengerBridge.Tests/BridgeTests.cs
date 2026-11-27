@@ -340,6 +340,7 @@ public sealed class BridgeTests : IDisposable
         {
             requests.Add((request.RequestUri!.AbsolutePath,
                 Json(await request.Content!.ReadAsStringAsync())));
+
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent((requests.Count == 1)
@@ -579,6 +580,7 @@ public sealed class BridgeTests : IDisposable
             string result = (request.Method == HttpMethod.Get)
                 ? "{\"updates\":[],\"marker\":83041}"
                 : "{\"message\":{\"body\":{\"mid\":\"mid.sent\"}}}";
+
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(result) });
         });
         using MaxClient client = new(new HttpClient(handler) { BaseAddress = new Uri("https://example.invalid/") },
@@ -630,6 +632,7 @@ public sealed class BridgeTests : IDisposable
     private static JsonElement Json(string text)
     {
         using var doc = JsonDocument.Parse(text);
+
         return doc.RootElement.Clone();
     }
 }

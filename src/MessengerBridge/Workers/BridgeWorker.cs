@@ -131,6 +131,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
             catch (Exception ex) when (ex is ConfigurationException or ApiException { Transient: false })
             {
                 StopForConfiguration(client.Platform, ex);
+
                 return;
             }
             catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or
@@ -144,6 +145,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
             catch (Exception ex)
             {
                 StopForConfiguration(client.Platform, ex);
+
                 return;
             }
         }

@@ -137,6 +137,7 @@ public sealed class BridgeStore : IDisposable
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = "SELECT value FROM cursors WHERE source=$source";
         cmd.Parameters.AddWithValue("$source", source.ToString());
+
         return (cmd.ExecuteScalar() is long value) ? (long?)value : null;
     }, ct);
 
@@ -211,6 +212,7 @@ public sealed class BridgeStore : IDisposable
         }
 
         transaction.Commit();
+
         return inserted;
     }, ct);
 
@@ -230,6 +232,7 @@ public sealed class BridgeStore : IDisposable
             """;
         cmd.Parameters.AddWithValue("$source", source.ToString());
         using SqliteDataReader reader = cmd.ExecuteReader();
+
         return (reader.Read()) ? new OutboxItem(reader.GetInt64(0), source, reader.GetInt64(1),
             reader.GetString(2), reader.GetInt32(3), reader.GetInt64(4),
             (reader.IsDBNull(5)) ? null : JsonSerializer.Deserialize<MessageAttachment>(reader.GetString(5))) : null;
@@ -248,6 +251,7 @@ public sealed class BridgeStore : IDisposable
         cmd.CommandText = "UPDATE outbox SET attachment=$attachment WHERE id=$id";
         cmd.Parameters.AddWithValue("$id", id);
         cmd.Parameters.AddWithValue("$attachment", JsonSerializer.Serialize(attachment));
+
         return cmd.ExecuteNonQuery();
     }, ct);
 
@@ -295,6 +299,7 @@ public sealed class BridgeStore : IDisposable
         }
 
         transaction.Commit();
+
         return updated;
     }, ct);
 
@@ -308,6 +313,7 @@ public sealed class BridgeStore : IDisposable
     public Task<int> CleanupAsync(int retentionDays, DateTimeOffset? utcNow = null, CancellationToken ct = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(retentionDays);
+
         return LockedAsync(() =>
         {
             int deleted;
@@ -375,6 +381,7 @@ public sealed class BridgeStore : IDisposable
         cmd.Parameters.AddWithValue("$source", source.ToString());
         cmd.Parameters.AddWithValue("$chat", sourceChatId);
         cmd.Parameters.AddWithValue("$message", sourceMessageId);
+
         return cmd.ExecuteScalar() as string;
     }, ct);
 
@@ -428,6 +435,7 @@ public sealed class BridgeStore : IDisposable
         cmd.Parameters.AddWithValue("$source", source.ToString());
         cmd.Parameters.AddWithValue("$destination", destinationChatId);
         cmd.Parameters.AddWithValue("$target", targetMessageId);
+
         return cmd.ExecuteScalar() as string;
     }, ct);
 
@@ -452,6 +460,7 @@ public sealed class BridgeStore : IDisposable
         cmd.Parameters.AddWithValue("$error", safeError);
         cmd.Parameters.AddWithValue("$status", permanent ? "failed" : "pending");
         cmd.Parameters.AddWithValue("$next", DateTimeOffset.UtcNow.Add(delay).ToUnixTimeMilliseconds());
+
         return cmd.ExecuteNonQuery();
     }, ct);
 
@@ -474,6 +483,7 @@ public sealed class BridgeStore : IDisposable
                 """;
             cmd.Parameters.AddWithValue("$telegram", telegramChatId);
             cmd.Parameters.AddWithValue("$max", maxChatId);
+
             return cmd.ExecuteNonQuery();
         }, ct);
 

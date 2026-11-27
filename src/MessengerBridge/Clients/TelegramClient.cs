@@ -97,6 +97,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
             timeout = options.PollTimeoutSeconds,
             allowed_updates = _allowedUpdates
         }, cancellationToken);
+
         return ParseUpdates(updates, options.Telegram.ChatId, cursor);
     }
 
@@ -172,6 +173,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
             chat_id = chatId,
             text
         }, cancellationToken);
+
         return message.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture);
     }
 
@@ -198,6 +200,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         string path = file.Text("file_path") ?? throw new AttachmentException("Telegram не предоставил путь к файлу.");
         string escaped = string.Join('/', path.Split('/').Select(Uri.EscapeDataString));
         string url = new Uri(http.BaseAddress!, $"file/bot{options.Telegram.Token}/{escaped}").AbsoluteUri;
+
         return await MediaTransfer.DownloadAsync(http, url, attachment, ct);
     }
 
@@ -253,6 +256,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
             ? mime : new MediaTypeHeaderValue("application/octet-stream");
         form.Add(content, field, file.FileName);
         JsonElement result = await ApiTransport.ReadTelegramAsync(await http.PostAsync(Method(method), form, ct), ct);
+
         return result.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture);
     }
 

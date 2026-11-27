@@ -93,6 +93,7 @@ public static class JsonFields
         }
 
         string? username = element.Text("username");
+
         return (!string.IsNullOrWhiteSpace(username)) ? "@" + username.Trim() : "";
     }
 }

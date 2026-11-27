@@ -90,6 +90,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         JsonElement root = await GetAsync(
             $"updates?limit={_pollBatchLimit}&timeout={_options.PollTimeoutSeconds}&types=message_created{marker}",
             cancellationToken);
+
         return ParseUpdates(root, _options.Max.ChatId);
     }
 
@@ -165,6 +166,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
 
         long? next = (root.TryGetProperty("marker", out JsonElement marker) && marker.ValueKind == JsonValueKind.Number)
             ? marker.GetInt64() : null;
+
         return new PollBatch(next, messages);
     }
 
@@ -179,6 +181,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     {
         JsonElement root = await ApiAsync(HttpMethod.Post,
             $"messages?chat_id={chatId}", new { text, notify = true }, cancellationToken);
+
         return root.GetProperty("message").GetProperty("body").GetProperty("mid").GetString()
             ?? throw new JsonException("В ответе API отсутствует идентификатор сообщения.");
     }
@@ -237,6 +240,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             "audio" => "audio.mp3",
             _ => "attachment.bin"
         };
+
         return await MediaTransfer.DownloadAsync(_http, MediaTransfer.Address(url).AbsoluteUri, attachment with { FileName = name }, ct);
     }
 
@@ -317,6 +321,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             notify = true,
             attachments = new[] { new { type = attachment.Type, payload = new { token = attachment.UploadedToken } } }
         }, ct);
+
         return root.GetProperty("message").GetProperty("body").GetProperty("mid").GetString()
             ?? throw new JsonException("В ответе API отсутствует идентификатор сообщения.");
     }
