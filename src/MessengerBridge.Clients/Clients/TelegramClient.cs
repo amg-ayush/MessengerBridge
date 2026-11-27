@@ -56,22 +56,22 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <returns>Задача, представляющая выполнение операции.</returns>
     /// <exception cref="ConfigurationException">Тип группы, права бота или настройки Webhook не позволяют запустить мост.</exception>
     /// <exception cref="ApiException">API отклонил один из проверочных запросов.</exception>
-    public async Task VerifyAsync(CancellationToken cancellationToken)
+    public async Task Verify(CancellationToken cancellationToken)
     {
-        JsonElement me = await CallAsync("getMe", new { }, cancellationToken);
-        JsonElement webhook = await CallAsync("getWebhookInfo", new { }, cancellationToken);
+        JsonElement me = await Call("getMe", new { }, cancellationToken);
+        JsonElement webhook = await Call("getWebhookInfo", new { }, cancellationToken);
         if (!string.IsNullOrEmpty(webhook.Text("url")))
         {
             throw new ConfigurationException("В Telegram настроен активный Webhook. Удалите его перед запуском опроса событий.");
         }
 
-        JsonElement chat = await CallAsync("getChat", new { chat_id = options.Telegram.ChatId }, cancellationToken);
+        JsonElement chat = await Call("getChat", new { chat_id = options.Telegram.ChatId }, cancellationToken);
         if (chat.Text("type") is not ("group" or "supergroup"))
         {
             throw new ConfigurationException("ChatId Telegram должен указывать на группу или супергруппу.");
         }
 
-        JsonElement member = await CallAsync("getChatMember", new
+        JsonElement member = await Call("getChatMember", new
         {
             chat_id = options.Telegram.ChatId,
             user_id = me.GetProperty("id").GetInt64()
@@ -88,9 +88,9 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="cursor">Следующий offset Telegram либо marker MAX; null означает начальный запрос.</param>
     /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Отобранные сообщения и курсор продолжения чтения.</returns>
-    public async Task<PollBatch> PollAsync(long? cursor, CancellationToken cancellationToken)
+    public async Task<PollBatch> Poll(long? cursor, CancellationToken cancellationToken)
     {
-        JsonElement updates = await CallAsync("getUpdates", new
+        JsonElement updates = await Call("getUpdates", new
         {
             offset = cursor,
             limit = _pollBatchLimit,
@@ -166,9 +166,9 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="text">Текст сообщения с заголовком моста, без включения режима разметки.</param>
     /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Идентификатор отправленного сообщения.</returns>
-    public async Task<string> SendAsync(long chatId, string text, CancellationToken cancellationToken)
+    public async Task<string> Send(long chatId, string text, CancellationToken cancellationToken)
     {
-        JsonElement message = await CallAsync("sendMessage", new
+        JsonElement message = await Call("sendMessage", new
         {
             chat_id = chatId,
             text
@@ -189,19 +189,19 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Временный файл для загрузки в MAX.</returns>
     /// <exception cref="AttachmentException">Размер превышает предел скачивания Telegram или файл недоступен.</exception>
-    public async Task<MediaFile> DownloadAsync(MessageAttachment attachment, CancellationToken ct)
+    public async Task<MediaFile> Download(MessageAttachment attachment, CancellationToken ct)
     {
         if (attachment.Size > MaxDownloadBytes)
         {
             throw new AttachmentException("Облачный Telegram Bot API позволяет скачивать файлы размером не более 20 МиБ.");
         }
 
-        JsonElement file = await CallAsync("getFile", new { file_id = attachment.FileId }, ct);
+        JsonElement file = await Call("getFile", new { file_id = attachment.FileId }, ct);
         string path = file.Text("file_path") ?? throw new AttachmentException("Telegram не предоставил путь к файлу.");
         string escaped = string.Join('/', path.Split('/').Select(Uri.EscapeDataString));
         string url = new Uri(http.BaseAddress!, $"file/bot{options.Telegram.Token}/{escaped}").AbsoluteUri;
 
-        return await MediaTransfer.DownloadAsync(http, url, attachment, ct);
+        return await MediaTransfer.Download(http, url, attachment, ct);
     }
 
     /// <summary>
@@ -211,7 +211,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="source">Клиент исходной платформы.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Исходное описание файла.</returns>
-    public Task<MessageAttachment> PrepareAttachmentAsync(MessageAttachment attachment, IMessengerClient source, CancellationToken ct) =>
+    public Task<MessageAttachment> PrepareAttachment(MessageAttachment attachment, IMessengerClient source, CancellationToken ct) =>
         Task.FromResult(attachment);
 
     /// <summary>
@@ -223,10 +223,10 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="source">Клиент MAX для скачивания файла.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Идентификатор отправленного сообщения.</returns>
-    public async Task<string> SendAttachmentAsync(long chatId, string text, MessageAttachment attachment,
+    public async Task<string> SendAttachment(long chatId, string text, MessageAttachment attachment,
         IMessengerClient source, CancellationToken ct)
     {
-        using MediaFile file = await source.DownloadAsync(attachment, ct);
+        using MediaFile file = await source.Download(attachment, ct);
         string field = attachment.Type switch
         {
             "image" when file.Content.Length <= _maxPhotoBytes
@@ -255,7 +255,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         content.Headers.ContentType = (MediaTypeHeaderValue.TryParse(file.ContentType, out MediaTypeHeaderValue? mime))
             ? mime : new MediaTypeHeaderValue("application/octet-stream");
         form.Add(content, field, file.FileName);
-        JsonElement result = await ApiTransport.ReadTelegramAsync(await http.PostAsync(Method(method), form, ct), ct);
+        JsonElement result = await ApiTransport.ReadTelegram(await http.PostAsync(Method(method), form, ct), ct);
 
         return result.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture);
     }
@@ -275,8 +275,8 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Результат вызова Telegram API.</returns>
     /// <exception cref="ApiException">HTTP-ответ или поле ok указывают на ошибку API.</exception>
-    private async Task<JsonElement> CallAsync(string method, object body, CancellationToken ct) =>
-        await ApiTransport.ReadTelegramAsync(await http.PostAsJsonAsync(Method(method), body, ct), ct);
+    private async Task<JsonElement> Call(string method, object body, CancellationToken ct) =>
+        await ApiTransport.ReadTelegram(await http.PostAsJsonAsync(Method(method), body, ct), ct);
 
     /// <summary>
     /// Проверяет служебные псевдо-боты Telegram, представляющие анонимных администраторов и каналы.

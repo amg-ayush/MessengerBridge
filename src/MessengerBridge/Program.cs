@@ -77,9 +77,9 @@ public static class Program
             if (mode == "--check")
             {
                 using CancellationTokenSource cts = new(TimeSpan.FromSeconds(ApiTransport.RequestTimeoutSeconds));
-                await host.Services.GetRequiredService<TelegramClient>().VerifyAsync(cts.Token);
+                await host.Services.GetRequiredService<TelegramClient>().Verify(cts.Token);
                 Console.WriteLine("Telegram: OK (bot, group, administrator, no Webhook).");
-                await host.Services.GetRequiredService<MaxClient>().VerifyAsync(cts.Token);
+                await host.Services.GetRequiredService<MaxClient>().Verify(cts.Token);
                 Console.WriteLine("MAX: OK (TLS, bot, group, administrator, no Webhook).");
 
                 return _exitSuccess;
@@ -88,7 +88,7 @@ public static class Program
             BridgeStore store = host.Services.GetRequiredService<BridgeStore>();
             if (mode == "--retry-failed")
             {
-                int count = await store.RetryFailedAsync(options.Telegram.ChatId, options.Max.ChatId);
+                int count = await store.RetryFailed(options.Telegram.ChatId, options.Max.ChatId);
                 Console.WriteLine($"Requeued {count} failed message part(s) using current ChatId settings.");
 
                 return _exitSuccess;
@@ -96,7 +96,7 @@ public static class Program
 
             if (mode == "--status")
             {
-                IReadOnlyList<string> status = await store.GetStatusAsync();
+                IReadOnlyList<string> status = await store.GetStatus();
                 foreach (string line in status)
                 {
                     Console.WriteLine(line);

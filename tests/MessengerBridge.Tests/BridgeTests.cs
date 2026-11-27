@@ -204,22 +204,22 @@ public sealed class BridgeTests : IDisposable
         long id;
         using (BridgeStore store = new(Db))
         {
-            Assert.Equal(1, await store.SaveBatchAsync(Platform.Telegram, -2, batch));
-            id = (await store.GetNextAsync(Platform.Telegram))!.Id;
+            Assert.Equal(1, await store.SaveBatch(Platform.Telegram, -2, batch));
+            id = (await store.GetNext(Platform.Telegram))!.Id;
         }
 
         using (BridgeStore store = new(Db))
         {
-            Assert.Equal(42, await store.GetCursorAsync(Platform.Telegram));
-            Assert.Equal(id, (await store.GetNextAsync(Platform.Telegram))!.Id);
-            Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, batch));
-            await store.MarkSentAsync(id, "target-1");
+            Assert.Equal(42, await store.GetCursor(Platform.Telegram));
+            Assert.Equal(id, (await store.GetNext(Platform.Telegram))!.Id);
+            Assert.Equal(0, await store.SaveBatch(Platform.Telegram, -2, batch));
+            await store.MarkSent(id, "target-1");
         }
 
         using (BridgeStore store = new(Db))
         {
-            Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, batch));
-            Assert.Null(await store.GetNextAsync(Platform.Telegram));
+            Assert.Equal(0, await store.SaveBatch(Platform.Telegram, -2, batch));
+            Assert.Null(await store.GetNext(Platform.Telegram));
         }
     }
 
@@ -231,7 +231,7 @@ public sealed class BridgeTests : IDisposable
     public async Task FailedBatchRollsBackBothQueueAndCursor()
     {
         using BridgeStore store = new(Db);
-        await store.SaveBatchAsync(Platform.Max, -2, new PollBatch(100, []));
+        await store.SaveBatch(Platform.Max, -2, new PollBatch(100, []));
         await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
         {
             connection.Open();
@@ -243,10 +243,10 @@ public sealed class BridgeTests : IDisposable
             cmd.ExecuteNonQuery();
         }
 
-        await Assert.ThrowsAsync<SqliteException>(() => store.SaveBatchAsync(Platform.Max, -2,
+        await Assert.ThrowsAsync<SqliteException>(() => store.SaveBatch(Platform.Max, -2,
             new PollBatch(200, [new("ok", -1, "A", "first"), new("bad", -1, "B", "second")])));
-        Assert.Equal(100, await store.GetCursorAsync(Platform.Max));
-        Assert.Null(await store.GetNextAsync(Platform.Max));
+        Assert.Equal(100, await store.GetCursor(Platform.Max));
+        Assert.Null(await store.GetNext(Platform.Max));
     }
 
     /// <summary>
@@ -257,18 +257,18 @@ public sealed class BridgeTests : IDisposable
     public async Task RetryKeepsHeadOfQueueAndFailureCanBeExplicitlyRequeued()
     {
         using BridgeStore store = new(Db);
-        await store.SaveBatchAsync(Platform.Max, -2,
+        await store.SaveBatch(Platform.Max, -2,
             new PollBatch(1, [new("1", -1, "A", "first"), new("2", -1, "A", "second")]));
-        OutboxItem first = (await store.GetNextAsync(Platform.Max))!;
-        await store.MarkErrorAsync(first.Id, "Network", TimeSpan.FromMinutes(1), false);
-        OutboxItem retry = (await store.GetNextAsync(Platform.Max))!;
+        OutboxItem first = (await store.GetNext(Platform.Max))!;
+        await store.MarkError(first.Id, "Network", TimeSpan.FromMinutes(1), false);
+        OutboxItem retry = (await store.GetNext(Platform.Max))!;
         Assert.Equal(first.Id, retry.Id);
         Assert.Equal(1, retry.Attempts);
         Assert.True(retry.NextAttemptAt > DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-        await store.MarkErrorAsync(first.Id, "API 403", TimeSpan.Zero, true);
-        Assert.NotEqual(first.Id, (await store.GetNextAsync(Platform.Max))!.Id);
-        Assert.Equal(1, await store.RetryFailedAsync(-99, -88));
-        OutboxItem requeued = (await store.GetNextAsync(Platform.Max))!;
+        await store.MarkError(first.Id, "API 403", TimeSpan.Zero, true);
+        Assert.NotEqual(first.Id, (await store.GetNext(Platform.Max))!.Id);
+        Assert.Equal(1, await store.RetryFailed(-99, -88));
+        OutboxItem requeued = (await store.GetNext(Platform.Max))!;
         Assert.Equal(first.Id, requeued.Id);
         Assert.Equal(-99, requeued.DestinationChatId);
     }
@@ -282,11 +282,11 @@ public sealed class BridgeTests : IDisposable
     {
         using BridgeStore store = new(Db);
         await Task.WhenAll(
-            store.SaveBatchAsync(Platform.Max, -2, new PollBatch(10, [new("1", -1, "A", "a")])),
-            store.SaveBatchAsync(Platform.Telegram, -1, new PollBatch(20, [new("1", -2, "B", "b")])));
-        Assert.NotNull(await store.GetNextAsync(Platform.Max));
-        Assert.NotNull(await store.GetNextAsync(Platform.Telegram));
-        Assert.Equal(1, await store.SaveBatchAsync(Platform.Max, -2,
+            store.SaveBatch(Platform.Max, -2, new PollBatch(10, [new("1", -1, "A", "a")])),
+            store.SaveBatch(Platform.Telegram, -1, new PollBatch(20, [new("1", -2, "B", "b")])));
+        Assert.NotNull(await store.GetNext(Platform.Max));
+        Assert.NotNull(await store.GetNext(Platform.Telegram));
+        Assert.Equal(1, await store.SaveBatch(Platform.Max, -2,
             new PollBatch(11, [new("1", -99, "C", "c")])));
     }
 
@@ -303,7 +303,7 @@ public sealed class BridgeTests : IDisposable
                 {"ok":false,"description":"sensitive-value","parameters":{"retry_after":35}}
                 """)
         };
-        ApiException error = await Assert.ThrowsAsync<ApiException>(() => ApiTransport.ReadAsync(response, default));
+        ApiException error = await Assert.ThrowsAsync<ApiException>(() => ApiTransport.Read(response, default));
         Assert.True(error.Transient);
         Assert.Equal(35, error.RetryAfterSeconds);
         Assert.DoesNotContain("sensitive-value", error.ToString());
@@ -323,7 +323,7 @@ public sealed class BridgeTests : IDisposable
                 {"ok":false,"parameters":{"migrate_to_chat_id":-1005369085414}}
                 """)
         };
-        ApiException error = await Assert.ThrowsAsync<ApiException>(() => ApiTransport.ReadAsync(response, default));
+        ApiException error = await Assert.ThrowsAsync<ApiException>(() => ApiTransport.Read(response, default));
         Assert.False(error.Transient);
         Assert.Equal(-1005369085414, error.MigratedChatId);
     }
@@ -349,10 +349,10 @@ public sealed class BridgeTests : IDisposable
         });
         using TelegramClient client = new(new HttpClient(handler) { BaseAddress = new Uri("https://example.invalid/") },
             new BridgeOptions { Telegram = new EndpointOptions { Token = "1:fake", ChatId = -5369085414 } });
-        await client.PollAsync(123, default);
+        await client.Poll(123, default);
         Assert.Equal(123, requests[0].Body.GetProperty("offset").GetInt64());
         Assert.Equal("message", requests[0].Body.GetProperty("allowed_updates")[0].GetString());
-        Assert.Equal("7", await client.SendAsync(-5369085414, "<b>Пепси</b>", default));
+        Assert.Equal("7", await client.Send(-5369085414, "<b>Пепси</b>", default));
         Assert.Equal("/bot1:fake/sendMessage", requests[1].Path);
         Assert.False(requests[1].Body.TryGetProperty("parse_mode", out _));
         Assert.Equal(-5369085414, requests[1].Body.GetProperty("chat_id").GetInt64());
@@ -432,12 +432,12 @@ public sealed class BridgeTests : IDisposable
         using TelegramClient client = new(new HttpClient(handler) { BaseAddress = new Uri("https://example.invalid/") },
             new BridgeOptions { Telegram = new EndpointOptions { Token = "1:fake", ChatId = -5369085414 } });
 
-        ApiException rateLimit = await Assert.ThrowsAsync<ApiException>(() => client.SendAsync(-5369085414, "test", default));
+        ApiException rateLimit = await Assert.ThrowsAsync<ApiException>(() => client.Send(-5369085414, "test", default));
         Assert.Equal(429, rateLimit.Status);
         Assert.True(rateLimit.Transient);
         Assert.Equal(42, rateLimit.RetryAfterSeconds);
 
-        ApiException migration = await Assert.ThrowsAsync<ApiException>(() => client.PollAsync(null, default));
+        ApiException migration = await Assert.ThrowsAsync<ApiException>(() => client.Poll(null, default));
         Assert.Equal(400, migration.Status);
         Assert.False(migration.Transient);
         Assert.Equal(-1005369085414, migration.MigratedChatId);
@@ -447,7 +447,7 @@ public sealed class BridgeTests : IDisposable
             Content = new StringContent("""{"ok":false}""")
         };
         headerResponse.Headers.RetryAfter = new System.Net.Http.Headers.RetryConditionHeaderValue(TimeSpan.FromSeconds(12));
-        ApiException fallback = await Assert.ThrowsAsync<ApiException>(() => ApiTransport.ReadTelegramAsync(headerResponse, default));
+        ApiException fallback = await Assert.ThrowsAsync<ApiException>(() => ApiTransport.ReadTelegram(headerResponse, default));
         Assert.Equal(500, fallback.Status);
         Assert.Equal(12, fallback.RetryAfterSeconds);
     }
@@ -465,22 +465,22 @@ public sealed class BridgeTests : IDisposable
         PollBatch freshBatch = new(11, [new("fresh-msg", -1, "Борис", "Свежее")]);
         PollBatch activeBatch = new(12, [new("failed-msg", -1, "Вера", "Сбой"), new("pending-msg", -1, "Глеб", "Ожидает")]);
 
-        Assert.Equal(2, await store.SaveBatchAsync(Platform.Telegram, -2, oldBatch));
-        Assert.Equal(1, await store.SaveBatchAsync(Platform.Telegram, -2, freshBatch));
-        Assert.Equal(2, await store.SaveBatchAsync(Platform.Telegram, -2, activeBatch));
+        Assert.Equal(2, await store.SaveBatch(Platform.Telegram, -2, oldBatch));
+        Assert.Equal(1, await store.SaveBatch(Platform.Telegram, -2, freshBatch));
+        Assert.Equal(2, await store.SaveBatch(Platform.Telegram, -2, activeBatch));
 
-        OutboxItem part0 = (await store.GetNextAsync(Platform.Telegram))!;
-        await store.MarkSentAsync(part0.Id, "max-part-0");
-        OutboxItem part1 = (await store.GetNextAsync(Platform.Telegram))!;
-        await store.MarkSentAsync(part1.Id, "max-part-1");
-        OutboxItem freshItem = (await store.GetNextAsync(Platform.Telegram))!;
-        await store.MarkSentAsync(freshItem.Id, "max-fresh");
-        OutboxItem failedItem = (await store.GetNextAsync(Platform.Telegram))!;
-        await store.MarkErrorAsync(failedItem.Id, "Ошибка API: 400", TimeSpan.Zero, true);
+        OutboxItem part0 = (await store.GetNext(Platform.Telegram))!;
+        await store.MarkSent(part0.Id, "max-part-0");
+        OutboxItem part1 = (await store.GetNext(Platform.Telegram))!;
+        await store.MarkSent(part1.Id, "max-part-1");
+        OutboxItem freshItem = (await store.GetNext(Platform.Telegram))!;
+        await store.MarkSent(freshItem.Id, "max-fresh");
+        OutboxItem failedItem = (await store.GetNext(Platform.Telegram))!;
+        await store.MarkError(failedItem.Id, "Ошибка API: 400", TimeSpan.Zero, true);
 
-        Assert.Equal("max-part-0", await store.GetTargetMessageIdAsync(Platform.Telegram, -1, "old-msg"));
-        Assert.Equal(["max-part-0", "max-part-1"], await store.GetTargetMessageIdsAsync(Platform.Telegram, -1, "old-msg"));
-        Assert.Equal("old-msg", await store.GetSourceMessageIdAsync(Platform.Telegram, -2, "max-part-1"));
+        Assert.Equal("max-part-0", await store.GetTargetMessageId(Platform.Telegram, -1, "old-msg"));
+        Assert.Equal(["max-part-0", "max-part-1"], await store.GetTargetMessageIds(Platform.Telegram, -1, "old-msg"));
+        Assert.Equal("old-msg", await store.GetSourceMessageId(Platform.Telegram, -2, "max-part-1"));
 
         DateTimeOffset now = new(2026, 11, 27, 12, 0, 0, TimeSpan.Zero);
         await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
@@ -503,18 +503,18 @@ public sealed class BridgeTests : IDisposable
             cmd.ExecuteNonQuery();
         }
 
-        Assert.Equal(2, await store.CleanupAsync(30, now));
-        Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, oldBatch));
-        Assert.Equal(["max-part-0", "max-part-1"], await store.GetTargetMessageIdsAsync(Platform.Telegram, -1, "old-msg"));
+        Assert.Equal(2, await store.Cleanup(30, now));
+        Assert.Equal(0, await store.SaveBatch(Platform.Telegram, -2, oldBatch));
+        Assert.Equal(["max-part-0", "max-part-1"], await store.GetTargetMessageIds(Platform.Telegram, -1, "old-msg"));
 
-        Assert.Equal(1, await store.CleanupAsync(0, now));
-        Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, freshBatch));
-        Assert.Equal("fresh-msg", await store.GetSourceMessageIdAsync(Platform.Telegram, -2, "max-fresh"));
+        Assert.Equal(1, await store.Cleanup(0, now));
+        Assert.Equal(0, await store.SaveBatch(Platform.Telegram, -2, freshBatch));
+        Assert.Equal("fresh-msg", await store.GetSourceMessageId(Platform.Telegram, -2, "max-fresh"));
 
-        OutboxItem remainingPending = (await store.GetNextAsync(Platform.Telegram))!;
+        OutboxItem remainingPending = (await store.GetNext(Platform.Telegram))!;
         Assert.Equal("🎃 Глеб из Телеграм\n\nОжидает", remainingPending.Text);
 
-        IReadOnlyList<string> status = await store.GetStatusAsync();
+        IReadOnlyList<string> status = await store.GetStatus();
         Assert.Contains("Telegram -> MAX: links=3", status);
         Assert.Contains("Telegram -> MAX: failed=1", status);
         Assert.Contains("Telegram -> MAX: pending=1", status);
@@ -530,9 +530,9 @@ public sealed class BridgeTests : IDisposable
     {
         using (BridgeStore store = new(Db))
         {
-            await store.SaveBatchAsync(Platform.Max, -1, new PollBatch(7, [new("mid.legacy", -2, "Иван", "Секретный текст")]));
-            OutboxItem item = (await store.GetNextAsync(Platform.Max))!;
-            await store.MarkSentAsync(item.Id, "tg-999");
+            await store.SaveBatch(Platform.Max, -1, new PollBatch(7, [new("mid.legacy", -2, "Иван", "Секретный текст")]));
+            OutboxItem item = (await store.GetNext(Platform.Max))!;
+            await store.MarkSent(item.Id, "tg-999");
         }
 
         await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
@@ -548,9 +548,9 @@ public sealed class BridgeTests : IDisposable
 
         using (BridgeStore upgraded = new(Db))
         {
-            Assert.Equal("tg-999", await upgraded.GetTargetMessageIdAsync(Platform.Max, -2, "mid.legacy"));
-            Assert.Equal("mid.legacy", await upgraded.GetSourceMessageIdAsync(Platform.Max, -1, "tg-999"));
-            Assert.Equal(0, await upgraded.CleanupAsync(30));
+            Assert.Equal("tg-999", await upgraded.GetTargetMessageId(Platform.Max, -2, "mid.legacy"));
+            Assert.Equal("mid.legacy", await upgraded.GetSourceMessageId(Platform.Max, -1, "tg-999"));
+            Assert.Equal(0, await upgraded.Cleanup(30));
         }
 
         await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
@@ -585,9 +585,9 @@ public sealed class BridgeTests : IDisposable
         });
         using MaxClient client = new(new HttpClient(handler) { BaseAddress = new Uri("https://example.invalid/") },
             new BridgeOptions { Max = new EndpointOptions { Token = "fake-token", ChatId = -80442349966802 } });
-        Assert.Equal(83041, (await client.PollAsync(83040, default)).NextCursor);
+        Assert.Equal(83041, (await client.Poll(83040, default)).NextCursor);
         Assert.Contains("marker=83040", requests[0]);
-        Assert.Equal("mid.sent", await client.SendAsync(-80442349966802, "Пепси", default));
+        Assert.Equal("mid.sent", await client.Send(-80442349966802, "Пепси", default));
         Assert.Equal("/messages?chat_id=-80442349966802", requests[1]);
     }
 
@@ -619,7 +619,7 @@ public sealed class BridgeTests : IDisposable
         using MaxClient client = new(new HttpClient(handler) { BaseAddress = new Uri("https://example.invalid/") },
             new BridgeOptions { Max = new EndpointOptions { Token = token, ChatId = chatId } });
 
-        ConfigurationException failure = await Assert.ThrowsAsync<ConfigurationException>(() => client.VerifyAsync(default));
+        ConfigurationException failure = await Assert.ThrowsAsync<ConfigurationException>(() => client.Verify(default));
 
         Assert.Equal(["/me", "/subscriptions", chatPath], requests);
         Assert.Contains("HTTP 404", failure.Message);

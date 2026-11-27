@@ -569,8 +569,8 @@
       "source_location": "L13"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
-      "label": "MaxClient.VerifyAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
+      "label": "MaxClient.Verify()",
       "_callable": true,
       "_origin": "ast",
       "community": 0,
@@ -618,7 +618,7 @@
           }
         ]
       },
-      "norm_label": "maxclient.verifyasync()",
+      "norm_label": "maxclient.verify()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L53"
     },
@@ -1565,8 +1565,8 @@
       "source_location": "L391"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
-      "label": "MaxClient.PollAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
+      "label": "MaxClient.Poll()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1580,13 +1580,13 @@
           "s8:0"
         ]
       },
-      "norm_label": "maxclient.pollasync()",
+      "norm_label": "maxclient.poll()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L98"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendasync",
-      "label": "MaxClient.SendAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_send",
+      "label": "MaxClient.Send()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1610,7 +1610,7 @@
           }
         ]
       },
-      "norm_label": "maxclient.sendasync()",
+      "norm_label": "maxclient.send()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L191"
     },
@@ -1700,8 +1700,8 @@
       "source_location": "L28"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
-      "label": "TelegramClient.CallAsync()",
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
+      "label": "TelegramClient.Call()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1725,13 +1725,13 @@
           }
         ]
       },
-      "norm_label": "telegramclient.callasync()",
+      "norm_label": "telegramclient.call()",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L278"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
-      "label": "TelegramClient.PollAsync()",
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
+      "label": "TelegramClient.Poll()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1745,13 +1745,13 @@
           "s7:0"
         ]
       },
-      "norm_label": "telegramclient.pollasync()",
+      "norm_label": "telegramclient.poll()",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L91"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
-      "label": "TelegramClient.SendAsync()",
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
+      "label": "TelegramClient.Send()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1775,13 +1775,13 @@
           }
         ]
       },
-      "norm_label": "telegramclient.sendasync()",
+      "norm_label": "telegramclient.send()",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L169"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
-      "label": "TelegramClient.VerifyAsync()",
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
+      "label": "TelegramClient.Verify()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1813,13 +1813,13 @@
           }
         ]
       },
-      "norm_label": "telegramclient.verifyasync()",
+      "norm_label": "telegramclient.verify()",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L59"
     },
     {
-      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
-      "label": "IMessengerClient.PollAsync()",
+      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
+      "label": "IMessengerClient.Poll()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1833,13 +1833,13 @@
           "s2:0"
         ]
       },
-      "norm_label": "imessengerclient.pollasync()",
+      "norm_label": "imessengerclient.poll()",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
       "source_location": "L29"
     },
     {
-      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendasync",
-      "label": "IMessengerClient.SendAsync()",
+      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_send",
+      "label": "IMessengerClient.Send()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1853,13 +1853,13 @@
           "s2:0"
         ]
       },
-      "norm_label": "imessengerclient.sendasync()",
+      "norm_label": "imessengerclient.send()",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
       "source_location": "L38"
     },
     {
-      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verifyasync",
-      "label": "IMessengerClient.VerifyAsync()",
+      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
+      "label": "IMessengerClient.Verify()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1873,13 +1873,13 @@
           "s2:0"
         ]
       },
-      "norm_label": "imessengerclient.verifyasync()",
+      "norm_label": "imessengerclient.verify()",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
       "source_location": "L21"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
-      "label": "BridgeStore.CleanupAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
+      "label": "BridgeStore.Cleanup()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -1928,7 +1928,7 @@
           }
         ]
       },
-      "norm_label": "bridgestore.cleanupasync()",
+      "norm_label": "bridgestore.cleanup()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L313"
     },
@@ -1971,8 +1971,8 @@
       "source_location": "L532"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
-      "label": "BridgeStore.GetCursorAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
+      "label": "BridgeStore.GetCursor()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2005,13 +2005,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.getcursorasync()",
+      "norm_label": "bridgestore.getcursor()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L135"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
-      "label": "BridgeStore.GetNextAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
+      "label": "BridgeStore.GetNext()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2092,13 +2092,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.getnextasync()",
+      "norm_label": "bridgestore.getnext()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L226"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageidasync",
-      "label": "BridgeStore.GetSourceMessageIdAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageid",
+      "label": "BridgeStore.GetSourceMessageId()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2131,13 +2131,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.getsourcemessageidasync()",
+      "norm_label": "bridgestore.getsourcemessageid()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L426"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
-      "label": "BridgeStore.GetStatusAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
+      "label": "BridgeStore.GetStatus()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2178,13 +2178,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.getstatusasync()",
+      "norm_label": "bridgestore.getstatus()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L495"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidasync",
-      "label": "BridgeStore.GetTargetMessageIdAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageid",
+      "label": "BridgeStore.GetTargetMessageId()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2217,13 +2217,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.gettargetmessageidasync()",
+      "norm_label": "bridgestore.gettargetmessageid()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L372"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
-      "label": "BridgeStore.GetTargetMessageIdsAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
+      "label": "BridgeStore.GetTargetMessageIds()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2280,13 +2280,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.gettargetmessageidsasync()",
+      "norm_label": "bridgestore.gettargetmessageids()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L396"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
-      "label": "BridgeStore.LockedAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
+      "label": "BridgeStore.Locked()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2318,13 +2318,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.lockedasync()",
+      "norm_label": "bridgestore.locked()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L545"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
-      "label": "BridgeStore.MarkErrorAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
+      "label": "BridgeStore.MarkError()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2357,13 +2357,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.markerrorasync()",
+      "norm_label": "bridgestore.markerror()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L451"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksentasync",
-      "label": "BridgeStore.MarkSentAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksent",
+      "label": "BridgeStore.MarkSent()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2412,13 +2412,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.marksentasync()",
+      "norm_label": "bridgestore.marksent()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L265"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailedasync",
-      "label": "BridgeStore.RetryFailedAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
+      "label": "BridgeStore.RetryFailed()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2451,13 +2451,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.retryfailedasync()",
+      "norm_label": "bridgestore.retryfailed()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L475"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
-      "label": "BridgeStore.SaveBatchAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
+      "label": "BridgeStore.SaveBatch()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2522,13 +2522,13 @@
           }
         ]
       },
-      "norm_label": "bridgestore.savebatchasync()",
+      "norm_label": "bridgestore.savebatch()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L154"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachmentasync",
-      "label": "BridgeStore.SetAttachmentAsync()",
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachment",
+      "label": "BridgeStore.SetAttachment()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2569,7 +2569,7 @@
           }
         ]
       },
-      "norm_label": "bridgestore.setattachmentasync()",
+      "norm_label": "bridgestore.setattachment()",
       "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
       "source_location": "L248"
     },
@@ -2786,8 +2786,8 @@
       "source_location": "L279"
     },
     {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
-      "label": "BridgeWorker.MaintainStoreAsync()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
+      "label": "BridgeWorker.MaintainStore()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2827,13 +2827,13 @@
           }
         ]
       },
-      "norm_label": "bridgeworker.maintainstoreasync()",
+      "norm_label": "bridgeworker.maintainstore()",
       "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
       "source_location": "L239"
     },
     {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
-      "label": "BridgeWorker.ReceiveAsync()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
+      "label": "BridgeWorker.Receive()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2873,13 +2873,13 @@
           }
         ]
       },
-      "norm_label": "bridgeworker.receiveasync()",
+      "norm_label": "bridgeworker.receive()",
       "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
       "source_location": "L91"
     },
     {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "label": "BridgeWorker.RelayAsync()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "label": "BridgeWorker.Relay()",
       "_callable": true,
       "_origin": "ast",
       "community": 1,
@@ -2927,7 +2927,7 @@
           }
         ]
       },
-      "norm_label": "bridgeworker.relayasync()",
+      "norm_label": "bridgeworker.relay()",
       "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
       "source_location": "L162"
     },
@@ -5043,8 +5043,8 @@
       "source_location": "L28"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
-      "label": "MaxClient.ApiAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
+      "label": "MaxClient.Api()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5076,7 +5076,7 @@
           }
         ]
       },
-      "norm_label": "maxclient.apiasync()",
+      "norm_label": "maxclient.api()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L356"
     },
@@ -5111,8 +5111,8 @@
       "source_location": "L203"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
-      "label": "MaxClient.DownloadAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
+      "label": "MaxClient.Download()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5184,13 +5184,13 @@
           }
         ]
       },
-      "norm_label": "maxclient.downloadasync()",
+      "norm_label": "maxclient.download()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L211"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
-      "label": "MaxClient.GetAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
+      "label": "MaxClient.Get()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5204,13 +5204,13 @@
           "s8:0"
         ]
       },
-      "norm_label": "maxclient.getasync()",
+      "norm_label": "maxclient.get()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L346"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
-      "label": "MaxClient.PrepareAttachmentAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
+      "label": "MaxClient.PrepareAttachment()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5274,13 +5274,13 @@
           }
         ]
       },
-      "norm_label": "maxclient.prepareattachmentasync()",
+      "norm_label": "maxclient.prepareattachment()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L265"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
-      "label": "MaxClient.SendAttachmentAsync()",
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
+      "label": "MaxClient.SendAttachment()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5304,7 +5304,7 @@
           }
         ]
       },
-      "norm_label": "maxclient.sendattachmentasync()",
+      "norm_label": "maxclient.sendattachment()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L321"
     },
@@ -5369,8 +5369,8 @@
       "source_location": "L31"
     },
     {
-      "id": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
-      "label": "MediaTransfer.DownloadAsync()",
+      "id": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
+      "label": "MediaTransfer.Download()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5458,7 +5458,7 @@
           }
         ]
       },
-      "norm_label": "mediatransfer.downloadasync()",
+      "norm_label": "mediatransfer.download()",
       "source_file": "src/MessengerBridge.Clients/Clients/MediaTransfer.cs",
       "source_location": "L53"
     },
@@ -5493,8 +5493,8 @@
       "source_location": "L183"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
-      "label": "TelegramClient.DownloadAsync()",
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
+      "label": "TelegramClient.Download()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5518,7 +5518,7 @@
           }
         ]
       },
-      "norm_label": "telegramclient.downloadasync()",
+      "norm_label": "telegramclient.download()",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L192"
     },
@@ -5543,8 +5543,8 @@
       "source_location": "L268"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachmentasync",
-      "label": "TelegramClient.PrepareAttachmentAsync()",
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachment",
+      "label": "TelegramClient.PrepareAttachment()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5568,13 +5568,13 @@
           }
         ]
       },
-      "norm_label": "telegramclient.prepareattachmentasync()",
+      "norm_label": "telegramclient.prepareattachment()",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L214"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
-      "label": "TelegramClient.SendAttachmentAsync()",
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
+      "label": "TelegramClient.SendAttachment()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5638,13 +5638,13 @@
           }
         ]
       },
-      "norm_label": "telegramclient.sendattachmentasync()",
+      "norm_label": "telegramclient.sendattachment()",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L226"
     },
     {
-      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
-      "label": "IMessengerClient.DownloadAsync()",
+      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
+      "label": "IMessengerClient.Download()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5658,13 +5658,13 @@
           "s2:0"
         ]
       },
-      "norm_label": "imessengerclient.downloadasync()",
+      "norm_label": "imessengerclient.download()",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
       "source_location": "L46"
     },
     {
-      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
-      "label": "IMessengerClient.PrepareAttachmentAsync()",
+      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
+      "label": "IMessengerClient.PrepareAttachment()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5678,13 +5678,13 @@
           "s2:0"
         ]
       },
-      "norm_label": "imessengerclient.prepareattachmentasync()",
+      "norm_label": "imessengerclient.prepareattachment()",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
       "source_location": "L55"
     },
     {
-      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
-      "label": "IMessengerClient.SendAttachmentAsync()",
+      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
+      "label": "IMessengerClient.SendAttachment()",
       "_callable": true,
       "_origin": "ast",
       "community": 3,
@@ -5698,7 +5698,7 @@
           "s2:0"
         ]
       },
-      "norm_label": "imessengerclient.sendattachmentasync()",
+      "norm_label": "imessengerclient.sendattachment()",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
       "source_location": "L66"
     },
@@ -5842,8 +5842,8 @@
       "source_location": "L161"
     },
     {
-      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
-      "label": "ApiTransport.ReadAsync()",
+      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
+      "label": "ApiTransport.Read()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
@@ -5857,13 +5857,13 @@
           "s4:0"
         ]
       },
-      "norm_label": "apitransport.readasync()",
+      "norm_label": "apitransport.read()",
       "source_file": "src/MessengerBridge.Clients/Clients/ApiTransport.cs",
       "source_location": "L56"
     },
     {
-      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
-      "label": "ApiTransport.ReadInternalAsync()",
+      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
+      "label": "ApiTransport.ReadInternal()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
@@ -5888,13 +5888,13 @@
           }
         ]
       },
-      "norm_label": "apitransport.readinternalasync()",
+      "norm_label": "apitransport.readinternal()",
       "source_file": "src/MessengerBridge.Clients/Clients/ApiTransport.cs",
       "source_location": "L131"
     },
     {
-      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
-      "label": "ApiTransport.ReadTelegramAsync()",
+      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
+      "label": "ApiTransport.ReadTelegram()",
       "_callable": true,
       "_origin": "ast",
       "community": 5,
@@ -5934,7 +5934,7 @@
           }
         ]
       },
-      "norm_label": "apitransport.readtelegramasync()",
+      "norm_label": "apitransport.readtelegram()",
       "source_file": "src/MessengerBridge.Clients/Clients/ApiTransport.cs",
       "source_location": "L72"
     },
@@ -9770,8 +9770,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9782,7 +9782,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_parseretryafterheader",
       "relation": "calls",
       "_origin": "ast",
@@ -9794,7 +9794,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_createexception",
       "relation": "calls",
       "_origin": "ast",
@@ -9806,7 +9806,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_parseretryafterheader",
       "relation": "calls",
       "_origin": "ast",
@@ -9818,8 +9818,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9830,7 +9830,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_createexception",
       "relation": "calls",
       "_origin": "ast",
@@ -9842,8 +9842,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9854,8 +9854,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9866,7 +9866,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_extractmessageattachments",
       "relation": "calls",
       "_origin": "ast",
@@ -9878,7 +9878,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_address",
       "relation": "calls",
       "_origin": "ast",
@@ -9890,8 +9890,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
-      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
+      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9914,8 +9914,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9986,8 +9986,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -9998,7 +9998,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_parseupdates",
       "relation": "calls",
       "_origin": "ast",
@@ -10010,8 +10010,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10022,7 +10022,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_address",
       "relation": "calls",
       "_origin": "ast",
@@ -10034,8 +10034,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10046,8 +10046,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_send",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10058,8 +10058,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10070,8 +10070,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10082,7 +10082,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_address",
       "relation": "calls",
       "_origin": "ast",
@@ -10094,8 +10094,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10106,7 +10106,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_method",
       "relation": "calls",
       "_origin": "ast",
@@ -10118,8 +10118,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10130,8 +10130,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
-      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
+      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10190,7 +10190,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_parseupdates",
       "relation": "calls",
       "_origin": "ast",
@@ -10202,8 +10202,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10226,8 +10226,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10238,8 +10238,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10250,7 +10250,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_method",
       "relation": "calls",
       "_origin": "ast",
@@ -10262,8 +10262,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10550,8 +10550,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10562,8 +10562,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10574,8 +10574,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10586,8 +10586,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageidasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageid",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10598,8 +10598,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10610,8 +10610,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageid",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10622,8 +10622,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10634,8 +10634,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10646,8 +10646,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksentasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksent",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10658,8 +10658,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailedasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10670,8 +10670,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10682,7 +10682,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "target": "src_messengerbridge_core_services_messageformatter_messengerbridge_services_messageformatter_format",
       "relation": "calls",
       "_origin": "ast",
@@ -10694,8 +10694,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachmentasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachment",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10731,7 +10731,7 @@
     },
     {
       "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_executeasync",
-      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10743,7 +10743,7 @@
     },
     {
       "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_executeasync",
-      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10755,7 +10755,7 @@
     },
     {
       "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_executeasync",
-      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
+      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -10778,7 +10778,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
       "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logdatabasecompacted",
       "relation": "calls",
       "_origin": "ast",
@@ -10790,7 +10790,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
       "target": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_describe",
       "relation": "calls",
       "_origin": "ast",
@@ -10802,7 +10802,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logpollingcheckspassed",
       "relation": "calls",
       "_origin": "ast",
@@ -10814,7 +10814,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logqueuedmessages",
       "relation": "calls",
       "_origin": "ast",
@@ -10826,7 +10826,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_stopforconfiguration",
       "relation": "calls",
       "_origin": "ast",
@@ -10838,7 +10838,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_backoff",
       "relation": "calls",
       "_origin": "ast",
@@ -10850,7 +10850,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_describe",
       "relation": "calls",
       "_origin": "ast",
@@ -10862,7 +10862,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_backoff",
       "relation": "calls",
       "_origin": "ast",
@@ -10874,7 +10874,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_describe",
       "relation": "calls",
       "_origin": "ast",
@@ -10886,7 +10886,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logdeliveredqueuepart",
       "relation": "calls",
       "_origin": "ast",
@@ -10898,7 +10898,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_stopforconfiguration",
       "relation": "calls",
       "_origin": "ast",
@@ -10995,7 +10995,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_migrationresponsereportsint64newchatid",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11031,7 +11031,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramhonorsretryafterwithoutexposingresponseortoken",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11055,7 +11055,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramokfalsewith200extractsretryafterandmigration",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -11175,7 +11175,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_oversizedandunsafeattachmentsarerejectedwithoutnetwork",
-      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -12179,7 +12179,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
       "target": "ireadonlylist",
       "relation": "references",
       "_origin": "ast",
@@ -12194,7 +12194,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
       "target": "ireadonlylist",
       "relation": "references",
       "_origin": "ast",
@@ -12239,7 +12239,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "target": "jsonelement",
       "relation": "references",
       "_origin": "ast",
@@ -12254,7 +12254,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "jsonelement",
       "relation": "references",
       "_origin": "ast",
@@ -12269,7 +12269,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "target": "jsonelement",
       "relation": "references",
       "_origin": "ast",
@@ -12284,7 +12284,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "target": "jsonelement",
       "relation": "references",
       "_origin": "ast",
@@ -12299,7 +12299,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
       "target": "jsonelement",
       "relation": "references",
       "_origin": "ast",
@@ -12314,7 +12314,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "target": "jsonelement",
       "relation": "references",
       "_origin": "ast",
@@ -12344,7 +12344,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "target": "src_messengerbridge_clients_clients_mediafile_messengerbridge_clients_mediafile",
       "relation": "references",
       "_origin": "ast",
@@ -12359,7 +12359,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "src_messengerbridge_clients_clients_mediafile_messengerbridge_clients_mediafile",
       "relation": "references",
       "_origin": "ast",
@@ -12374,7 +12374,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "target": "src_messengerbridge_clients_clients_mediafile_messengerbridge_clients_mediafile",
       "relation": "references",
       "_origin": "ast",
@@ -12389,7 +12389,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
       "target": "src_messengerbridge_clients_clients_mediafile_messengerbridge_clients_mediafile",
       "relation": "references",
       "_origin": "ast",
@@ -12419,7 +12419,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -12434,7 +12434,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachment",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -12449,7 +12449,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -12509,7 +12509,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -12569,7 +12569,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "target": "src_messengerbridge_persistence_outboxitem_messengerbridge_outboxitem",
       "relation": "references",
       "_origin": "ast",
@@ -12584,7 +12584,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "target": "src_messengerbridge_core_pollbatch_messengerbridge_pollbatch",
       "relation": "references",
       "_origin": "ast",
@@ -12599,7 +12599,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "target": "src_messengerbridge_core_pollbatch_messengerbridge_pollbatch",
       "relation": "references",
       "_origin": "ast",
@@ -12614,7 +12614,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
       "target": "src_messengerbridge_core_pollbatch_messengerbridge_pollbatch",
       "relation": "references",
       "_origin": "ast",
@@ -13745,7 +13745,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13760,7 +13760,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13775,7 +13775,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13790,7 +13790,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13805,7 +13805,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13820,7 +13820,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13835,7 +13835,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13850,7 +13850,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13865,7 +13865,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_send",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13880,7 +13880,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13895,7 +13895,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13910,7 +13910,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13925,7 +13925,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13940,7 +13940,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13955,7 +13955,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13970,7 +13970,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachment",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -13985,7 +13985,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14000,7 +14000,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14015,7 +14015,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14030,7 +14030,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14045,7 +14045,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14060,7 +14060,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14075,7 +14075,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_send",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14090,7 +14090,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14105,7 +14105,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verifyasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14120,7 +14120,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14135,7 +14135,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14150,7 +14150,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14165,7 +14165,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageidasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageid",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14180,7 +14180,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14195,7 +14195,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageid",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14210,7 +14210,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14225,7 +14225,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14240,7 +14240,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14255,7 +14255,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksentasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksent",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14270,7 +14270,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14285,7 +14285,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14300,7 +14300,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachmentasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachment",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14330,7 +14330,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14345,7 +14345,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14360,7 +14360,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "cancellationtoken",
       "relation": "references",
       "_origin": "ast",
@@ -14390,7 +14390,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
       "target": "datetimeoffset",
       "relation": "references",
       "_origin": "ast",
@@ -14465,7 +14465,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "target": "func",
       "relation": "references",
       "_origin": "ast",
@@ -14480,7 +14480,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "httpclient",
       "relation": "references",
       "_origin": "ast",
@@ -14495,7 +14495,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "target": "httpmethod",
       "relation": "references",
       "_origin": "ast",
@@ -14540,7 +14540,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "target": "httpresponsemessage",
       "relation": "references",
       "_origin": "ast",
@@ -14555,7 +14555,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "httpresponsemessage",
       "relation": "references",
       "_origin": "ast",
@@ -14570,7 +14570,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "target": "httpresponsemessage",
       "relation": "references",
       "_origin": "ast",
@@ -14660,7 +14660,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
       "relation": "references",
       "_origin": "ast",
@@ -14675,7 +14675,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
       "relation": "references",
       "_origin": "ast",
@@ -14690,7 +14690,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachment",
       "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
       "relation": "references",
       "_origin": "ast",
@@ -14705,7 +14705,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
       "relation": "references",
       "_origin": "ast",
@@ -14720,7 +14720,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
       "relation": "references",
       "_origin": "ast",
@@ -14735,7 +14735,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
       "relation": "references",
       "_origin": "ast",
@@ -15170,7 +15170,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15185,7 +15185,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15200,7 +15200,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15215,7 +15215,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15230,7 +15230,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15245,7 +15245,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15260,7 +15260,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15275,7 +15275,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachmentasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachment",
       "target": "src_messengerbridge_core_messageattachment_messengerbridge_messageattachment",
       "relation": "references",
       "_origin": "ast",
@@ -15320,7 +15320,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
       "target": "src_messengerbridge_core_platform_messengerbridge_platform",
       "relation": "references",
       "_origin": "ast",
@@ -15335,7 +15335,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "target": "src_messengerbridge_core_platform_messengerbridge_platform",
       "relation": "references",
       "_origin": "ast",
@@ -15350,7 +15350,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageidasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageid",
       "target": "src_messengerbridge_core_platform_messengerbridge_platform",
       "relation": "references",
       "_origin": "ast",
@@ -15365,7 +15365,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageid",
       "target": "src_messengerbridge_core_platform_messengerbridge_platform",
       "relation": "references",
       "_origin": "ast",
@@ -15380,7 +15380,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
       "target": "src_messengerbridge_core_platform_messengerbridge_platform",
       "relation": "references",
       "_origin": "ast",
@@ -15395,7 +15395,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "target": "src_messengerbridge_core_platform_messengerbridge_platform",
       "relation": "references",
       "_origin": "ast",
@@ -15455,7 +15455,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "src_messengerbridge_core_platform_messengerbridge_platform",
       "relation": "references",
       "_origin": "ast",
@@ -15485,7 +15485,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "target": "src_messengerbridge_core_pollbatch_messengerbridge_pollbatch",
       "relation": "references",
       "_origin": "ast",
@@ -15500,7 +15500,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
       "target": "timespan",
       "relation": "references",
       "_origin": "ast",
@@ -15757,7 +15757,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15772,7 +15772,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15787,7 +15787,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15802,7 +15802,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15817,7 +15817,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15832,7 +15832,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15847,7 +15847,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15862,7 +15862,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15877,7 +15877,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_send",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15892,7 +15892,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15907,7 +15907,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15922,7 +15922,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15937,7 +15937,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15952,7 +15952,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15967,7 +15967,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15982,7 +15982,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachment",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -15997,7 +15997,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16012,7 +16012,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16027,7 +16027,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16042,7 +16042,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16057,7 +16057,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16072,7 +16072,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16087,7 +16087,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_send",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16102,7 +16102,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16117,7 +16117,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verifyasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16132,7 +16132,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16147,7 +16147,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16162,7 +16162,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16177,7 +16177,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageidasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageid",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16192,7 +16192,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16207,7 +16207,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageid",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16222,7 +16222,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16237,7 +16237,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16252,7 +16252,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16267,7 +16267,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksentasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksent",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16282,7 +16282,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailedasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16297,7 +16297,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16312,7 +16312,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachmentasync",
+      "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachment",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16357,7 +16357,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16372,7 +16372,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -16387,7 +16387,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "task",
       "relation": "references",
       "_origin": "ast",
@@ -17983,7 +17983,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18016,7 +18016,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readasync",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18027,7 +18027,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegramasync",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readtelegram",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18148,7 +18148,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_send",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18170,7 +18170,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18181,7 +18181,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18192,7 +18192,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18203,7 +18203,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_getasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18214,7 +18214,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_apiasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18247,7 +18247,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18258,7 +18258,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18302,7 +18302,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer",
-      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "target": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18357,7 +18357,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18379,7 +18379,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18390,7 +18390,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachmentasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18401,7 +18401,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18423,7 +18423,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_callasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18456,7 +18456,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18467,7 +18467,7 @@
     },
     {
       "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18478,7 +18478,7 @@
     },
     {
       "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verifyasync",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18489,7 +18489,7 @@
     },
     {
       "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18500,7 +18500,7 @@
     },
     {
       "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendasync",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_send",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18511,7 +18511,7 @@
     },
     {
       "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18522,7 +18522,7 @@
     },
     {
       "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18533,7 +18533,7 @@
     },
     {
       "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18852,7 +18852,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18863,7 +18863,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18874,7 +18874,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18885,7 +18885,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachmentasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachment",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18896,7 +18896,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksentasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksent",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18907,7 +18907,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18918,7 +18918,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageid",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18929,7 +18929,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18940,7 +18940,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageidasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageid",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18962,7 +18962,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18973,7 +18973,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailedasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -18984,7 +18984,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19006,7 +19006,7 @@
     },
     {
       "source": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_lockedasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_locked",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19039,7 +19039,7 @@
     },
     {
       "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker",
-      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19050,7 +19050,7 @@
     },
     {
       "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker",
-      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
+      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19127,7 +19127,7 @@
     },
     {
       "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker",
-      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
+      "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19762,7 +19762,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "target": "src_messengerbridge_clients_clients_jsonfields_messengerbridge_clients_jsonfields_text",
       "relation": "calls",
       "_origin": "ast",
@@ -19822,7 +19822,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "src_messengerbridge_clients_clients_jsonfields_messengerbridge_clients_jsonfields_text",
       "relation": "calls",
       "_origin": "ast",
@@ -19834,7 +19834,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "target": "src_messengerbridge_clients_clients_jsonfields_messengerbridge_clients_jsonfields_text",
       "relation": "calls",
       "_origin": "ast",
@@ -19846,7 +19846,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "target": "src_messengerbridge_clients_clients_jsonfields_messengerbridge_clients_jsonfields_text",
       "relation": "calls",
       "_origin": "ast",
@@ -19930,7 +19930,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
       "target": "src_messengerbridge_clients_clients_jsonfields_messengerbridge_clients_jsonfields_text",
       "relation": "calls",
       "_origin": "ast",
@@ -20146,8 +20146,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20158,8 +20158,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20170,8 +20170,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20182,8 +20182,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20194,8 +20194,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20206,8 +20206,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_prepareattachment",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20218,8 +20218,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_send",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_send",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20230,8 +20230,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_send",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20242,8 +20242,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20254,8 +20254,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20266,8 +20266,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verifyasync",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20278,8 +20278,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verifyasync",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
+      "source": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
       "relation": "dispatches_to",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20290,7 +20290,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "src_messengerbridge_clients_clients_apiexception_messengerbridge_clients_apiexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20302,7 +20302,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternalasync",
+      "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "src_messengerbridge_clients_clients_apiexception_messengerbridge_clients_apiexception_apiexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20338,8 +20338,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20350,7 +20350,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20362,7 +20362,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20374,7 +20374,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20386,7 +20386,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20398,7 +20398,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "target": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20410,7 +20410,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "target": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception_configurationexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20446,7 +20446,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20458,7 +20458,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20470,7 +20470,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "src_messengerbridge_clients_clients_apiexception_messengerbridge_clients_apiexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20482,7 +20482,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_downloadasync",
+      "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "src_messengerbridge_clients_clients_apiexception_messengerbridge_clients_apiexception_apiexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20494,7 +20494,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20506,7 +20506,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "target": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception_attachmentexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20566,8 +20566,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_downloadasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20578,7 +20578,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
       "target": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20590,7 +20590,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verifyasync",
+      "source": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
       "target": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception_configurationexception",
       "relation": "calls",
       "_origin": "ast",
@@ -20615,7 +20615,7 @@
     },
     {
       "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailedasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20627,7 +20627,7 @@
     },
     {
       "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20638,8 +20638,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstoreasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20650,8 +20650,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verifyasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20662,8 +20662,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20674,8 +20674,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_pollasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20686,8 +20686,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receiveasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20698,7 +20698,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
       "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions_getsendintervalmilliseconds",
       "relation": "calls",
       "_origin": "ast",
@@ -20710,8 +20710,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20722,8 +20722,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachmentasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_prepareattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20734,8 +20734,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachmentasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_setattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20746,8 +20746,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachmentasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20758,8 +20758,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_sendasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "target": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_send",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20770,8 +20770,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20782,8 +20782,8 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relayasync",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksentasync",
+      "source": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksent",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20843,7 +20843,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_failedbatchrollsbackbothqueueandcursor",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20855,7 +20855,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_failedbatchrollsbackbothqueueandcursor",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursorasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getcursor",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20867,7 +20867,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_failedbatchrollsbackbothqueueandcursor",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20903,7 +20903,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_independentdirectionsandsourcechatidsdonotcollide",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20915,7 +20915,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_independentdirectionsandsourcechatidsdonotcollide",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20927,7 +20927,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20939,7 +20939,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20951,7 +20951,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksentasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_marksent",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20963,7 +20963,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20975,7 +20975,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageid",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20987,7 +20987,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageidsasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_gettargetmessageids",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -20999,7 +20999,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageidasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getsourcemessageid",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21011,7 +21011,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanupasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21023,7 +21023,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_marksentclearspayloadsaveslinksandcleanupcompactsoutboxwithoutresending",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatusasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21059,7 +21059,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_maxusesauthorizationheaderandpersistedmarker",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_pollasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21071,7 +21071,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_maxusesauthorizationheaderandpersistedmarker",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_send",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21107,7 +21107,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_maxverificationreportsconfiguredgroupwhenchatreturnsnotfound",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verifyasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21119,7 +21119,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_retrykeepsheadofqueueandfailurecanbeexplicitlyrequeued",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatchasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_savebatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21155,7 +21155,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_retrykeepsheadofqueueandfailurecanbeexplicitlyrequeued",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnextasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getnext",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21167,7 +21167,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_retrykeepsheadofqueueandfailurecanbeexplicitlyrequeued",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerrorasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_markerror",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21179,7 +21179,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_retrykeepsheadofqueueandfailurecanbeexplicitlyrequeued",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailedasync",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21251,7 +21251,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramokfalsewith200extractsretryafterandmigration",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21263,7 +21263,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramokfalsewith200extractsretryafterandmigration",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21299,7 +21299,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegrampollandsendhavecorrectwireshapeandplaintext",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_pollasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_poll",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21311,7 +21311,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegrampollandsendhavecorrectwireshapeandplaintext",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_send",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21383,7 +21383,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxaudiovideoandfileuploadsusedocumentedtokens",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21419,7 +21419,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxdownloadrefreshesmatchingattachmentanddeletestemporaryfile",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21443,7 +21443,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxfilesuploadtotelegramwithcaption",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21479,7 +21479,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxforwardedattachmentisextractedandrefreshesfromlinkmessage",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_downloadasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21539,7 +21539,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_oversizedandunsafeattachmentsarerejectedwithoutnetwork",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_downloadasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_download",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21563,7 +21563,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramphotouploadstomaxandretriesusingsametoken",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachmentasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21575,7 +21575,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramphotouploadstomaxandretriesusingsametoken",
-      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachmentasync",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_sendattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21599,7 +21599,7 @@
     },
     {
       "source": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramsendattachmentokfalsewith200extractsretryafter",
-      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachmentasync",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_sendattachment",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "INFERRED",
@@ -21611,5 +21611,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "84e6d04172c0f4f3b10dcb164437a2c0e98234ec"
+  "built_at_commit": "00754e954a6e5ab99149eefd18baf72464e30dc3"
 }

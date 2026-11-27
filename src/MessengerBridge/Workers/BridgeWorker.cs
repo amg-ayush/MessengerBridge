@@ -51,11 +51,11 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
         try
         {
             await Task.WhenAll(
-                ReceiveAsync(telegram, options.Max.ChatId, stoppingToken),
-                ReceiveAsync(max, options.Telegram.ChatId, stoppingToken),
-                RelayAsync(Platform.Telegram, max, stoppingToken),
-                RelayAsync(Platform.Max, telegram, stoppingToken),
-                MaintainStoreAsync(stoppingToken));
+                Receive(telegram, options.Max.ChatId, stoppingToken),
+                Receive(max, options.Telegram.ChatId, stoppingToken),
+                Relay(Platform.Telegram, max, stoppingToken),
+                Relay(Platform.Max, telegram, stoppingToken),
+                MaintainStore(stoppingToken));
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
         {
@@ -88,7 +88,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
     /// <param name="destinationChatId">Идентификатор целевого группового чата.</param>
     /// <param name="ct">Токен остановки цикла приёма.</param>
     /// <returns>Задача цикла приёма до отмены или неисправимой ошибки.</returns>
-    private async Task ReceiveAsync(IMessengerClient client, long destinationChatId, CancellationToken ct)
+    private async Task Receive(IMessengerClient client, long destinationChatId, CancellationToken ct)
     {
         var verified = false;
         int failures = 0;
@@ -98,24 +98,24 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
             {
                 if (!verified)
                 {
-                    await client.VerifyAsync(ct);
+                    await client.Verify(ct);
                     verified = true;
                     LogPollingChecksPassed(logger, client.Platform);
                 }
 
-                long? cursor = await store.GetCursorAsync(client.Platform, ct);
+                long? cursor = await store.GetCursor(client.Platform, ct);
                 if (client.Platform == Platform.Max)
                 {
                     cursor ??= options.InitialMaxMarker;
                 }
 
-                PollBatch batch = await client.PollAsync(cursor, ct);
+                PollBatch batch = await client.Poll(cursor, ct);
                 if (client.Platform == Platform.Max && batch.NextCursor is null && batch.Messages.Count > 0)
                 {
                     throw new System.Text.Json.JsonException("MAX не вернул маркер продолжения чтения событий.");
                 }
 
-                int count = await store.SaveBatchAsync(client.Platform, destinationChatId, batch, ct);
+                int count = await store.SaveBatch(client.Platform, destinationChatId, batch, ct);
                 failures = 0;
                 if (count > 0)
                 {
@@ -159,14 +159,14 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
     /// <param name="ct">Токен остановки цикла отправки.</param>
     /// <returns>Задача цикла отправки до отмены или неисправимой ошибки.</returns>
     /// <remarks>Ошибка записи результата в SQLite после успешной отправки останавливает цикл, чтобы избежать немедленной повторной отправки.</remarks>
-    private async Task RelayAsync(Platform source, IMessengerClient destination, CancellationToken ct)
+    private async Task Relay(Platform source, IMessengerClient destination, CancellationToken ct)
     {
         int sendIntervalMilliseconds = options.GetSendIntervalMilliseconds(destination.Platform);
         try
         {
             while (!ct.IsCancellationRequested)
             {
-                OutboxItem? item = await store.GetNextAsync(source, ct);
+                OutboxItem? item = await store.GetNext(source, ct);
                 if (item is null)
                 {
                     await Task.Delay(_emptyQueueDelayMilliseconds, ct);
@@ -186,17 +186,17 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
                     if (item.Attachment is { } attachment)
                     {
                         IMessengerClient sourceClient = (source == Platform.Telegram) ? telegram : max;
-                        MessageAttachment prepared = await destination.PrepareAttachmentAsync(attachment, sourceClient, ct);
+                        MessageAttachment prepared = await destination.PrepareAttachment(attachment, sourceClient, ct);
                         if (prepared != attachment)
                         {
-                            await store.SetAttachmentAsync(item.Id, prepared, ct);
+                            await store.SetAttachment(item.Id, prepared, ct);
                         }
 
-                        targetId = await destination.SendAttachmentAsync(item.DestinationChatId, item.Text, prepared, sourceClient, ct);
+                        targetId = await destination.SendAttachment(item.DestinationChatId, item.Text, prepared, sourceClient, ct);
                     }
                     else
                     {
-                        targetId = await destination.SendAsync(item.DestinationChatId, item.Text, ct);
+                        targetId = await destination.Send(item.DestinationChatId, item.Text, ct);
                     }
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
@@ -208,7 +208,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
                 {
                     bool permanent = ex is AttachmentException or ApiException { Transient: false };
                     TimeSpan delay = SafeError.Backoff(item.Attempts + 1, (ex as ApiException)?.RetryAfterSeconds);
-                    await store.MarkErrorAsync(item.Id, SafeError.Describe(ex), delay, permanent, ct);
+                    await store.MarkError(item.Id, SafeError.Describe(ex), delay, permanent, ct);
                     logger.LogWarning("{Source} -> {Target}, queue #{Id}: {Reason}; {Action}.",
                         source, destination.Platform, item.Id, SafeError.Describe(ex),
                         permanent ? "saved as failed; use --retry-failed after fixing" : "retry scheduled");
@@ -217,7 +217,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
                     continue;
                 }
                 // A DB failure after a successful send must stop this sender, not trigger immediate resend.
-                await store.MarkSentAsync(item.Id, targetId, ct);
+                await store.MarkSent(item.Id, targetId, ct);
                 LogDeliveredQueuePart(logger, source, destination.Platform, item.Id);
                 await Task.Delay(sendIntervalMilliseconds, ct);
             }
@@ -236,7 +236,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
     /// </summary>
     /// <param name="ct">Токен остановки сервиса.</param>
     /// <returns>Задача обслуживания базы данных до отмены работы моста.</returns>
-    private async Task MaintainStoreAsync(CancellationToken ct)
+    private async Task MaintainStore(CancellationToken ct)
     {
         if (options.RetentionDays is not { } retentionDays)
         {
@@ -247,7 +247,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
         {
             try
             {
-                int deleted = await store.CleanupAsync(retentionDays, ct: ct);
+                int deleted = await store.Cleanup(retentionDays, ct: ct);
                 if (deleted > 0)
                 {
                     LogDatabaseCompacted(logger, deleted);

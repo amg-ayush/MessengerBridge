@@ -130,7 +130,7 @@ public sealed class MediaTests
         {
             using (BridgeStore store = new(path))
             {
-                await store.SaveBatchAsync(Platform.Telegram, -2, new PollBatch(10, [new("old", -1, "A", "old text")]));
+                await store.SaveBatch(Platform.Telegram, -2, new PollBatch(10, [new("old", -1, "A", "old text")]));
             }
 
             await using (SqliteConnection connection = new($"Data Source={path};Pooling=False"))
@@ -146,39 +146,39 @@ public sealed class MediaTests
             long firstMediaId;
             using (BridgeStore store = new(path))
             {
-                OutboxItem old = (await store.GetNextAsync(Platform.Telegram))!;
+                OutboxItem old = (await store.GetNext(Platform.Telegram))!;
                 Assert.Equal("🎃 A из Телеграм\n\nold text", old.Text);
                 Assert.Null(old.Attachment);
-                await store.MarkSentAsync(old.Id, "old-target");
-                Assert.Equal(4, await store.SaveBatchAsync(Platform.Telegram, -2, media));
-                Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, media));
-                OutboxItem first = (await store.GetNextAsync(Platform.Telegram))!;
+                await store.MarkSent(old.Id, "old-target");
+                Assert.Equal(4, await store.SaveBatch(Platform.Telegram, -2, media));
+                Assert.Equal(0, await store.SaveBatch(Platform.Telegram, -2, media));
+                OutboxItem first = (await store.GetNext(Platform.Telegram))!;
                 firstMediaId = first.Id;
                 Assert.Equal("photo", first.Attachment!.FileId);
                 Assert.InRange(first.Text.Length, 1, 1000);
-                await store.SetAttachmentAsync(first.Id, first.Attachment with { UploadedToken = "uploaded" });
+                await store.SetAttachment(first.Id, first.Attachment with { UploadedToken = "uploaded" });
             }
 
             using (BridgeStore store = new(path))
             {
-                Assert.Equal(11, await store.GetCursorAsync(Platform.Telegram));
-                OutboxItem first = (await store.GetNextAsync(Platform.Telegram))!;
+                Assert.Equal(11, await store.GetCursor(Platform.Telegram));
+                OutboxItem first = (await store.GetNext(Platform.Telegram))!;
                 Assert.Equal(firstMediaId, first.Id);
                 Assert.Equal("uploaded", first.Attachment!.UploadedToken);
                 StringBuilder combined = new();
                 for (int i = 0; i < 3; i++)
                 {
-                    OutboxItem item = (await store.GetNextAsync(Platform.Telegram))!;
+                    OutboxItem item = (await store.GetNext(Platform.Telegram))!;
                     combined.Append(item.Text["🎃 A из Телеграм\n\n".Length..]);
-                    await store.MarkSentAsync(item.Id, "target-" + i);
+                    await store.MarkSent(item.Id, "target-" + i);
                 }
 
                 Assert.Equal(media.Messages[0].Text, combined.ToString());
-                OutboxItem secondFile = (await store.GetNextAsync(Platform.Telegram))!;
+                OutboxItem secondFile = (await store.GetNext(Platform.Telegram))!;
                 Assert.Equal("document", secondFile.Attachment!.FileId);
                 Assert.Equal("🎃 A из Телеграм", secondFile.Text);
-                await store.MarkSentAsync(secondFile.Id, "document-target");
-                Assert.Null(await store.GetNextAsync(Platform.Telegram));
+                await store.MarkSent(secondFile.Id, "document-target");
+                Assert.Null(await store.GetNext(Platform.Telegram));
             }
         }
         finally
@@ -247,12 +247,12 @@ public sealed class MediaTests
         };
         using TelegramClient telegram = new(new HttpClient(telegramHandler) { BaseAddress = new Uri("https://telegram.example/") }, options);
         using MaxClient max = new(new HttpClient(maxHandler) { BaseAddress = new Uri("https://max.example/") }, options);
-        MessageAttachment prepared = await max.PrepareAttachmentAsync(new("image", FileId: "photo", FileName: "a.jpg"), telegram, default);
-        ApiException error = await Assert.ThrowsAsync<ApiException>(() => max.SendAttachmentAsync(-2, "[Telegram] Анна", prepared, telegram, default));
+        MessageAttachment prepared = await max.PrepareAttachment(new("image", FileId: "photo", FileName: "a.jpg"), telegram, default);
+        ApiException error = await Assert.ThrowsAsync<ApiException>(() => max.SendAttachment(-2, "[Telegram] Анна", prepared, telegram, default));
         Assert.True(error.Transient);
         Assert.DoesNotContain("sensitive-content", error.ToString());
-        Assert.Equal(prepared, await max.PrepareAttachmentAsync(prepared, telegram, default));
-        Assert.Equal("sent-photo", await max.SendAttachmentAsync(-2, "[Telegram] Анна", prepared, telegram, default));
+        Assert.Equal(prepared, await max.PrepareAttachment(prepared, telegram, default));
+        Assert.Equal("sent-photo", await max.SendAttachment(-2, "[Telegram] Анна", prepared, telegram, default));
         Assert.Equal(1, uploads);
         Assert.Equal(2, sends);
     }
@@ -299,7 +299,7 @@ public sealed class MediaTests
         };
         using TelegramClient telegram = new(new HttpClient(telegramHandler) { BaseAddress = new Uri("https://telegram.example/") }, options);
         using MaxClient max = new(new HttpClient(maxHandler) { BaseAddress = new Uri("https://max.example/") }, options);
-        MessageAttachment prepared = await max.PrepareAttachmentAsync(new(type, FileId: "media"), telegram, default);
+        MessageAttachment prepared = await max.PrepareAttachment(new(type, FileId: "media"), telegram, default);
         Assert.Equal(uploadType, prepared.Type);
         Assert.Equal("ready", prepared.UploadedToken);
     }
@@ -356,11 +356,11 @@ public sealed class MediaTests
         using MaxClient max = new(new HttpClient(maxHandler) { BaseAddress = new Uri("https://max.example/") }, options);
         using TelegramClient telegram = new(new HttpClient(telegramHandler) { BaseAddress = new Uri("https://telegram.example/") }, options);
         MessageAttachment attachment = new(type, Url: "https://cdn.example/file", FileName: fileName, Token: (type == "video") ? "video-token" : null);
-        Assert.Equal("123", await telegram.SendAttachmentAsync(-1, "[MAX] Борис\nПодпись https://example.com", attachment, max, default));
+        Assert.Equal("123", await telegram.SendAttachment(-1, "[MAX] Борис\nПодпись https://example.com", attachment, max, default));
     }
 
     /// <summary>
-    /// Проверяет извлечение retry_after при HTTP 200 OK с ok=false в SendAttachmentAsync Telegram.
+    /// Проверяет извлечение retry_after при HTTP 200 OK с ok=false в методе <see cref="TelegramClient.SendAttachment"/>.
     /// </summary>
     /// <returns>Задача проверки обработки ошибки.</returns>
     [Fact]
@@ -378,7 +378,7 @@ public sealed class MediaTests
         using MaxClient max = new(new HttpClient(maxHandler) { BaseAddress = new Uri("https://max.example/") }, options);
         using TelegramClient telegram = new(new HttpClient(telegramHandler) { BaseAddress = new Uri("https://telegram.example/") }, options);
         ApiException error = await Assert.ThrowsAsync<ApiException>(() =>
-            telegram.SendAttachmentAsync(-1, "caption", new("image", Url: "https://cdn.example/a.jpg"), max, default));
+            telegram.SendAttachment(-1, "caption", new("image", Url: "https://cdn.example/a.jpg"), max, default));
         Assert.Equal(429, error.Status);
         Assert.True(error.Transient);
         Assert.Equal(17, error.RetryAfterSeconds);
@@ -413,7 +413,7 @@ public sealed class MediaTests
         using MaxClient max = new(new HttpClient(handler) { BaseAddress = new Uri("https://max.example/") },
             new BridgeOptions { Max = new EndpointOptions { Token = "max-secret" } });
         string temporaryPath;
-        using (MediaFile file = await max.DownloadAsync(new("image", Url: "https://expired.example/old.jpg", Token: "b", MessageId: "mid.old"), default))
+        using (MediaFile file = await max.Download(new("image", Url: "https://expired.example/old.jpg", Token: "b", MessageId: "mid.old"), default))
         {
             temporaryPath = Assert.IsType<FileStream>(file.Content).Name;
             Assert.True(File.Exists(temporaryPath));
@@ -465,7 +465,7 @@ public sealed class MediaTests
         });
         using MaxClient max = new(new HttpClient(handler) { BaseAddress = new Uri("https://max.example/") },
             new BridgeOptions { Max = new EndpointOptions { Token = "max-secret" } });
-        using MediaFile file = await max.DownloadAsync(attachment, default);
+        using MediaFile file = await max.Download(attachment, default);
         Assert.Equal("fresh-fwd.jpg", file.FileName);
         var bytes = new byte[2];
         Assert.Equal(2, await file.Content.ReadAsync(bytes));
@@ -498,11 +498,11 @@ public sealed class MediaTests
     {
         using FakeHandler handler = new(_ => throw new InvalidOperationException("Сетевой запрос не должен выполняться."));
         using HttpClient http = new(handler);
-        await Assert.ThrowsAsync<AttachmentException>(() => MediaTransfer.DownloadAsync(http, "https://cdn.example/file",
+        await Assert.ThrowsAsync<AttachmentException>(() => MediaTransfer.Download(http, "https://cdn.example/file",
             new("file", Size: MediaTransfer.MaxBytes + 1), default));
         using TelegramClient telegram = new(new HttpClient(handler) { BaseAddress = new Uri("https://telegram.example/") },
             new BridgeOptions { Telegram = new EndpointOptions { Token = "1:fake" } });
-        await Assert.ThrowsAsync<AttachmentException>(() => telegram.DownloadAsync(new("file", FileId: "large", Size: TelegramClient.MaxDownloadBytes + 1), default));
+        await Assert.ThrowsAsync<AttachmentException>(() => telegram.Download(new("file", FileId: "large", Size: TelegramClient.MaxDownloadBytes + 1), default));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("http://cdn.example/file"));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("https://localhost/file"));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("https://secret@cdn.example/file"));

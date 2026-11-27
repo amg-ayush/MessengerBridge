@@ -53,11 +53,11 @@ public static class ApiTransport
     /// <returns>Копия корневого JSON-элемента, независимая от времени жизни документа.</returns>
     /// <exception cref="ApiException">HTTP-статус указывает на неуспешный ответ; сведения о повторе и миграции извлекаются при наличии.</exception>
     /// <exception cref="JsonException">Успешный ответ не содержит корректного JSON.</exception>
-    public static async Task<JsonElement> ReadAsync(HttpResponseMessage response, CancellationToken ct)
+    public static async Task<JsonElement> Read(HttpResponseMessage response, CancellationToken ct)
     {
         using (response)
         {
-            return await ReadInternalAsync(response, ct);
+            return await ReadInternal(response, ct);
         }
     }
 
@@ -69,12 +69,12 @@ public static class ApiTransport
     /// <returns>Копия поля result при успешном ответе ok=true.</returns>
     /// <exception cref="ApiException">HTTP-статус или поле ok указывают на ошибку API; параметры retry_after и migrate_to_chat_id извлекаются независимо от HTTP-статуса.</exception>
     /// <exception cref="JsonException">Ответ не содержит корректного JSON или ожидаемой структуры Telegram.</exception>
-    public static async Task<JsonElement> ReadTelegramAsync(HttpResponseMessage response, CancellationToken ct)
+    public static async Task<JsonElement> ReadTelegram(HttpResponseMessage response, CancellationToken ct)
     {
         using (response)
         {
             int? headerRetryAfter = ParseRetryAfterHeader(response);
-            JsonElement root = await ReadInternalAsync(response, ct, headerRetryAfter);
+            JsonElement root = await ReadInternal(response, ct, headerRetryAfter);
             if (!root.GetProperty("ok").GetBoolean())
             {
                 int status = (root.TryGetProperty("error_code", out JsonElement code)
@@ -128,7 +128,7 @@ public static class ApiTransport
     /// <summary>
     /// Читает тело HTTP-ответа, обрабатывает коды ошибок HTTP и возвращает клонированный корневой JSON.
     /// </summary>
-    private static async Task<JsonElement> ReadInternalAsync(HttpResponseMessage response, CancellationToken ct,
+    private static async Task<JsonElement> ReadInternal(HttpResponseMessage response, CancellationToken ct,
         int? precomputedRetryAfter = null)
     {
         string json = await response.Content.ReadAsStringAsync(ct);

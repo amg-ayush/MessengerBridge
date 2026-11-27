@@ -50,10 +50,10 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <returns>Задача, представляющая выполнение операции.</returns>
     /// <exception cref="ConfigurationException">Тип группы, права бота или настройки Webhook не позволяют запустить мост.</exception>
     /// <exception cref="ApiException">API отклонил один из проверочных запросов.</exception>
-    public async Task VerifyAsync(CancellationToken cancellationToken)
+    public async Task Verify(CancellationToken cancellationToken)
     {
-        await GetAsync("me", cancellationToken);
-        JsonElement subscriptions = await GetAsync("subscriptions", cancellationToken);
+        await Get("me", cancellationToken);
+        JsonElement subscriptions = await Get("subscriptions", cancellationToken);
         if (subscriptions.GetProperty("subscriptions").GetArrayLength() != 0)
         {
             throw new ConfigurationException("В MAX настроены активные подписки Webhook. Удалите их перед запуском опроса событий.");
@@ -62,7 +62,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         JsonElement chat;
         try
         {
-            chat = await GetAsync($"chats/{_options.Max.ChatId}", cancellationToken);
+            chat = await Get($"chats/{_options.Max.ChatId}", cancellationToken);
         }
         catch (ApiException exception) when (exception.Status == (int)HttpStatusCode.NotFound)
         {
@@ -75,7 +75,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             throw new ConfigurationException("ChatId MAX должен указывать на групповой чат.");
         }
 
-        JsonElement member = await GetAsync($"chats/{_options.Max.ChatId}/members/me", cancellationToken);
+        JsonElement member = await Get($"chats/{_options.Max.ChatId}/members/me", cancellationToken);
         if (!member.TryGetProperty("is_admin", out JsonElement admin) || admin.ValueKind != JsonValueKind.True)
         {
             throw new ConfigurationException("Назначьте бота MAX администратором группы.");
@@ -95,10 +95,10 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="cursor">Следующий offset Telegram либо marker MAX; null означает начальный запрос.</param>
     /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Отобранные сообщения и курсор продолжения чтения.</returns>
-    public async Task<PollBatch> PollAsync(long? cursor, CancellationToken cancellationToken)
+    public async Task<PollBatch> Poll(long? cursor, CancellationToken cancellationToken)
     {
         string marker = (cursor is { } value) ? "&marker=" + value.ToString(CultureInfo.InvariantCulture) : "";
-        JsonElement root = await GetAsync(
+        JsonElement root = await Get(
             $"updates?limit={_pollBatchLimit}&timeout={_options.PollTimeoutSeconds}&types=message_created{marker}",
             cancellationToken);
 
@@ -188,9 +188,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="text">Текст сообщения с заголовком моста, без включения режима разметки.</param>
     /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Идентификатор отправленного сообщения.</returns>
-    public async Task<string> SendAsync(long chatId, string text, CancellationToken cancellationToken)
+    public async Task<string> Send(long chatId, string text, CancellationToken cancellationToken)
     {
-        JsonElement root = await ApiAsync(HttpMethod.Post,
+        JsonElement root = await Api(HttpMethod.Post,
             $"messages?chat_id={chatId}", new { text, notify = true }, cancellationToken);
 
         return root.GetProperty("message").GetProperty("body").GetProperty("mid").GetString()
@@ -208,12 +208,12 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="attachment">Описание файла и исходного сообщения.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Временный файл для отправки в Telegram.</returns>
-    public async Task<MediaFile> DownloadAsync(MessageAttachment attachment, CancellationToken ct)
+    public async Task<MediaFile> Download(MessageAttachment attachment, CancellationToken ct)
     {
         string? url = attachment.Url;
         if (attachment.MessageId is { } messageId)
         {
-            JsonElement result = await GetAsync("messages?message_ids=" + Uri.EscapeDataString(messageId), ct);
+            JsonElement result = await Get("messages?message_ids=" + Uri.EscapeDataString(messageId), ct);
             if (result.TryGetProperty("messages", out JsonElement messages) && messages.GetArrayLength() > 0)
             {
                 MessageAttachment? refreshed = ExtractMessageAttachments(messages[0], messageId).FirstOrDefault(a =>
@@ -224,7 +224,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
 
         if (attachment.Type == "video" && attachment.Token is { } videoToken)
         {
-            JsonElement video = await GetAsync("videos/" + Uri.EscapeDataString(videoToken), ct);
+            JsonElement video = await Get("videos/" + Uri.EscapeDataString(videoToken), ct);
             if (video.TryGetProperty("urls", out JsonElement urls) && urls.ValueKind == JsonValueKind.Object)
             {
                 string? videoUrl = _videoQualityFields
@@ -252,7 +252,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             _ => "attachment.bin"
         };
 
-        return await MediaTransfer.DownloadAsync(_http, MediaTransfer.Address(url).AbsoluteUri, attachment with { FileName = name }, ct);
+        return await MediaTransfer.Download(_http, MediaTransfer.Address(url).AbsoluteUri, attachment with { FileName = name }, ct);
     }
 
     /// <summary>
@@ -262,14 +262,14 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="source">Клиент для скачивания исходного файла.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Описание с токеном загруженного файла.</returns>
-    public async Task<MessageAttachment> PrepareAttachmentAsync(MessageAttachment attachment, IMessengerClient source, CancellationToken ct)
+    public async Task<MessageAttachment> PrepareAttachment(MessageAttachment attachment, IMessengerClient source, CancellationToken ct)
     {
         if (!string.IsNullOrWhiteSpace(attachment.UploadedToken))
         {
             return attachment;
         }
 
-        using MediaFile file = await source.DownloadAsync(attachment, ct);
+        using MediaFile file = await source.Download(attachment, ct);
         string type = attachment.Type switch
         {
             "voice" => "audio",
@@ -277,7 +277,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             "image" or "video" or "audio" => attachment.Type,
             _ => "file"
         };
-        JsonElement endpoint = await ApiAsync(HttpMethod.Post, "uploads?type=" + type, null, ct);
+        JsonElement endpoint = await Api(HttpMethod.Post, "uploads?type=" + type, null, ct);
         Uri url = MediaTransfer.Address(endpoint.Text("url"));
         using MultipartFormDataContent form = new();
         StreamContent content = new(file.Content);
@@ -287,7 +287,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         using HttpResponseMessage response = await _http.PostAsync(url, form, ct);
         if (!response.IsSuccessStatusCode)
         {
-            await ApiTransport.ReadAsync(response, ct);
+            await ApiTransport.Read(response, ct);
         }
 
         string uploaded = await response.Content.ReadAsStringAsync(ct);
@@ -318,7 +318,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="source">Клиент исходной платформы.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Идентификатор отправленного сообщения.</returns>
-    public async Task<string> SendAttachmentAsync(long chatId, string text, MessageAttachment attachment,
+    public async Task<string> SendAttachment(long chatId, string text, MessageAttachment attachment,
         IMessengerClient source, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(attachment.UploadedToken))
@@ -326,7 +326,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             throw new AttachmentException("В очереди отсутствует токен загруженного вложения MAX.");
         }
 
-        JsonElement root = await ApiAsync(HttpMethod.Post, $"messages?chat_id={chatId}", new
+        JsonElement root = await Api(HttpMethod.Post, $"messages?chat_id={chatId}", new
         {
             text,
             notify = true,
@@ -343,7 +343,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="path">Относительный путь с параметрами запроса.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Корневой JSON-элемент ответа API.</returns>
-    private Task<JsonElement> GetAsync(string path, CancellationToken ct) => ApiAsync(HttpMethod.Get, path, null, ct);
+    private Task<JsonElement> Get(string path, CancellationToken ct) => Api(HttpMethod.Get, path, null, ct);
 
     /// <summary>
     /// Вызывает API MAX с авторизацией только для запросов к его базовому адресу.
@@ -353,7 +353,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="body">Тело JSON либо null.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Корневой элемент JSON-ответа.</returns>
-    private async Task<JsonElement> ApiAsync(HttpMethod method, string path, object? body, CancellationToken ct)
+    private async Task<JsonElement> Api(HttpMethod method, string path, object? body, CancellationToken ct)
     {
         using HttpRequestMessage request = new(method, path);
         request.Headers.Add("Authorization", _options.Max.Token);
@@ -362,7 +362,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             request.Content = JsonContent.Create(body);
         }
 
-        return await ApiTransport.ReadAsync(await _http.SendAsync(request, ct), ct);
+        return await ApiTransport.Read(await _http.SendAsync(request, ct), ct);
     }
 
     /// <summary>

@@ -132,7 +132,7 @@ public sealed class BridgeStore : IDisposable
     /// <param name="source">Платформа, для которой запрашивается курсор.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Сохранённый курсор либо null, если чтение ещё не фиксировалось.</returns>
-    public Task<long?> GetCursorAsync(Platform source, CancellationToken ct = default) => LockedAsync(() =>
+    public Task<long?> GetCursor(Platform source, CancellationToken ct = default) => Locked(() =>
     {
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = "SELECT value FROM cursors WHERE source=$source";
@@ -151,8 +151,8 @@ public sealed class BridgeStore : IDisposable
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Число новых частей, добавленных в очередь без учёта дубликатов.</returns>
     /// <remarks>Повторы определяются по платформе, исходному чату, идентификатору сообщения и номеру части. При ошибке транзакция откатывает и очередь, и курсор.</remarks>
-    public Task<int> SaveBatchAsync(Platform source, long destinationChatId, PollBatch batch,
-        CancellationToken ct = default) => LockedAsync(() =>
+    public Task<int> SaveBatch(Platform source, long destinationChatId, PollBatch batch,
+        CancellationToken ct = default) => Locked(() =>
     {
         using SqliteTransaction transaction = _connection.BeginTransaction();
         int inserted = 0;
@@ -223,7 +223,7 @@ public sealed class BridgeStore : IDisposable
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Первая ожидающая часть либо null, если очередь пуста.</returns>
     /// <remarks>Отложенная первая часть блокирует следующие; время NextAttemptAt проверяет отправитель.</remarks>
-    public Task<OutboxItem?> GetNextAsync(Platform source, CancellationToken ct = default) => LockedAsync(() =>
+    public Task<OutboxItem?> GetNext(Platform source, CancellationToken ct = default) => Locked(() =>
     {
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = """
@@ -245,7 +245,7 @@ public sealed class BridgeStore : IDisposable
     /// <param name="attachment">Подготовленное вложение.</param>
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Число обновлённых записей.</returns>
-    public Task<int> SetAttachmentAsync(long id, MessageAttachment attachment, CancellationToken ct = default) => LockedAsync(() =>
+    public Task<int> SetAttachment(long id, MessageAttachment attachment, CancellationToken ct = default) => Locked(() =>
     {
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = "UPDATE outbox SET attachment=$attachment WHERE id=$id";
@@ -262,7 +262,7 @@ public sealed class BridgeStore : IDisposable
     /// <param name="targetId">Идентификатор отправленного сообщения в целевом мессенджере.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Число обновлённых записей.</returns>
-    public Task<int> MarkSentAsync(long id, string targetId, CancellationToken ct = default) => LockedAsync(() =>
+    public Task<int> MarkSent(long id, string targetId, CancellationToken ct = default) => Locked(() =>
     {
         using SqliteTransaction transaction = _connection.BeginTransaction();
         int updated;
@@ -310,11 +310,11 @@ public sealed class BridgeStore : IDisposable
     /// <param name="utcNow">Опорное время UTC для расчёта срока; null использует текущее время.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Число удалённых из outbox доставленных записей.</returns>
-    public Task<int> CleanupAsync(int retentionDays, DateTimeOffset? utcNow = null, CancellationToken ct = default)
+    public Task<int> Cleanup(int retentionDays, DateTimeOffset? utcNow = null, CancellationToken ct = default)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(retentionDays);
 
-        return LockedAsync(() =>
+        return Locked(() =>
         {
             int deleted;
             int scrubbed;
@@ -369,8 +369,8 @@ public sealed class BridgeStore : IDisposable
     /// <param name="sourceMessageId">Идентификатор сообщения на исходной платформе.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Идентификатор отправленного сообщения либо null, если связь не найдена.</returns>
-    public Task<string?> GetTargetMessageIdAsync(Platform source, long sourceChatId, string sourceMessageId,
-        CancellationToken ct = default) => LockedAsync(() =>
+    public Task<string?> GetTargetMessageId(Platform source, long sourceChatId, string sourceMessageId,
+        CancellationToken ct = default) => Locked(() =>
     {
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = """
@@ -393,8 +393,8 @@ public sealed class BridgeStore : IDisposable
     /// <param name="sourceMessageId">Идентификатор сообщения на исходной платформе.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Упорядоченный по номеру части список идентификаторов отправленных сообщений.</returns>
-    public Task<IReadOnlyList<string>> GetTargetMessageIdsAsync(Platform source, long sourceChatId, string sourceMessageId,
-        CancellationToken ct = default) => LockedAsync(() =>
+    public Task<IReadOnlyList<string>> GetTargetMessageIds(Platform source, long sourceChatId, string sourceMessageId,
+        CancellationToken ct = default) => Locked(() =>
     {
         List<string> ids = [];
         using SqliteCommand cmd = _connection.CreateCommand();
@@ -423,8 +423,8 @@ public sealed class BridgeStore : IDisposable
     /// <param name="targetMessageId">Идентификатор отправленного сообщения в целевом чате.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Идентификатор исходного сообщения либо null, если связь не найдена.</returns>
-    public Task<string?> GetSourceMessageIdAsync(Platform source, long destinationChatId, string targetMessageId,
-        CancellationToken ct = default) => LockedAsync(() =>
+    public Task<string?> GetSourceMessageId(Platform source, long destinationChatId, string targetMessageId,
+        CancellationToken ct = default) => Locked(() =>
     {
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = """
@@ -448,8 +448,8 @@ public sealed class BridgeStore : IDisposable
     /// <param name="permanent">true для статуса failed; false оставляет запись в pending.</param>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Число обновлённых записей.</returns>
-    public Task<int> MarkErrorAsync(long id, string safeError, TimeSpan delay, bool permanent,
-        CancellationToken ct = default) => LockedAsync(() =>
+    public Task<int> MarkError(long id, string safeError, TimeSpan delay, bool permanent,
+        CancellationToken ct = default) => Locked(() =>
     {
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = """
@@ -472,8 +472,8 @@ public sealed class BridgeStore : IDisposable
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Число повторно поставленных в очередь частей.</returns>
     /// <remarks>Время следующей попытки и последняя ошибка сбрасываются; накопленное число попыток сохраняется.</remarks>
-    public Task<int> RetryFailedAsync(long telegramChatId, long maxChatId, CancellationToken ct = default) =>
-        LockedAsync(() =>
+    public Task<int> RetryFailed(long telegramChatId, long maxChatId, CancellationToken ct = default) =>
+        Locked(() =>
         {
             using SqliteCommand cmd = _connection.CreateCommand();
             cmd.CommandText = """
@@ -492,7 +492,7 @@ public sealed class BridgeStore : IDisposable
     /// </summary>
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Строки состояния, пригодные для вывода в консоль.</returns>
-    public Task<IReadOnlyList<string>> GetStatusAsync(CancellationToken ct = default) => LockedAsync(() =>
+    public Task<IReadOnlyList<string>> GetStatus(CancellationToken ct = default) => Locked(() =>
     {
         List<string> lines = [];
         using SqliteCommand cmd = _connection.CreateCommand();
@@ -542,7 +542,7 @@ public sealed class BridgeStore : IDisposable
     /// <param name="action">Операция, выполняемая после захвата блокировки.</param>
     /// <param name="ct">Токен отмены ожидания блокировки; не прерывает уже начатый SQL-запрос.</param>
     /// <returns>Результат переданной операции.</returns>
-    private async Task<T> LockedAsync<T>(Func<T> action, CancellationToken ct)
+    private async Task<T> Locked<T>(Func<T> action, CancellationToken ct)
     {
         await _gate.WaitAsync(ct);
         try

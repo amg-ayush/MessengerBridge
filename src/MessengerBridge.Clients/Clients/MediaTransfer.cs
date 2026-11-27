@@ -50,7 +50,7 @@ public static class MediaTransfer
     /// <param name="ct">Токен отмены.</param>
     /// <returns>Временный файл с потоком в начале.</returns>
     /// <exception cref="AttachmentException">Файл превышает допустимый размер или ссылка недоступна.</exception>
-    public static async Task<MediaFile> DownloadAsync(HttpClient http, string url, MessageAttachment attachment, CancellationToken ct)
+    public static async Task<MediaFile> Download(HttpClient http, string url, MessageAttachment attachment, CancellationToken ct)
     {
         if (attachment.Size > MaxBytes)
         {
