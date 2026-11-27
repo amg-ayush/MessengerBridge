@@ -11,3 +11,4 @@ data/
 *.user
 appsettings.*.local.json
 .env
+plans/
