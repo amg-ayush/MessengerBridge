@@ -461,3 +461,7 @@ StrykerOutput/
 **/.scratch/
 
 plans/
+
+# Локальные файлы Graphify
+/.codex/hooks.json
+/graphify-out/cache/
