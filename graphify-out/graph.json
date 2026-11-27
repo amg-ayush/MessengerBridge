@@ -7,26 +7,6 @@
   },
   "nodes": [
     {
-      "id": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception",
-      "label": "ConfigurationException",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s0:0"
-        ],
-        "type_path": "ConfigurationException"
-      },
-      "norm_label": "configurationexception",
-      "source_file": "src/MessengerBridge.Clients/Clients/ConfigurationException.cs",
-      "source_location": "L7"
-    },
-    {
       "id": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions",
       "label": "BridgeOptions",
       "_callable": true,
@@ -68,6 +48,26 @@
       "source_location": "L6"
     },
     {
+      "id": "src_messengerbridge_core_services_messageformatter_messengerbridge_services_messageformatter",
+      "label": "MessageFormatter",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "MessengerBridge.Services",
+        "scope_chain": [
+          "s0:0"
+        ],
+        "type_path": "MessageFormatter"
+      },
+      "norm_label": "messageformatter",
+      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
+      "source_location": "L6"
+    },
+    {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests",
       "label": "BridgeTests",
       "_callable": true,
@@ -88,44 +88,24 @@
       "source_location": "L17"
     },
     {
-      "id": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror",
-      "label": "SafeError",
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests",
+      "label": "MediaTests",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
+      "community": 0,
+      "community_name": "Fact",
       "file_type": "code",
       "metadata": {
-        "namespace": "MessengerBridge.Clients",
+        "namespace": "MessengerBridge.Tests",
         "scope_chain": [
-          "s0:0"
+          "s10:0"
         ],
-        "type_path": "SafeError"
+        "type_path": "MediaTests"
       },
-      "norm_label": "safeerror",
-      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
-      "source_location": "L6"
-    },
-    {
-      "id": "src_messengerbridge_core_platform_messengerbridge_platform",
-      "label": "Platform",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "MessengerBridge",
-        "scope_chain": [
-          "s0:0"
-        ],
-        "type_path": "Platform"
-      },
-      "norm_label": "platform",
-      "source_file": "src/MessengerBridge.Core/Platform.cs",
-      "source_location": "L6"
+      "norm_label": "mediatests",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L16"
     },
     {
       "id": "src_messengerbridge_core_pollbatch_messengerbridge_pollbatch",
@@ -168,25 +148,24 @@
       "source_location": "L12"
     },
     {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker",
-      "label": "BridgeWorker",
+      "id": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception",
+      "label": "ConfigurationException",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
+      "community": 15,
+      "community_name": "MaxClient.Verify",
       "file_type": "code",
       "metadata": {
-        "is_partial": true,
-        "namespace": "MessengerBridge.Workers",
+        "namespace": "MessengerBridge.Clients",
         "scope_chain": [
-          "s4:0"
+          "s0:0"
         ],
-        "type_path": "BridgeWorker"
+        "type_path": "ConfigurationException"
       },
-      "norm_label": "bridgeworker",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L16"
+      "norm_label": "configurationexception",
+      "source_file": "src/MessengerBridge.Clients/Clients/ConfigurationException.cs",
+      "source_location": "L7"
     },
     {
       "id": "src_messengerbridge_clients_clients_jsonfields_messengerbridge_clients_jsonfields",
@@ -429,26 +408,6 @@
       "source_location": "L15"
     },
     {
-      "id": "src_messengerbridge_program_messengerbridge_program",
-      "label": "Program",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "MessengerBridge.Clients",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "MessengerBridge",
-        "scope_chain": [
-          "s5:0"
-        ],
-        "type_path": "Program"
-      },
-      "norm_label": "program",
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L11"
-    },
-    {
       "id": "src_messengerbridge_clients_clients_apiexception_messengerbridge_clients_apiexception",
       "label": "ApiException",
       "_callable": true,
@@ -509,44 +468,104 @@
       "source_location": "L7"
     },
     {
-      "id": "src_messengerbridge_core_services_messageformatter_messengerbridge_services_messageformatter",
-      "label": "MessageFormatter",
+      "id": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication",
+      "label": "BridgeApplication",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 6,
-      "community_name": "MediaTests",
+      "community_name": "BridgeHostFactory.Build",
       "file_type": "code",
       "metadata": {
-        "namespace": "MessengerBridge.Services",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "type_path": "BridgeApplication"
+      },
+      "norm_label": "bridgeapplication",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L10"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory",
+      "label": "BridgeHostFactory",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s5:0"
+        ],
+        "type_path": "BridgeHostFactory"
+      },
+      "norm_label": "bridgehostfactory",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L11"
+    },
+    {
+      "id": "src_messengerbridge_program_messengerbridge_program",
+      "label": "Program",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "MessengerBridge",
+        "scope_chain": [
+          "s2:0"
+        ],
+        "type_path": "Program"
+      },
+      "norm_label": "program",
+      "source_file": "src/MessengerBridge/Program.cs",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror",
+      "label": "SafeError",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "MessengerBridge.Clients",
         "scope_chain": [
           "s0:0"
         ],
-        "type_path": "MessageFormatter"
+        "type_path": "SafeError"
       },
-      "norm_label": "messageformatter",
-      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
+      "norm_label": "safeerror",
+      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
       "source_location": "L6"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests",
-      "label": "MediaTests",
+      "id": "src_messengerbridge_core_platform_messengerbridge_platform",
+      "label": "Platform",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
-        "namespace": "MessengerBridge.Tests",
+        "namespace": "MessengerBridge",
         "scope_chain": [
-          "s10:0"
+          "s0:0"
         ],
-        "type_path": "MediaTests"
+        "type_path": "Platform"
       },
-      "norm_label": "mediatests",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L16"
+      "norm_label": "platform",
+      "source_file": "src/MessengerBridge.Core/Platform.cs",
+      "source_location": "L6"
     },
     {
       "id": "src_messengerbridge_persistence_outboxitem_messengerbridge_outboxitem",
@@ -555,7 +574,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
         "namespace": "MessengerBridge",
@@ -569,58 +588,25 @@
       "source_location": "L13"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
-      "label": "MaxClient.Verify()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker",
+      "label": "BridgeWorker",
       "_callable": true,
+      "_callable_class": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
-        "arity": 1,
-        "signature": "CancellationToken",
-        "namespace": "MessengerBridge.Clients",
+        "is_partial": true,
+        "namespace": "MessengerBridge.Workers",
         "scope_chain": [
-          "s8:0"
+          "s4:0"
         ],
-        "unresolved_calls": [
-          {
-            "callee": "GetProperty",
-            "receiver_type": "JsonElement",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L57",
-            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
-          },
-          {
-            "callee": "Text",
-            "receiver_type": "JsonElement",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L73",
-            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
-          },
-          {
-            "callee": "TryGetProperty",
-            "receiver_type": "JsonElement",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L79",
-            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
-          },
-          {
-            "callee": "EnumerateArray",
-            "receiver_type": "JsonElement",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L86",
-            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
-          }
-        ]
+        "type_path": "BridgeWorker"
       },
-      "norm_label": "maxclient.verify()",
-      "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
-      "source_location": "L53"
+      "norm_label": "bridgeworker",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L16"
     },
     {
       "id": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions_getsendintervalmilliseconds",
@@ -711,6 +697,67 @@
       "norm_label": "bridgeoptions.validateendpoint()",
       "source_file": "src/MessengerBridge.Core/Configuration/BridgeOptions.cs",
       "source_location": "L165"
+    },
+    {
+      "id": "src_messengerbridge_core_services_messageformatter_messengerbridge_services_messageformatter_format",
+      "label": "MessageFormatter.Format()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 3,
+        "min_arity": 2,
+        "signature": "Platform,IncomingMessage,string",
+        "namespace": "MessengerBridge.Services",
+        "scope_chain": [
+          "s0:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Add",
+            "receiver_type": "List",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L66",
+            "file": "src/MessengerBridge.Core/Services/MessageFormatter.cs"
+          }
+        ]
+      },
+      "norm_label": "messageformatter.format()",
+      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
+      "source_location": "L42"
+    },
+    {
+      "id": "src_messengerbridge_core_services_messageformatter_messengerbridge_services_messageformatter_safelength",
+      "label": "MessageFormatter.SafeLength()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "string,int",
+        "namespace": "MessengerBridge.Services",
+        "scope_chain": [
+          "s0:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Min",
+            "receiver_type": "Math",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L87",
+            "file": "src/MessengerBridge.Core/Services/MessageFormatter.cs"
+          }
+        ]
+      },
+      "norm_label": "messageformatter.safelength()",
+      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
+      "source_location": "L85"
     },
     {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_appsettingsandconfigurationbindingresolveintervalsandretention",
@@ -811,6 +858,44 @@
       "norm_label": "bridgetests.dispose()",
       "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
       "source_location": "L657"
+    },
+    {
+      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_headericonisconfigurable",
+      "label": "BridgeTests.HeaderIconIsConfigurable()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "string,string",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s11:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L178",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L178",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgetests.headericonisconfigurable()",
+      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
+      "source_location": "L171"
     },
     {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_json",
@@ -973,184 +1058,6 @@
       "source_location": "L132"
     },
     {
-      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_maxusesauthorizationheaderandpersistedmarker",
-      "label": "BridgeTests.MaxUsesAuthorizationHeaderAndPersistedMarker()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s11:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Add",
-            "receiver_type": "List",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L578",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L579",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L579",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "FromResult",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L584",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Contains",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L589",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgetests.maxusesauthorizationheaderandpersistedmarker()",
-      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
-      "source_location": "L572"
-    },
-    {
-      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_maxverificationreportsconfiguredgroupwhenchatreturnsnotfound",
-      "label": "BridgeTests.MaxVerificationReportsConfiguredGroupWhenChatReturnsNotFound()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s11:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Add",
-            "receiver_type": "List",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L609",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "FromResult",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L617",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "ThrowsAsync",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L622",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L624",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Contains",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L625",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "DoesNotContain",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L627",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgetests.maxverificationreportsconfiguredgroupwhenchatreturnsnotfound()",
-      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
-      "source_location": "L598"
-    },
-    {
-      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_migrationresponsereportsint64newchatid",
-      "label": "BridgeTests.MigrationResponseReportsInt64NewChatId()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s11:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "ThrowsAsync",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L326",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "False",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L327",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L328",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgetests.migrationresponsereportsint64newchatid()",
-      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
-      "source_location": "L317"
-    },
-    {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_queueandcursorsurviverestartandrepeatedbatchdoesnotresend",
       "label": "BridgeTests.QueueAndCursorSurviveRestartAndRepeatedBatchDoesNotResend()",
       "_callable": true,
@@ -1255,130 +1162,6 @@
       "norm_label": "bridgetests.telegramfiltersbotsandothergroupsallowssenderchatandadvancesoffset()",
       "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
       "source_location": "L32"
-    },
-    {
-      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramhonorsretryafterwithoutexposingresponseortoken",
-      "label": "BridgeTests.TelegramHonorsRetryAfterWithoutExposingResponseOrToken()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s11:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "ThrowsAsync",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L306",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "True",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L307",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L308",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "DoesNotContain",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L309",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgetests.telegramhonorsretryafterwithoutexposingresponseortoken()",
-      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
-      "source_location": "L297"
-    },
-    {
-      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramokfalsewith200extractsretryafterandmigration",
-      "label": "BridgeTests.TelegramOkFalseWith200ExtractsRetryAfterAndMigration()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s11:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "FromResult",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L426",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "ThrowsAsync",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L435",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L436",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "True",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L437",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "False",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L442",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          },
-          {
-            "callee": "FromSeconds",
-            "receiver_type": "TimeSpan",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L449",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgetests.telegramokfalsewith200extractsretryafterandmigration()",
-      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
-      "source_location": "L422"
     },
     {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramparsesforwardedmessagesstoriesandchannelautoforwards",
@@ -1487,6 +1270,174 @@
       "source_location": "L184"
     },
     {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_json",
+      "label": "MediaTests.Json()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "string",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Parse",
+            "receiver_type": "JsonDocument",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L527",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.json()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L525"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_livephotokeepsphotoandvideoonce",
+      "label": "MediaTests.LivePhotoKeepsPhotoAndVideoOnce()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L82",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.livephotokeepsphotoandvideoonce()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L73"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxattachmentslinksandspecialcontentarepreserved",
+      "label": "MediaTests.MaxAttachmentsLinksAndSpecialContentArePreserved()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L109",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L110",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Contains",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L113",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.maxattachmentslinksandspecialcontentarepreserved()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L92"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxaudiovideoandfileuploadsusedocumentedtokens",
+      "label": "MediaTests.MaxAudioVideoAndFileUploadsUseDocumentedTokens()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "string,string",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L274",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "False",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L282",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "IsType",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L283",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L284",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L284",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.maxaudiovideoandfileuploadsusedocumentedtokens()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L266"
+    },
+    {
       "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxdownloadrefreshesmatchingattachmentanddeletestemporaryfile",
       "label": "MediaTests.MaxDownloadRefreshesMatchingAttachmentAndDeletesTemporaryFile()",
       "_callable": true,
@@ -1565,6 +1516,524 @@
       "source_location": "L391"
     },
     {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxfilesuploadtotelegramwithcaption",
+      "label": "MediaTests.MaxFilesUploadToTelegramWithCaption()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 4,
+        "signature": "string,string,string,string?",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "False",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L330",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L332",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L335",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L335",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "IsType",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L343",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "ToDictionary",
+            "receiver_type": "MultipartFormDataContent",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L344",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.maxfilesuploadtotelegramwithcaption()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L315"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxforwardedattachmentisextractedandrefreshesfromlinkmessage",
+      "label": "MediaTests.MaxForwardedAttachmentIsExtractedAndRefreshesFromLinkMessage()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L444",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L445",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L456",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.maxforwardedattachmentisextractedandrefreshesfromlinkmessage()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L433"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramforwardedphotowithoutcaptionincludesforwardorigin",
+      "label": "MediaTests.TelegramForwardedPhotoWithoutCaptionIncludesForwardOrigin()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L487",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L488",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.telegramforwardedphotowithoutcaptionincludesforwardorigin()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L478"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegrammediatypesarerecognized",
+      "label": "MediaTests.TelegramMediaTypesAreRecognized()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "string,string",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Serialize",
+            "receiver_type": "JsonSerializer",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L61",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L65",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L66",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.telegrammediatypesarerecognized()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L51"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramphotoandcaptionlinksarepreserved",
+      "label": "MediaTests.TelegramPhotoAndCaptionLinksArePreserved()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L34",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Empty",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L36",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L37",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.telegramphotoandcaptionlinksarepreserved()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L21"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramphotouploadstomaxandretriesusingsametoken",
+      "label": "MediaTests.TelegramPhotoUploadsToMaxAndRetriesUsingSameToken()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Null",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L200",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L203",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L206",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "False",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L217",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "IsType",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L218",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L219",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "ReadAsByteArrayAsync",
+            "receiver_type": "HttpContent",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L221",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "GetProperty",
+            "receiver_type": "JsonElement",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L235",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "ThrowsAsync",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L251",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "True",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L252",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "DoesNotContain",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L253",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.telegramphotouploadstomaxandretriesusingsametoken()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L194"
+    },
+    {
+      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramsendattachmentokfalsewith200extractsretryafter",
+      "label": "MediaTests.TelegramSendAttachmentOkFalseWith200ExtractsRetryAfter()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s10:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L369",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "ThrowsAsync",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L380",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L382",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          },
+          {
+            "callee": "True",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L383",
+            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+          }
+        ]
+      },
+      "norm_label": "mediatests.telegramsendattachmentokfalsewith200extractsretryafter()",
+      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
+      "source_location": "L366"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_showstatus",
+      "label": "BridgeApplication.ShowStatus()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "BridgeStore",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "WriteLine",
+            "receiver_type": "Console",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L121",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgeapplication.showstatus()",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L116"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
+      "label": "ApiTransport.Read()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "HttpResponseMessage,CancellationToken",
+        "namespace": "MessengerBridge.Clients",
+        "scope_chain": [
+          "s4:0"
+        ]
+      },
+      "norm_label": "apitransport.read()",
+      "source_file": "src/MessengerBridge.Clients/Clients/ApiTransport.cs",
+      "source_location": "L56"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
+      "label": "MaxClient.Api()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 4,
+        "signature": "HttpMethod,string,object?,CancellationToken",
+        "namespace": "MessengerBridge.Clients",
+        "scope_chain": [
+          "s8:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Create",
+            "receiver_type": "JsonContent",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L362",
+            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
+          },
+          {
+            "callee": "SendAsync",
+            "receiver_type": "HttpClient",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L365",
+            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
+          }
+        ]
+      },
+      "norm_label": "maxclient.api()",
+      "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
+      "source_location": "L356"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
+      "label": "MaxClient.Get()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "string,CancellationToken",
+        "namespace": "MessengerBridge.Clients",
+        "scope_chain": [
+          "s8:0"
+        ]
+      },
+      "norm_label": "maxclient.get()",
+      "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
+      "source_location": "L346"
+    },
+    {
       "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_poll",
       "label": "MaxClient.Poll()",
       "_callable": true,
@@ -1613,91 +2082,6 @@
       "norm_label": "maxclient.send()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L191"
-    },
-    {
-      "id": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_backoff",
-      "label": "SafeError.Backoff()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "min_arity": 1,
-        "signature": "int,int?",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s0:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "FromSeconds",
-            "receiver_type": "TimeSpan",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L51",
-            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
-          },
-          {
-            "callee": "Max",
-            "receiver_type": "Math",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L51",
-            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
-          },
-          {
-            "callee": "Min",
-            "receiver_type": "Math",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L52",
-            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
-          },
-          {
-            "callee": "Pow",
-            "receiver_type": "Math",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L52",
-            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
-          }
-        ]
-      },
-      "norm_label": "safeerror.backoff()",
-      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
-      "source_location": "L50"
-    },
-    {
-      "id": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_describe",
-      "label": "SafeError.Describe()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 1,
-        "signature": "Exception",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s0:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "GetType",
-            "receiver_type": "Exception",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L40",
-            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
-          }
-        ]
-      },
-      "norm_label": "safeerror.describe()",
-      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
-      "source_location": "L28"
     },
     {
       "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_call",
@@ -1780,44 +2164,6 @@
       "source_location": "L169"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
-      "label": "TelegramClient.Verify()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 1,
-        "signature": "CancellationToken",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s7:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Text",
-            "receiver_type": "JsonElement",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L63",
-            "file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs"
-          },
-          {
-            "callee": "GetProperty",
-            "receiver_type": "JsonElement",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L77",
-            "file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs"
-          }
-        ]
-      },
-      "norm_label": "telegramclient.verify()",
-      "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
-      "source_location": "L59"
-    },
-    {
       "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_poll",
       "label": "IMessengerClient.Poll()",
       "_callable": true,
@@ -1856,26 +2202,6 @@
       "norm_label": "imessengerclient.send()",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
       "source_location": "L38"
-    },
-    {
-      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
-      "label": "IMessengerClient.Verify()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 1,
-        "signature": "CancellationToken",
-        "namespace": "MessengerBridge",
-        "scope_chain": [
-          "s2:0"
-        ]
-      },
-      "norm_label": "imessengerclient.verify()",
-      "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
-      "source_location": "L21"
     },
     {
       "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_cleanup",
@@ -2574,402 +2900,6 @@
       "source_location": "L248"
     },
     {
-      "id": "src_messengerbridge_program_messengerbridge_program_main",
-      "label": "Program.Main()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 1,
-        "signature": "string[]",
-        "namespace": "MessengerBridge",
-        "scope_chain": [
-          "s5:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "CreateApplicationBuilder",
-            "receiver_type": "Host",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L46",
-            "file": "src/MessengerBridge/Program.cs"
-          },
-          {
-            "callee": "GetFullPath",
-            "receiver_type": "Path",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L55",
-            "file": "src/MessengerBridge/Program.cs"
-          },
-          {
-            "callee": "CreateDirectory",
-            "receiver_type": "Directory",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L56",
-            "file": "src/MessengerBridge/Program.cs"
-          },
-          {
-            "callee": "GetDirectoryName",
-            "receiver_type": "Path",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L56",
-            "file": "src/MessengerBridge/Program.cs"
-          },
-          {
-            "callee": "Build",
-            "receiver_type": "HostApplicationBuilder",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L75",
-            "file": "src/MessengerBridge/Program.cs"
-          },
-          {
-            "callee": "FromSeconds",
-            "receiver_type": "TimeSpan",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L79",
-            "file": "src/MessengerBridge/Program.cs"
-          },
-          {
-            "callee": "WriteLine",
-            "receiver_type": "Console",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L81",
-            "file": "src/MessengerBridge/Program.cs"
-          },
-          {
-            "callee": "RunAsync",
-            "receiver_type": "IHost",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L115",
-            "file": "src/MessengerBridge/Program.cs"
-          }
-        ]
-      },
-      "norm_label": "program.main()",
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L33"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_executeasync",
-      "label": "BridgeWorker.ExecuteAsync()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 1,
-        "signature": "CancellationToken",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "WhenAll",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 5,
-            "line": "L53",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "LogCritical",
-            "receiver_type": "ILogger",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L65",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "StopApplication",
-            "receiver_type": "IHostApplicationLifetime",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L67",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgeworker.executeasync()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L49"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logdatabasecompacted",
-      "label": "BridgeWorker.LogDatabaseCompacted()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "ILogger,int",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ]
-      },
-      "norm_label": "bridgeworker.logdatabasecompacted()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L291"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logdeliveredqueuepart",
-      "label": "BridgeWorker.LogDeliveredQueuePart()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 4,
-        "signature": "ILogger,Platform,Platform,long",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ]
-      },
-      "norm_label": "bridgeworker.logdeliveredqueuepart()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L285"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logpollingcheckspassed",
-      "label": "BridgeWorker.LogPollingChecksPassed()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "ILogger,Platform",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ]
-      },
-      "norm_label": "bridgeworker.logpollingcheckspassed()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L273"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logqueuedmessages",
-      "label": "BridgeWorker.LogQueuedMessages()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 3,
-        "signature": "ILogger,Platform,int",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ]
-      },
-      "norm_label": "bridgeworker.logqueuedmessages()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L279"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
-      "label": "BridgeWorker.MaintainStore()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 1,
-        "signature": "CancellationToken",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Delay",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L256",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "FromHours",
-            "receiver_type": "TimeSpan",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L256",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "LogWarning",
-            "receiver_type": "ILogger",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L264",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgeworker.maintainstore()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L239"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
-      "label": "BridgeWorker.Receive()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 3,
-        "signature": "IMessengerClient,long,CancellationToken",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Delay",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L125",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "FromMilliseconds",
-            "receiver_type": "TimeSpan",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L125",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "LogWarning",
-            "receiver_type": "ILogger",
-            "lang": "csharp",
-            "arity": 4,
-            "line": "L141",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgeworker.receive()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L91"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
-      "label": "BridgeWorker.Relay()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 3,
-        "signature": "Platform,IMessengerClient,CancellationToken",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Delay",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L172",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "FromMilliseconds",
-            "receiver_type": "TimeSpan",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L179",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "Min",
-            "receiver_type": "Math",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L179",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "LogWarning",
-            "receiver_type": "ILogger",
-            "lang": "csharp",
-            "arity": 6,
-            "line": "L212",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgeworker.relay()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L162"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_stopforconfiguration",
-      "label": "BridgeWorker.StopForConfiguration()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "Platform,Exception",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "LogCritical",
-            "receiver_type": "ILogger",
-            "lang": "csharp",
-            "arity": 3,
-            "line": "L78",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          },
-          {
-            "callee": "StopApplication",
-            "receiver_type": "IHostApplicationLifetime",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L81",
-            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgeworker.stopforconfiguration()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L76"
-    },
-    {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_failedbatchrollsbackbothqueueandcursor",
       "label": "BridgeTests.FailedBatchRollsBackBothQueueAndCursor()",
       "_callable": true,
@@ -3148,6 +3078,114 @@
       "source_location": "L459"
     },
     {
+      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_maxusesauthorizationheaderandpersistedmarker",
+      "label": "BridgeTests.MaxUsesAuthorizationHeaderAndPersistedMarker()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s11:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Add",
+            "receiver_type": "List",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L578",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L579",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Single",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L579",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L584",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Contains",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L589",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgetests.maxusesauthorizationheaderandpersistedmarker()",
+      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
+      "source_location": "L572"
+    },
+    {
+      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_migrationresponsereportsint64newchatid",
+      "label": "BridgeTests.MigrationResponseReportsInt64NewChatId()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s11:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "ThrowsAsync",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L326",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "False",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L327",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L328",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgetests.migrationresponsereportsint64newchatid()",
+      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
+      "source_location": "L317"
+    },
+    {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_retrykeepsheadofqueueandfailurecanbeexplicitlyrequeued",
       "label": "BridgeTests.RetryKeepsHeadOfQueueAndFailureCanBeExplicitlyRequeued()",
       "_callable": true,
@@ -3200,6 +3238,130 @@
       "norm_label": "bridgetests.retrykeepsheadofqueueandfailurecanbeexplicitlyrequeued()",
       "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
       "source_location": "L256"
+    },
+    {
+      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramhonorsretryafterwithoutexposingresponseortoken",
+      "label": "BridgeTests.TelegramHonorsRetryAfterWithoutExposingResponseOrToken()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s11:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "ThrowsAsync",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L306",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "True",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L307",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L308",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "DoesNotContain",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L309",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgetests.telegramhonorsretryafterwithoutexposingresponseortoken()",
+      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
+      "source_location": "L297"
+    },
+    {
+      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_telegramokfalsewith200extractsretryafterandmigration",
+      "label": "BridgeTests.TelegramOkFalseWith200ExtractsRetryAfterAndMigration()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "Task",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s11:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L426",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "ThrowsAsync",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L435",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L436",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "True",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L437",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "False",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L442",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "FromSeconds",
+            "receiver_type": "TimeSpan",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L449",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgetests.telegramokfalsewith200extractsretryafterandmigration()",
+      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
+      "source_location": "L422"
     },
     {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_upgrademigratessentidstomessagelinksandscrubslegacypayload",
@@ -3380,6 +3542,188 @@
       "norm_label": "mediatests.mediaqueuemigratesolddatabaseandpersistspreparedtoken()",
       "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
       "source_location": "L124"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_verify",
+      "label": "MaxClient.Verify()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "MaxClient.Verify",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "CancellationToken",
+        "namespace": "MessengerBridge.Clients",
+        "scope_chain": [
+          "s8:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "GetProperty",
+            "receiver_type": "JsonElement",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L57",
+            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
+          },
+          {
+            "callee": "Text",
+            "receiver_type": "JsonElement",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L73",
+            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
+          },
+          {
+            "callee": "TryGetProperty",
+            "receiver_type": "JsonElement",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L79",
+            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
+          },
+          {
+            "callee": "EnumerateArray",
+            "receiver_type": "JsonElement",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L86",
+            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
+          }
+        ]
+      },
+      "norm_label": "maxclient.verify()",
+      "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
+      "source_location": "L53"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_verify",
+      "label": "TelegramClient.Verify()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "MaxClient.Verify",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "CancellationToken",
+        "namespace": "MessengerBridge.Clients",
+        "scope_chain": [
+          "s7:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Text",
+            "receiver_type": "JsonElement",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L63",
+            "file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs"
+          },
+          {
+            "callee": "GetProperty",
+            "receiver_type": "JsonElement",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L77",
+            "file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs"
+          }
+        ]
+      },
+      "norm_label": "telegramclient.verify()",
+      "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
+      "source_location": "L59"
+    },
+    {
+      "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_verify",
+      "label": "IMessengerClient.Verify()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "MaxClient.Verify",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "CancellationToken",
+        "namespace": "MessengerBridge",
+        "scope_chain": [
+          "s2:0"
+        ]
+      },
+      "norm_label": "imessengerclient.verify()",
+      "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
+      "source_location": "L21"
+    },
+    {
+      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_maxverificationreportsconfiguredgroupwhenchatreturnsnotfound",
+      "label": "BridgeTests.MaxVerificationReportsConfiguredGroupWhenChatReturnsNotFound()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "MaxClient.Verify",
+      "file_type": "code",
+      "metadata": {
+        "arity": 0,
+        "signature": "",
+        "namespace": "MessengerBridge.Tests",
+        "scope_chain": [
+          "s11:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Add",
+            "receiver_type": "List",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L609",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "FromResult",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L617",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "ThrowsAsync",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L622",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Equal",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L624",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "Contains",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L625",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          },
+          {
+            "callee": "DoesNotContain",
+            "receiver_type": "Assert",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L627",
+            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgetests.maxverificationreportsconfiguredgroupwhenchatreturnsnotfound()",
+      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
+      "source_location": "L598"
     },
     {
       "id": "src_messengerbridge_clients_clients_jsonfields_messengerbridge_clients_jsonfields_author",
@@ -5043,44 +5387,6 @@
       "source_location": "L28"
     },
     {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_api",
-      "label": "MaxClient.Api()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "MaxClient",
-      "file_type": "code",
-      "metadata": {
-        "arity": 4,
-        "signature": "HttpMethod,string,object?,CancellationToken",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s8:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Create",
-            "receiver_type": "JsonContent",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L362",
-            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
-          },
-          {
-            "callee": "SendAsync",
-            "receiver_type": "HttpClient",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L365",
-            "file": "src/MessengerBridge.Clients/Clients/MaxClient.cs"
-          }
-        ]
-      },
-      "norm_label": "maxclient.api()",
-      "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
-      "source_location": "L356"
-    },
-    {
       "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_dispose",
       "label": "MaxClient.Dispose()",
       "_callable": true,
@@ -5187,26 +5493,6 @@
       "norm_label": "maxclient.download()",
       "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
       "source_location": "L211"
-    },
-    {
-      "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_get",
-      "label": "MaxClient.Get()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "MaxClient",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "string,CancellationToken",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s8:0"
-        ]
-      },
-      "norm_label": "maxclient.get()",
-      "source_file": "src/MessengerBridge.Clients/Clients/MaxClient.cs",
-      "source_location": "L346"
     },
     {
       "id": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_prepareattachment",
@@ -5842,26 +6128,6 @@
       "source_location": "L161"
     },
     {
-      "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_read",
-      "label": "ApiTransport.Read()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "ApiException",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "HttpResponseMessage,CancellationToken",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s4:0"
-        ]
-      },
-      "norm_label": "apitransport.read()",
-      "source_file": "src/MessengerBridge.Clients/Clients/ApiTransport.cs",
-      "source_location": "L56"
-    },
-    {
       "id": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "label": "ApiTransport.ReadInternal()",
       "_callable": true,
@@ -5980,681 +6246,629 @@
       "source_location": "L517"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramsendattachmentokfalsewith200extractsretryafter",
-      "label": "MediaTests.TelegramSendAttachmentOkFalseWith200ExtractsRetryAfter()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "ApiException",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "FromResult",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L369",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "ThrowsAsync",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L380",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L382",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "True",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L383",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
-        ]
-      },
-      "norm_label": "mediatests.telegramsendattachmentokfalsewith200extractsretryafter()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L366"
-    },
-    {
-      "id": "src_messengerbridge_core_services_messageformatter_messengerbridge_services_messageformatter_format",
-      "label": "MessageFormatter.Format()",
+      "id": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_opendatabaselock",
+      "label": "BridgeApplication.OpenDatabaseLock()",
       "_callable": true,
       "_origin": "ast",
       "community": 6,
-      "community_name": "MediaTests",
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "string",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "CreateDirectory",
+            "receiver_type": "Directory",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L70",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          },
+          {
+            "callee": "GetDirectoryName",
+            "receiver_type": "Path",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L70",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgeapplication.opendatabaselock()",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L68"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "label": "BridgeApplication.Run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "string[]",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s4:0"
+        ]
+      },
+      "norm_label": "bridgeapplication.run()",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L36"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "label": "BridgeApplication.RunMode()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
       "file_type": "code",
       "metadata": {
         "arity": 3,
-        "min_arity": 2,
-        "signature": "Platform,IncomingMessage,string",
-        "namespace": "MessengerBridge.Services",
+        "signature": "string?,IHost,BridgeOptions",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "WriteLine",
+            "receiver_type": "Console",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L88",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          },
+          {
+            "callee": "RunAsync",
+            "receiver_type": "IHost",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L102",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgeapplication.runmode()",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L75"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_verifyconnections",
+      "label": "BridgeApplication.VerifyConnections()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "IServiceProvider",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "FromSeconds",
+            "receiver_type": "TimeSpan",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L109",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          },
+          {
+            "callee": "GetRequiredService",
+            "receiver_type": "IServiceProvider",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L110",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          },
+          {
+            "callee": "WriteLine",
+            "receiver_type": "Console",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L111",
+            "file": "src/MessengerBridge/Application/BridgeApplication.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgeapplication.verifyconnections()",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L107"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "label": "BridgeHostFactory.Build()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "HostApplicationBuilder,BridgeOptions",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s5:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Build",
+            "receiver_type": "HostApplicationBuilder",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L60",
+            "file": "src/MessengerBridge/Application/BridgeHostFactory.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgehostfactory.build()",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L42"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_createbuilder",
+      "label": "BridgeHostFactory.CreateBuilder()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "bool",
+        "namespace": "MessengerBridge.Application",
+        "scope_chain": [
+          "s5:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "CreateApplicationBuilder",
+            "receiver_type": "Host",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L21",
+            "file": "src/MessengerBridge/Application/BridgeHostFactory.cs"
+          },
+          {
+            "callee": "GetFullPath",
+            "receiver_type": "Path",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L31",
+            "file": "src/MessengerBridge/Application/BridgeHostFactory.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgehostfactory.createbuilder()",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L18"
+    },
+    {
+      "id": "src_messengerbridge_program_messengerbridge_program_main",
+      "label": "Program.Main()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "string[]",
+        "namespace": "MessengerBridge",
+        "scope_chain": [
+          "s2:0"
+        ]
+      },
+      "norm_label": "program.main()",
+      "source_file": "src/MessengerBridge/Program.cs",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_backoff",
+      "label": "SafeError.Backoff()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "min_arity": 1,
+        "signature": "int,int?",
+        "namespace": "MessengerBridge.Clients",
         "scope_chain": [
           "s0:0"
         ],
         "unresolved_calls": [
           {
-            "callee": "Add",
-            "receiver_type": "List",
+            "callee": "FromSeconds",
+            "receiver_type": "TimeSpan",
             "lang": "csharp",
             "arity": 1,
-            "line": "L66",
-            "file": "src/MessengerBridge.Core/Services/MessageFormatter.cs"
-          }
-        ]
-      },
-      "norm_label": "messageformatter.format()",
-      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
-      "source_location": "L42"
-    },
-    {
-      "id": "src_messengerbridge_core_services_messageformatter_messengerbridge_services_messageformatter_safelength",
-      "label": "MessageFormatter.SafeLength()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "string,int",
-        "namespace": "MessengerBridge.Services",
-        "scope_chain": [
-          "s0:0"
-        ],
-        "unresolved_calls": [
+            "line": "L51",
+            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
+          },
+          {
+            "callee": "Max",
+            "receiver_type": "Math",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L51",
+            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
+          },
           {
             "callee": "Min",
             "receiver_type": "Math",
             "lang": "csharp",
             "arity": 2,
-            "line": "L87",
-            "file": "src/MessengerBridge.Core/Services/MessageFormatter.cs"
-          }
-        ]
-      },
-      "norm_label": "messageformatter.safelength()",
-      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
-      "source_location": "L85"
-    },
-    {
-      "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_headericonisconfigurable",
-      "label": "BridgeTests.HeaderIconIsConfigurable()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "string,string",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s11:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L178",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+            "line": "L52",
+            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
           },
           {
-            "callee": "Single",
-            "receiver_type": "Assert",
+            "callee": "Pow",
+            "receiver_type": "Math",
             "lang": "csharp",
-            "arity": 1,
-            "line": "L178",
-            "file": "tests/MessengerBridge.Tests/BridgeTests.cs"
+            "arity": 2,
+            "line": "L52",
+            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
           }
         ]
       },
-      "norm_label": "bridgetests.headericonisconfigurable()",
-      "source_file": "tests/MessengerBridge.Tests/BridgeTests.cs",
-      "source_location": "L171"
+      "norm_label": "safeerror.backoff()",
+      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
+      "source_location": "L50"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_json",
-      "label": "MediaTests.Json()",
+      "id": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_describe",
+      "label": "SafeError.Describe()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
         "arity": 1,
-        "signature": "string",
-        "namespace": "MessengerBridge.Tests",
+        "signature": "Exception",
+        "namespace": "MessengerBridge.Clients",
         "scope_chain": [
-          "s10:0"
+          "s0:0"
         ],
         "unresolved_calls": [
           {
-            "callee": "Parse",
-            "receiver_type": "JsonDocument",
+            "callee": "GetType",
+            "receiver_type": "Exception",
             "lang": "csharp",
-            "arity": 1,
-            "line": "L527",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+            "arity": 0,
+            "line": "L40",
+            "file": "src/MessengerBridge.Clients/Clients/SafeError.cs"
           }
         ]
       },
-      "norm_label": "mediatests.json()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L525"
+      "norm_label": "safeerror.describe()",
+      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
+      "source_location": "L28"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_livephotokeepsphotoandvideoonce",
-      "label": "MediaTests.LivePhotoKeepsPhotoAndVideoOnce()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_executeasync",
+      "label": "BridgeWorker.ExecuteAsync()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
+        "arity": 1,
+        "signature": "CancellationToken",
+        "namespace": "MessengerBridge.Workers",
         "scope_chain": [
-          "s10:0"
+          "s4:0"
         ],
         "unresolved_calls": [
           {
-            "callee": "Equal",
-            "receiver_type": "Assert",
+            "callee": "WhenAll",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 5,
+            "line": "L53",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "LogCritical",
+            "receiver_type": "ILogger",
             "lang": "csharp",
             "arity": 2,
-            "line": "L82",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+            "line": "L65",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "StopApplication",
+            "receiver_type": "IHostApplicationLifetime",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L67",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
           }
         ]
       },
-      "norm_label": "mediatests.livephotokeepsphotoandvideoonce()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L73"
+      "norm_label": "bridgeworker.executeasync()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L49"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxattachmentslinksandspecialcontentarepreserved",
-      "label": "MediaTests.MaxAttachmentsLinksAndSpecialContentArePreserved()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logdatabasecompacted",
+      "label": "BridgeWorker.LogDatabaseCompacted()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L109",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L110",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Contains",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L113",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
-        ]
-      },
-      "norm_label": "mediatests.maxattachmentslinksandspecialcontentarepreserved()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L92"
-    },
-    {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxaudiovideoandfileuploadsusedocumentedtokens",
-      "label": "MediaTests.MaxAudioVideoAndFileUploadsUseDocumentedTokens()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
         "arity": 2,
-        "signature": "string,string",
-        "namespace": "MessengerBridge.Tests",
+        "signature": "ILogger,int",
+        "namespace": "MessengerBridge.Workers",
         "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "FromResult",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L274",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "False",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L282",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "IsType",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L283",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L284",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L284",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
+          "s4:0"
         ]
       },
-      "norm_label": "mediatests.maxaudiovideoandfileuploadsusedocumentedtokens()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L266"
+      "norm_label": "bridgeworker.logdatabasecompacted()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L291"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxfilesuploadtotelegramwithcaption",
-      "label": "MediaTests.MaxFilesUploadToTelegramWithCaption()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logdeliveredqueuepart",
+      "label": "BridgeWorker.LogDeliveredQueuePart()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
         "arity": 4,
-        "signature": "string,string,string,string?",
-        "namespace": "MessengerBridge.Tests",
+        "signature": "ILogger,Platform,Platform,long",
+        "namespace": "MessengerBridge.Workers",
         "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "False",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L330",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "FromResult",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L332",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L335",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L335",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "IsType",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L343",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "ToDictionary",
-            "receiver_type": "MultipartFormDataContent",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L344",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
+          "s4:0"
         ]
       },
-      "norm_label": "mediatests.maxfilesuploadtotelegramwithcaption()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L315"
+      "norm_label": "bridgeworker.logdeliveredqueuepart()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L285"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_maxforwardedattachmentisextractedandrefreshesfromlinkmessage",
-      "label": "MediaTests.MaxForwardedAttachmentIsExtractedAndRefreshesFromLinkMessage()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logpollingcheckspassed",
+      "label": "BridgeWorker.LogPollingChecksPassed()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L444",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L445",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "FromResult",
-            "receiver_type": "Task",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L456",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
-        ]
-      },
-      "norm_label": "mediatests.maxforwardedattachmentisextractedandrefreshesfromlinkmessage()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L433"
-    },
-    {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramforwardedphotowithoutcaptionincludesforwardorigin",
-      "label": "MediaTests.TelegramForwardedPhotoWithoutCaptionIncludesForwardOrigin()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
-      "file_type": "code",
-      "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
-        "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L487",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L488",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
-        ]
-      },
-      "norm_label": "mediatests.telegramforwardedphotowithoutcaptionincludesforwardorigin()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L478"
-    },
-    {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegrammediatypesarerecognized",
-      "label": "MediaTests.TelegramMediaTypesAreRecognized()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
         "arity": 2,
-        "signature": "string,string",
-        "namespace": "MessengerBridge.Tests",
+        "signature": "ILogger,Platform",
+        "namespace": "MessengerBridge.Workers",
         "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Serialize",
-            "receiver_type": "JsonSerializer",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L61",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L65",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L66",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
+          "s4:0"
         ]
       },
-      "norm_label": "mediatests.telegrammediatypesarerecognized()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L51"
+      "norm_label": "bridgeworker.logpollingcheckspassed()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L273"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramphotoandcaptionlinksarepreserved",
-      "label": "MediaTests.TelegramPhotoAndCaptionLinksArePreserved()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_logqueuedmessages",
+      "label": "BridgeWorker.LogQueuedMessages()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
+        "arity": 3,
+        "signature": "ILogger,Platform,int",
+        "namespace": "MessengerBridge.Workers",
         "scope_chain": [
-          "s10:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "Equal",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L34",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Empty",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L36",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L37",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          }
+          "s4:0"
         ]
       },
-      "norm_label": "mediatests.telegramphotoandcaptionlinksarepreserved()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L21"
+      "norm_label": "bridgeworker.logqueuedmessages()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L279"
     },
     {
-      "id": "tests_messengerbridge_tests_mediatests_messengerbridge_tests_mediatests_telegramphotouploadstomaxandretriesusingsametoken",
-      "label": "MediaTests.TelegramPhotoUploadsToMaxAndRetriesUsingSameToken()",
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_maintainstore",
+      "label": "BridgeWorker.MaintainStore()",
       "_callable": true,
       "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
+      "community": 8,
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
-        "arity": 0,
-        "signature": "",
-        "namespace": "MessengerBridge.Tests",
+        "arity": 1,
+        "signature": "CancellationToken",
+        "namespace": "MessengerBridge.Workers",
         "scope_chain": [
-          "s10:0"
+          "s4:0"
         ],
         "unresolved_calls": [
           {
-            "callee": "Null",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L200",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "FromResult",
+            "callee": "Delay",
             "receiver_type": "Task",
             "lang": "csharp",
-            "arity": 1,
-            "line": "L203",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+            "arity": 2,
+            "line": "L256",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
           },
           {
-            "callee": "Equal",
-            "receiver_type": "Assert",
+            "callee": "FromHours",
+            "receiver_type": "TimeSpan",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L256",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "LogWarning",
+            "receiver_type": "ILogger",
             "lang": "csharp",
             "arity": 2,
-            "line": "L206",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "False",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L217",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "IsType",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L218",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "Single",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L219",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "ReadAsByteArrayAsync",
-            "receiver_type": "HttpContent",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L221",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "GetProperty",
-            "receiver_type": "JsonElement",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L235",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "ThrowsAsync",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L251",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "True",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L252",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
-          },
-          {
-            "callee": "DoesNotContain",
-            "receiver_type": "Assert",
-            "lang": "csharp",
-            "arity": 2,
-            "line": "L253",
-            "file": "tests/MessengerBridge.Tests/MediaTests.cs"
+            "line": "L264",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
           }
         ]
       },
-      "norm_label": "mediatests.telegramphotouploadstomaxandretriesusingsametoken()",
-      "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
-      "source_location": "L194"
+      "norm_label": "bridgeworker.maintainstore()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L239"
+    },
+    {
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_receive",
+      "label": "BridgeWorker.Receive()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "arity": 3,
+        "signature": "IMessengerClient,long,CancellationToken",
+        "namespace": "MessengerBridge.Workers",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Delay",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L125",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "FromMilliseconds",
+            "receiver_type": "TimeSpan",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L125",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "LogWarning",
+            "receiver_type": "ILogger",
+            "lang": "csharp",
+            "arity": 4,
+            "line": "L141",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgeworker.receive()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L91"
+    },
+    {
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_relay",
+      "label": "BridgeWorker.Relay()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "arity": 3,
+        "signature": "Platform,IMessengerClient,CancellationToken",
+        "namespace": "MessengerBridge.Workers",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "Delay",
+            "receiver_type": "Task",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L172",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "FromMilliseconds",
+            "receiver_type": "TimeSpan",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L179",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "Min",
+            "receiver_type": "Math",
+            "lang": "csharp",
+            "arity": 2,
+            "line": "L179",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "LogWarning",
+            "receiver_type": "ILogger",
+            "lang": "csharp",
+            "arity": 6,
+            "line": "L212",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgeworker.relay()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L162"
+    },
+    {
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_stopforconfiguration",
+      "label": "BridgeWorker.StopForConfiguration()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "Platform,Exception",
+        "namespace": "MessengerBridge.Workers",
+        "scope_chain": [
+          "s4:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "LogCritical",
+            "receiver_type": "ILogger",
+            "lang": "csharp",
+            "arity": 3,
+            "line": "L78",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          },
+          {
+            "callee": "StopApplication",
+            "receiver_type": "IHostApplicationLifetime",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L81",
+            "file": "src/MessengerBridge/Workers/BridgeWorker.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgeworker.stopforconfiguration()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L76"
     },
     {
       "id": "fact",
@@ -6664,17 +6878,6 @@
       "community_name": "Fact",
       "file_type": "code",
       "norm_label": "fact",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "filestream",
-      "label": "FileStream",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "norm_label": "filestream",
       "source_file": "",
       "source_location": ""
     },
@@ -6690,6 +6893,17 @@
       "source_location": ""
     },
     {
+      "id": "inlinedata",
+      "label": "InlineData",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "norm_label": "inlinedata",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "invalidoperationexception",
       "label": "InvalidOperationException",
       "_origin": "ast",
@@ -6697,6 +6911,17 @@
       "community_name": "Fact",
       "file_type": "code",
       "norm_label": "invalidoperationexception",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "multipartformdatacontent",
+      "label": "MultipartFormDataContent",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "norm_label": "multipartformdatacontent",
       "source_file": "",
       "source_location": ""
     },
@@ -6710,37 +6935,6 @@
       "norm_label": "regex",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "src_messengerbridge_clients_clients_configurationexception",
-      "label": "ConfigurationException.cs",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "norm_label": "configurationexception.cs",
-      "source_file": "src/MessengerBridge.Clients/Clients/ConfigurationException.cs",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception_configurationexception",
-      "label": "ConfigurationException.ConfigurationException()",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "Fact",
-      "file_type": "code",
-      "metadata": {
-        "arity": 1,
-        "signature": "string",
-        "kind": "constructor",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s0:0"
-        ]
-      },
-      "norm_label": "configurationexception.configurationexception()",
-      "source_file": "src/MessengerBridge.Clients/Clients/ConfigurationException.cs",
-      "source_location": "L7"
     },
     {
       "id": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions_databasepath",
@@ -6958,6 +7152,17 @@
       "source_location": "L11"
     },
     {
+      "id": "src_messengerbridge_core_services_messageformatter",
+      "label": "MessageFormatter.cs",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "Fact",
+      "file_type": "code",
+      "norm_label": "messageformatter.cs",
+      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
+      "source_location": "L1"
+    },
+    {
       "id": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_db",
       "label": "Db",
       "_origin": "ast",
@@ -6985,13 +7190,13 @@
       "source_location": "L27"
     },
     {
-      "id": "backgroundservice",
-      "label": "BackgroundService",
+      "id": "theory",
+      "label": "Theory",
       "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
+      "community": 0,
+      "community_name": "Fact",
       "file_type": "code",
-      "norm_label": "backgroundservice",
+      "norm_label": "theory",
       "source_file": "",
       "source_location": ""
     },
@@ -7018,35 +7223,13 @@
       "source_location": ""
     },
     {
-      "id": "ihostapplicationlifetime",
-      "label": "IHostApplicationLifetime",
+      "id": "httpmethod",
+      "label": "HttpMethod",
       "_origin": "ast",
       "community": 1,
       "community_name": "Task",
       "file_type": "code",
-      "norm_label": "ihostapplicationlifetime",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "ilogger",
-      "label": "ILogger",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "norm_label": "ilogger",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "loggermessage",
-      "label": "LoggerMessage",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "norm_label": "loggermessage",
+      "norm_label": "httpmethod",
       "source_file": "",
       "source_location": ""
     },
@@ -7084,51 +7267,6 @@
       "source_location": ""
     },
     {
-      "id": "src_messengerbridge_clients_clients_safeerror",
-      "label": "SafeError.cs",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "norm_label": "safeerror.cs",
-      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_messengerbridge_core_platform_messengerbridge_platform_max",
-      "label": "Max",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "MessengerBridge",
-        "scope_chain": [
-          "s0:0"
-        ]
-      },
-      "norm_label": "max",
-      "source_file": "src/MessengerBridge.Core/Platform.cs",
-      "source_location": "L16"
-    },
-    {
-      "id": "src_messengerbridge_core_platform_messengerbridge_platform_telegram",
-      "label": "Telegram",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "namespace": "MessengerBridge",
-        "scope_chain": [
-          "s0:0"
-        ]
-      },
-      "norm_label": "telegram",
-      "source_file": "src/MessengerBridge.Core/Platform.cs",
-      "source_location": "L11"
-    },
-    {
       "id": "src_messengerbridge_core_pollbatch_messengerbridge_pollbatch_pollbatch",
       "label": "PollBatch.PollBatch()",
       "_origin": "ast",
@@ -7149,121 +7287,6 @@
       "source_location": "L8"
     },
     {
-      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_bridgestore",
-      "label": "BridgeStore.BridgeStore()",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "min_arity": 1,
-        "signature": "string,string",
-        "kind": "constructor",
-        "namespace": "MessengerBridge.Persistence",
-        "scope_chain": [
-          "s5:0"
-        ],
-        "unresolved_calls": [
-          {
-            "callee": "GetFullPath",
-            "receiver_type": "Path",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L47",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "CreateDirectory",
-            "receiver_type": "Directory",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L48",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "GetDirectoryName",
-            "receiver_type": "Path",
-            "lang": "csharp",
-            "arity": 1,
-            "line": "L48",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "ToString",
-            "receiver_type": "SqliteConnectionStringBuilder",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L55",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "Open",
-            "receiver_type": "SqliteConnection",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L56",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "CreateCommand",
-            "receiver_type": "SqliteConnection",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L57",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "ExecuteScalar",
-            "receiver_type": "SqliteCommand",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L59",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "ExecuteNonQuery",
-            "receiver_type": "SqliteCommand",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L97",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          },
-          {
-            "callee": "ExecuteReader",
-            "receiver_type": "SqliteCommand",
-            "lang": "csharp",
-            "arity": 0,
-            "line": "L101",
-            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
-          }
-        ]
-      },
-      "norm_label": "bridgestore.bridgestore()",
-      "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
-      "source_location": "L44"
-    },
-    {
-      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_bridgeworker",
-      "label": "BridgeWorker.BridgeWorker()",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "metadata": {
-        "arity": 6,
-        "signature": "TelegramClient,MaxClient,BridgeStore,BridgeOptions,ILogger&lt;BridgeWorker&gt;,IHostApplicationLifetime",
-        "kind": "constructor",
-        "namespace": "MessengerBridge.Workers",
-        "scope_chain": [
-          "s4:0"
-        ]
-      },
-      "norm_label": "bridgeworker.bridgeworker()",
-      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
-      "source_location": "L16"
-    },
-    {
       "id": "task",
       "label": "Task",
       "_origin": "ast",
@@ -7271,17 +7294,6 @@
       "community_name": "Task",
       "file_type": "code",
       "norm_label": "task",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "timespan",
-      "label": "TimeSpan",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "Task",
-      "file_type": "code",
-      "norm_label": "timespan",
       "source_file": "",
       "source_location": ""
     },
@@ -7548,6 +7560,37 @@
       "source_location": "L1"
     },
     {
+      "id": "src_messengerbridge_clients_clients_configurationexception",
+      "label": "ConfigurationException.cs",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "MaxClient.Verify",
+      "file_type": "code",
+      "norm_label": "configurationexception.cs",
+      "source_file": "src/MessengerBridge.Clients/Clients/ConfigurationException.cs",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_configurationexception_messengerbridge_clients_configurationexception_configurationexception",
+      "label": "ConfigurationException.ConfigurationException()",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "MaxClient.Verify",
+      "file_type": "code",
+      "metadata": {
+        "arity": 1,
+        "signature": "string",
+        "kind": "constructor",
+        "namespace": "MessengerBridge.Clients",
+        "scope_chain": [
+          "s0:0"
+        ]
+      },
+      "norm_label": "configurationexception.configurationexception()",
+      "source_file": "src/MessengerBridge.Clients/Clients/ConfigurationException.cs",
+      "source_location": "L7"
+    },
+    {
       "id": "arrayenumerator",
       "label": "ArrayEnumerator",
       "_origin": "ast",
@@ -7624,17 +7667,6 @@
       "source_location": ""
     },
     {
-      "id": "httpmethod",
-      "label": "HttpMethod",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "MaxClient",
-      "file_type": "code",
-      "norm_label": "httpmethod",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "idisposable",
       "label": "IDisposable",
       "_origin": "ast",
@@ -7644,6 +7676,17 @@
       "norm_label": "idisposable",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_attachmentexception",
+      "label": "AttachmentException.cs",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "MaxClient",
+      "file_type": "code",
+      "norm_label": "attachmentexception.cs",
+      "source_file": "src/MessengerBridge.Clients/Clients/AttachmentException.cs",
+      "source_location": "L1"
     },
     {
       "id": "src_messengerbridge_clients_clients_attachmentexception_messengerbridge_clients_attachmentexception_attachmentexception",
@@ -7802,26 +7845,6 @@
       "source_location": "L50"
     },
     {
-      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_telegramclient",
-      "label": "TelegramClient.TelegramClient()",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "MaxClient",
-      "file_type": "code",
-      "metadata": {
-        "arity": 2,
-        "signature": "HttpClient,BridgeOptions",
-        "kind": "constructor",
-        "namespace": "MessengerBridge.Clients",
-        "scope_chain": [
-          "s7:0"
-        ]
-      },
-      "norm_label": "telegramclient.telegramclient()",
-      "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
-      "source_location": "L15"
-    },
-    {
       "id": "src_messengerbridge_clients_imessengerclient_messengerbridge_imessengerclient_platform",
       "label": "Platform",
       "_origin": "ast",
@@ -7914,6 +7937,22 @@
       "type": "namespace"
     },
     {
+      "id": "csharp_namespace:2dd28e016d870ef9",
+      "label": "MessengerBridge.Application",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "MessengerBridge.Clients",
+      "file_type": "code",
+      "metadata": {
+        "kind": "csharp_namespace",
+        "namespace": "MessengerBridge.Application"
+      },
+      "norm_label": "messengerbridge.application",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L5",
+      "type": "namespace"
+    },
+    {
       "id": "csharp_namespace:7168dbe92551e9ee",
       "label": "MessengerBridge.Workers",
       "_origin": "ast",
@@ -7978,6 +8017,28 @@
       "type": "namespace"
     },
     {
+      "id": "src_messengerbridge_application_bridgeapplication",
+      "label": "BridgeApplication.cs",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "MessengerBridge.Clients",
+      "file_type": "code",
+      "norm_label": "bridgeapplication.cs",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_messengerbridge_application_bridgehostfactory",
+      "label": "BridgeHostFactory.cs",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "MessengerBridge.Clients",
+      "file_type": "code",
+      "norm_label": "bridgehostfactory.cs",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L1"
+    },
+    {
       "id": "src_messengerbridge_clients_clients_apiexception",
       "label": "ApiException.cs",
       "_origin": "ast",
@@ -7997,17 +8058,6 @@
       "file_type": "code",
       "norm_label": "apitransport.cs",
       "source_file": "src/MessengerBridge.Clients/Clients/ApiTransport.cs",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_messengerbridge_clients_clients_attachmentexception",
-      "label": "AttachmentException.cs",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "MessengerBridge.Clients",
-      "file_type": "code",
-      "norm_label": "attachmentexception.cs",
-      "source_file": "src/MessengerBridge.Clients/Clients/AttachmentException.cs",
       "source_location": "L1"
     },
     {
@@ -8099,17 +8149,6 @@
       "source_location": "L1"
     },
     {
-      "id": "src_messengerbridge_program",
-      "label": "Program.cs",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "MessengerBridge.Clients",
-      "file_type": "code",
-      "norm_label": "program.cs",
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L1"
-    },
-    {
       "id": "src_messengerbridge_workers_bridgeworker",
       "label": "BridgeWorker.cs",
       "_origin": "ast",
@@ -8152,17 +8191,6 @@
       "norm_label": "polltests.cs",
       "source_file": "tests/MessengerBridge.Tests/PollTests.cs",
       "source_location": "L1"
-    },
-    {
-      "id": "exception",
-      "label": "Exception",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "ApiException",
-      "file_type": "code",
-      "norm_label": "exception",
-      "source_file": "",
-      "source_location": ""
     },
     {
       "id": "func",
@@ -8340,48 +8368,174 @@
       "source_location": "L7"
     },
     {
-      "id": "inlinedata",
-      "label": "InlineData",
+      "id": "filestream",
+      "label": "FileStream",
       "_origin": "ast",
       "community": 6,
-      "community_name": "MediaTests",
+      "community_name": "BridgeHostFactory.Build",
       "file_type": "code",
-      "norm_label": "inlinedata",
+      "norm_label": "filestream",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "multipartformdatacontent",
-      "label": "MultipartFormDataContent",
+      "id": "hostapplicationbuilder",
+      "label": "HostApplicationBuilder",
       "_origin": "ast",
       "community": 6,
-      "community_name": "MediaTests",
+      "community_name": "BridgeHostFactory.Build",
       "file_type": "code",
-      "norm_label": "multipartformdatacontent",
+      "norm_label": "hostapplicationbuilder",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "src_messengerbridge_core_services_messageformatter",
-      "label": "MessageFormatter.cs",
+      "id": "ihost",
+      "label": "IHost",
       "_origin": "ast",
       "community": 6,
-      "community_name": "MediaTests",
+      "community_name": "BridgeHostFactory.Build",
       "file_type": "code",
-      "norm_label": "messageformatter.cs",
-      "source_file": "src/MessengerBridge.Core/Services/MessageFormatter.cs",
+      "norm_label": "ihost",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "iserviceprovider",
+      "label": "IServiceProvider",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "norm_label": "iserviceprovider",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_telegramclient",
+      "label": "TelegramClient.TelegramClient()",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "signature": "HttpClient,BridgeOptions",
+        "kind": "constructor",
+        "namespace": "MessengerBridge.Clients",
+        "scope_chain": [
+          "s7:0"
+        ]
+      },
+      "norm_label": "telegramclient.telegramclient()",
+      "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_bridgestore",
+      "label": "BridgeStore.BridgeStore()",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "metadata": {
+        "arity": 2,
+        "min_arity": 1,
+        "signature": "string,string",
+        "kind": "constructor",
+        "namespace": "MessengerBridge.Persistence",
+        "scope_chain": [
+          "s5:0"
+        ],
+        "unresolved_calls": [
+          {
+            "callee": "GetFullPath",
+            "receiver_type": "Path",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L47",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "CreateDirectory",
+            "receiver_type": "Directory",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L48",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "GetDirectoryName",
+            "receiver_type": "Path",
+            "lang": "csharp",
+            "arity": 1,
+            "line": "L48",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "ToString",
+            "receiver_type": "SqliteConnectionStringBuilder",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L55",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "Open",
+            "receiver_type": "SqliteConnection",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L56",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "CreateCommand",
+            "receiver_type": "SqliteConnection",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L57",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "ExecuteScalar",
+            "receiver_type": "SqliteCommand",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L59",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "ExecuteNonQuery",
+            "receiver_type": "SqliteCommand",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L97",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          },
+          {
+            "callee": "ExecuteReader",
+            "receiver_type": "SqliteCommand",
+            "lang": "csharp",
+            "arity": 0,
+            "line": "L101",
+            "file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs"
+          }
+        ]
+      },
+      "norm_label": "bridgestore.bridgestore()",
+      "source_file": "src/MessengerBridge.Persistence/Persistence/BridgeStore.cs",
+      "source_location": "L44"
+    },
+    {
+      "id": "src_messengerbridge_program",
+      "label": "Program.cs",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "BridgeHostFactory.Build",
+      "file_type": "code",
+      "norm_label": "program.cs",
+      "source_file": "src/MessengerBridge/Program.cs",
       "source_location": "L1"
-    },
-    {
-      "id": "theory",
-      "label": "Theory",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "MediaTests",
-      "file_type": "code",
-      "norm_label": "theory",
-      "source_file": "",
-      "source_location": ""
     },
     {
       "id": "messengerbridge",
@@ -8604,11 +8758,22 @@
       "source_location": null
     },
     {
+      "id": "backgroundservice",
+      "label": "BackgroundService",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "norm_label": "backgroundservice",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "csharp_namespace:146b83a754d0352d",
       "label": "MessengerBridge",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
         "kind": "csharp_namespace",
@@ -8620,11 +8785,66 @@
       "type": "namespace"
     },
     {
+      "id": "exception",
+      "label": "Exception",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "norm_label": "exception",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "ihostapplicationlifetime",
+      "label": "IHostApplicationLifetime",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "norm_label": "ihostapplicationlifetime",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "ilogger",
+      "label": "ILogger",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "norm_label": "ilogger",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "loggermessage",
+      "label": "LoggerMessage",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "norm_label": "loggermessage",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "src_messengerbridge_clients_clients_safeerror",
+      "label": "SafeError.cs",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "norm_label": "safeerror.cs",
+      "source_file": "src/MessengerBridge.Clients/Clients/SafeError.cs",
+      "source_location": "L1"
+    },
+    {
       "id": "src_messengerbridge_clients_imessengerclient",
       "label": "IMessengerClient.cs",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "norm_label": "imessengerclient.cs",
       "source_file": "src/MessengerBridge.Clients/IMessengerClient.cs",
@@ -8635,7 +8855,7 @@
       "label": "IncomingMessage.cs",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "norm_label": "incomingmessage.cs",
       "source_file": "src/MessengerBridge.Core/IncomingMessage.cs",
@@ -8646,7 +8866,7 @@
       "label": "MessageAttachment.cs",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "norm_label": "messageattachment.cs",
       "source_file": "src/MessengerBridge.Core/MessageAttachment.cs",
@@ -8657,18 +8877,52 @@
       "label": "Platform.cs",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "norm_label": "platform.cs",
       "source_file": "src/MessengerBridge.Core/Platform.cs",
       "source_location": "L1"
     },
     {
+      "id": "src_messengerbridge_core_platform_messengerbridge_platform_max",
+      "label": "Max",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "MessengerBridge",
+        "scope_chain": [
+          "s0:0"
+        ]
+      },
+      "norm_label": "max",
+      "source_file": "src/MessengerBridge.Core/Platform.cs",
+      "source_location": "L16"
+    },
+    {
+      "id": "src_messengerbridge_core_platform_messengerbridge_platform_telegram",
+      "label": "Telegram",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "namespace": "MessengerBridge",
+        "scope_chain": [
+          "s0:0"
+        ]
+      },
+      "norm_label": "telegram",
+      "source_file": "src/MessengerBridge.Core/Platform.cs",
+      "source_location": "L11"
+    },
+    {
       "id": "src_messengerbridge_core_pollbatch",
       "label": "PollBatch.cs",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "norm_label": "pollbatch.cs",
       "source_file": "src/MessengerBridge.Core/PollBatch.cs",
@@ -8679,7 +8933,7 @@
       "label": "OutboxItem.cs",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "norm_label": "outboxitem.cs",
       "source_file": "src/MessengerBridge.Persistence/OutboxItem.cs",
@@ -8690,7 +8944,7 @@
       "label": "OutboxItem.OutboxItem()",
       "_origin": "ast",
       "community": 8,
-      "community_name": "MessengerBridge",
+      "community_name": "Platform",
       "file_type": "code",
       "metadata": {
         "arity": 7,
@@ -8705,6 +8959,37 @@
       "norm_label": "outboxitem.outboxitem()",
       "source_file": "src/MessengerBridge.Persistence/OutboxItem.cs",
       "source_location": "L13"
+    },
+    {
+      "id": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker_bridgeworker",
+      "label": "BridgeWorker.BridgeWorker()",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "metadata": {
+        "arity": 6,
+        "signature": "TelegramClient,MaxClient,BridgeStore,BridgeOptions,ILogger&lt;BridgeWorker&gt;,IHostApplicationLifetime",
+        "kind": "constructor",
+        "namespace": "MessengerBridge.Workers",
+        "scope_chain": [
+          "s4:0"
+        ]
+      },
+      "norm_label": "bridgeworker.bridgeworker()",
+      "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
+      "source_location": "L16"
+    },
+    {
+      "id": "timespan",
+      "label": "TimeSpan",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "Platform",
+      "file_type": "code",
+      "norm_label": "timespan",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "src_messengerbridge_typeforwarders",
@@ -8926,6 +9211,28 @@
       },
       "source_file": "src/MessengerBridge.Core/Configuration/BridgeOptions.cs",
       "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_createbuilder",
+      "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions",
+      "relation": "references",
+      "_origin": "ast",
+      "also_seen": [
+        {
+          "confidence": "EXTRACTED",
+          "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+          "source_location": "L18"
+        }
+      ],
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "metadata": {
+        "ref_token": "BridgeOptions"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -9767,6 +10074,102 @@
       },
       "source_file": "tests/MessengerBridge.Tests/PollTests.cs",
       "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "target": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_createbuilder",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_opendatabaselock",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "target": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L53",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "target": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_describe",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_verifyconnections",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L79",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_showstatus",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L95",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_create",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -10707,26 +11110,14 @@
     },
     {
       "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_clients_clients_safeerror_messengerbridge_clients_safeerror_describe",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L122",
-      "weight": 1.0
-    },
-    {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_create",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L70",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -12044,21 +12435,6 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "generic_arg",
-      "metadata": {
-        "ref_token": "BridgeOptions"
-      },
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L53",
-      "weight": 1.0
-    },
-    {
       "source": "tests_messengerbridge_tests_bridgetests_messengerbridge_tests_bridgetests_appsettingsandconfigurationbindingresolveintervalsandretention",
       "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions",
       "relation": "references",
@@ -12074,7 +12450,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
       "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
       "relation": "references",
       "_origin": "ast",
@@ -12084,12 +12460,12 @@
       "metadata": {
         "ref_token": "BridgeStore"
       },
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L88",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
       "target": "src_messengerbridge_workers_bridgeworker_messengerbridge_workers_bridgeworker",
       "relation": "references",
       "_origin": "ast",
@@ -12099,8 +12475,8 @@
       "metadata": {
         "ref_token": "BridgeWorker"
       },
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L74",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -12329,7 +12705,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_verifyconnections",
       "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
       "relation": "references",
       "_origin": "ast",
@@ -12339,8 +12715,8 @@
       "metadata": {
         "ref_token": "MaxClient"
       },
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L82",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L112",
       "weight": 1.0
     },
     {
@@ -12659,7 +13035,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_verifyconnections",
       "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
       "relation": "references",
       "_origin": "ast",
@@ -12669,8 +13045,59 @@
       "metadata": {
         "ref_token": "TelegramClient"
       },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_program",
+      "target": "csharp_namespace:2dd28e016d870ef9",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "MessengerBridge.Application",
+        "scope_kind": "file"
+      },
       "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L80",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication",
+      "target": "csharp_namespace:0ab87d2a523ed985",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "MessengerBridge.Clients",
+        "scope_kind": "file"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory",
+      "target": "csharp_namespace:0ab87d2a523ed985",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "MessengerBridge.Clients",
+        "scope_kind": "file"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L1",
       "weight": 1.0
     },
     {
@@ -12722,23 +13149,6 @@
       },
       "source_file": "src/MessengerBridge.Clients/Services/PollTextFormatter.cs",
       "source_location": "L3",
-      "weight": 1.0
-    },
-    {
-      "source": "src_messengerbridge_program",
-      "target": "csharp_namespace:0ab87d2a523ed985",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "metadata": {
-        "using_kind": "namespace",
-        "target_fqn": "MessengerBridge.Clients",
-        "scope_kind": "file"
-      },
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L1",
       "weight": 1.0
     },
     {
@@ -12810,6 +13220,40 @@
       "weight": 1.0
     },
     {
+      "source": "src_messengerbridge_application_bridgeapplication",
+      "target": "csharp_namespace:0d695ef86d3483c3",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "MessengerBridge.Configuration",
+        "scope_kind": "file"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory",
+      "target": "csharp_namespace:0d695ef86d3483c3",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "MessengerBridge.Configuration",
+        "scope_kind": "file"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
       "source": "src_messengerbridge_clients_clients_apitransport",
       "target": "csharp_namespace:0d695ef86d3483c3",
       "relation": "imports",
@@ -12858,23 +13302,6 @@
       },
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L5",
-      "weight": 1.0
-    },
-    {
-      "source": "src_messengerbridge_program",
-      "target": "csharp_namespace:0d695ef86d3483c3",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "metadata": {
-        "using_kind": "namespace",
-        "target_fqn": "MessengerBridge.Configuration",
-        "scope_kind": "file"
-      },
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -12929,7 +13356,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_program",
+      "source": "src_messengerbridge_application_bridgeapplication",
       "target": "csharp_namespace:a78e06824ad8e9be",
       "relation": "imports",
       "_origin": "ast",
@@ -12941,7 +13368,24 @@
         "target_fqn": "MessengerBridge.Persistence",
         "scope_kind": "file"
       },
-      "source_file": "src/MessengerBridge/Program.cs",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory",
+      "target": "csharp_namespace:a78e06824ad8e9be",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "metadata": {
+        "using_kind": "namespace",
+        "target_fqn": "MessengerBridge.Persistence",
+        "scope_kind": "file"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
       "source_location": "L3",
       "weight": 1.0
     },
@@ -13116,7 +13560,7 @@
       "weight": 1.0
     },
     {
-      "source": "src_messengerbridge_program",
+      "source": "src_messengerbridge_application_bridgehostfactory",
       "target": "csharp_namespace:7168dbe92551e9ee",
       "relation": "imports",
       "_origin": "ast",
@@ -13128,7 +13572,7 @@
         "target_fqn": "MessengerBridge.Workers",
         "scope_kind": "file"
       },
-      "source_file": "src/MessengerBridge/Program.cs",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
       "source_location": "L4",
       "weight": 1.0
     },
@@ -13742,6 +14186,51 @@
       },
       "source_file": "tests/MessengerBridge.Tests/PollTests.cs",
       "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "BridgeOptions"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L75",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "BridgeOptions"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_showstatus",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "BridgeStore"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L116",
       "weight": 1.0
     },
     {
@@ -14480,6 +14969,21 @@
       "weight": 1.0
     },
     {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "hostapplicationbuilder",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "HostApplicationBuilder"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
       "source": "src_messengerbridge_clients_clients_mediatransfer_messengerbridge_clients_mediatransfer_download",
       "target": "httpclient",
       "relation": "references",
@@ -14597,6 +15101,21 @@
       },
       "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
       "source_location": "L517",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "target": "ihost",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "IHost"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L75",
       "weight": 1.0
     },
     {
@@ -14747,6 +15266,21 @@
       },
       "source_file": "src/MessengerBridge/Workers/BridgeWorker.cs",
       "source_location": "L162",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_verifyconnections",
+      "target": "iserviceprovider",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "metadata": {
+        "ref_token": "IServiceProvider"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -15562,6 +16096,36 @@
       "weight": 1.0
     },
     {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_opendatabaselock",
+      "target": "filestream",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "FileStream"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_createbuilder",
+      "target": "hostapplicationbuilder",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "HostApplicationBuilder"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
       "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_create",
       "target": "httpclient",
       "relation": "references",
@@ -15589,6 +16153,21 @@
       },
       "source_file": "tests/MessengerBridge.Tests/MediaTests.cs",
       "source_location": "L517",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "ihost",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "IHost"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -15754,6 +16333,66 @@
       },
       "source_file": "src/MessengerBridge.Core/Configuration/BridgeOptions.cs",
       "source_location": "L195",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "target": "task",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "target": "task",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L75",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_showstatus",
+      "target": "task",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L116",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_verifyconnections",
+      "target": "task",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "ref_token": "Task"
+      },
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -16338,7 +16977,7 @@
         "ref_token": "Task"
       },
       "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L33",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -17150,6 +17789,50 @@
       "weight": 1.0
     },
     {
+      "source": "src_messengerbridge_application_bridgeapplication",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication",
+      "target": "csharp_namespace:2dd28e016d870ef9",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory",
+      "target": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory",
+      "target": "csharp_namespace:2dd28e016d870ef9",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
       "source": "src_messengerbridge_clients_clients_apiexception",
       "target": "src_messengerbridge_clients_clients_apiexception_messengerbridge_clients_apiexception",
       "relation": "contains",
@@ -17635,24 +18318,24 @@
     },
     {
       "source": "src_messengerbridge_program",
-      "target": "src_messengerbridge_program_messengerbridge_program",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L11",
-      "weight": 1.0
-    },
-    {
-      "source": "src_messengerbridge_program",
       "target": "csharp_namespace:146b83a754d0352d",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L6",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_program",
+      "target": "src_messengerbridge_program_messengerbridge_program",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Program.cs",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -17957,6 +18640,83 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "tests/MessengerBridge.Tests/MessengerBridge.Tests.csproj",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_verifyconnections",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_showstatus",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L116",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_run",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_opendatabaselock",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication",
+      "target": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L75",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory",
+      "target": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_createbuilder",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory",
+      "target": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -19023,7 +19783,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L33",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -20290,6 +21050,114 @@
       "weight": 1.0
     },
     {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_runmode",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L87",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgeapplication_messengerbridge_application_bridgeapplication_showstatus",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeApplication.cs",
+      "source_location": "L118",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_bridgestore",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_clients_clients_telegramclient_messengerbridge_clients_telegramclient_telegramclient",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_build",
+      "target": "src_messengerbridge_clients_clients_maxclient_messengerbridge_clients_maxclient_maxclient",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "src_messengerbridge_application_bridgehostfactory_messengerbridge_application_bridgehostfactory_createbuilder",
+      "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions_validate",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "context": "call",
+      "source_file": "src/MessengerBridge/Application/BridgeHostFactory.cs",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
       "source": "src_messengerbridge_clients_clients_apitransport_messengerbridge_clients_apitransport_readinternal",
       "target": "src_messengerbridge_clients_clients_apiexception_messengerbridge_clients_apiexception",
       "relation": "calls",
@@ -20599,42 +21467,6 @@
       "context": "call",
       "source_file": "src/MessengerBridge.Clients/Clients/TelegramClient.cs",
       "source_location": "L65",
-      "weight": 1.0
-    },
-    {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_core_configuration_bridgeoptions_messengerbridge_configuration_bridgeoptions_validate",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L54",
-      "weight": 1.0
-    },
-    {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_retryfailed",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L91",
-      "weight": 1.0
-    },
-    {
-      "source": "src_messengerbridge_program_messengerbridge_program_main",
-      "target": "src_messengerbridge_persistence_persistence_bridgestore_messengerbridge_persistence_bridgestore_getstatus",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "source_file": "src/MessengerBridge/Program.cs",
-      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -21611,5 +22443,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "00754e954a6e5ab99149eefd18baf72464e30dc3"
+  "built_at_commit": "fd28931549dc95b832d8eb25ee6f77c8a4ee7046"
 }
