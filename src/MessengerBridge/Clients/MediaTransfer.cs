@@ -21,6 +21,7 @@ public static class MediaTransfer
         {
             throw new AttachmentException("API не предоставил допустимую HTTPS-ссылку на вложение.");
         }
+
         return address;
     }
 
@@ -37,6 +38,7 @@ public static class MediaTransfer
         {
             throw new AttachmentException("Вложение превышает предел передачи 50 МиБ.");
         }
+
         Uri address = Address(url);
         for (int redirect = 0; redirect <= 5; redirect++)
         {
@@ -47,14 +49,17 @@ public static class MediaTransfer
                 address = Address(response.Headers.Location is { } location ? new Uri(address, location).AbsoluteUri : null);
                 continue;
             }
+
             if (!response.IsSuccessStatusCode)
             {
                 throw new ApiException((int)response.StatusCode);
             }
+
             if (response.Content.Headers.ContentLength > MaxBytes)
             {
                 throw new AttachmentException("Вложение превышает предел передачи 50 МиБ.");
             }
+
             string name = attachment.FileName ?? response.Content.Headers.ContentDisposition?.FileNameStar ??
                 response.Content.Headers.ContentDisposition?.FileName?.Trim('"') ?? Path.GetFileName(address.LocalPath);
             name = Path.GetFileName(name.Replace('\\', '/'));
@@ -63,6 +68,7 @@ public static class MediaTransfer
             {
                 name = "attachment.bin";
             }
+
             string mime = attachment.ContentType ?? response.Content.Headers.ContentType?.MediaType ?? "application/octet-stream";
             FileStream output = new(Path.Combine(Path.GetTempPath(), "bridge-media-" + Guid.NewGuid().ToString("N")),
                 FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
@@ -79,8 +85,10 @@ public static class MediaTransfer
                     {
                         throw new AttachmentException("Вложение превышает предел передачи 50 МиБ.");
                     }
+
                     await output.WriteAsync(buffer.AsMemory(0, read), ct);
                 }
+
                 output.Position = 0;
                 return new MediaFile(output, name, mime);
             }
@@ -90,6 +98,7 @@ public static class MediaTransfer
                 throw;
             }
         }
+
         throw new AttachmentException("Превышено число перенаправлений при загрузке вложения.");
     }
 }

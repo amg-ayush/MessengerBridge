@@ -68,16 +68,19 @@ internal static class JsonFields
         {
             return "";
         }
+
         string? title = element.Text("title");
         if (!string.IsNullOrWhiteSpace(title))
         {
             return title.Trim();
         }
+
         string author = element.Author();
         if (!string.IsNullOrWhiteSpace(author))
         {
             return author.Trim();
         }
+
         string? username = element.Text("username");
         return !string.IsNullOrWhiteSpace(username) ? "@" + username.Trim() : "";
     }

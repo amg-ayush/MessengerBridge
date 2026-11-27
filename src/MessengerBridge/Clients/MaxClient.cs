@@ -52,6 +52,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         {
             request.Content = JsonContent.Create(body);
         }
+
         return await ApiTransport.ReadAsync(await _http.SendAsync(request, ct), ct);
     }
 
@@ -172,6 +173,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             string author = hasSender ? sender.Author() : "";
             messages.Add(new IncomingMessage(mid, chatId, author, text, attachments));
         }
+
         long? next = root.TryGetProperty("marker", out JsonElement marker) && marker.ValueKind == JsonValueKind.Number
             ? marker.GetInt64() : null;
         return new PollBatch(next, messages);
@@ -188,10 +190,12 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         {
             return $"fwd:{linkedMid}:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
         }
+
         if (timestamp is not null)
         {
             return $"fwd:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
         }
+
         return !string.IsNullOrWhiteSpace(linkedMid) ? $"fwd:{linkedMid}" : null;
     }
 
@@ -232,6 +236,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
                 url = refreshed?.Url ?? url;
             }
         }
+
         if (attachment.Type == "video" && attachment.Token is { } videoToken)
         {
             JsonElement video = await GetAsync("videos/" + Uri.EscapeDataString(videoToken), ct);
@@ -241,6 +246,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
                     .Select(field => urls.Text(field)).FirstOrDefault(u => !string.IsNullOrWhiteSpace(u)) ?? url;
             }
         }
+
         string? name = attachment.FileName;
         if (name is null && Uri.TryCreate(url, UriKind.Absolute, out Uri? address))
         {
@@ -250,6 +256,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
                 name = candidate;
             }
         }
+
         name ??= attachment.Type switch
         {
             "image" => "image.jpg",
@@ -271,6 +278,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         {
             return attachment;
         }
+
         using MediaFile file = await source.DownloadAsync(attachment, ct);
         string type = attachment.Type switch
         {
@@ -291,6 +299,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         {
             await ApiTransport.ReadAsync(response, ct);
         }
+
         string uploaded = await response.Content.ReadAsStringAsync(ct);
         string? token = endpoint.Text("token");
         if (token is null)
@@ -302,6 +311,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
                 token = photos.EnumerateObject().Select(p => p.Value.Text("token")).FirstOrDefault(t => t is not null);
             }
         }
+
         return attachment with
         {
             Type = type,
@@ -323,6 +333,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         {
             throw new AttachmentException("В очереди отсутствует токен загруженного вложения MAX.");
         }
+
         JsonElement root = await ApiAsync(HttpMethod.Post, $"messages?chat_id={chatId}", new
         {
             text,
@@ -337,19 +348,21 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <param name="message">Объект сообщения MAX.</param>
     /// <param name="outerMid">Идентификатор внешнего сообщения MAX.</param>
     /// <returns>Список вложений с привязанным идентификатором для обновления ссылок.</returns>
-    private static IEnumerable<MessageAttachment> ExtractMessageAttachments(JsonElement message, string outerMid)
+    private static List<MessageAttachment> ExtractMessageAttachments(JsonElement message, string outerMid)
     {
         List<MessageAttachment> items = [];
         if (message.TryGetProperty("body", out JsonElement body) && body.ValueKind == JsonValueKind.Object)
         {
             items.AddRange(MessageContent.MaxAttachments(body, outerMid));
         }
+
         if (message.TryGetProperty("link", out JsonElement link) && link.ValueKind == JsonValueKind.Object &&
             string.Equals(link.Text("type"), "forward", StringComparison.OrdinalIgnoreCase) &&
             link.TryGetProperty("message", out JsonElement linkedBody) && linkedBody.ValueKind == JsonValueKind.Object)
         {
             items.AddRange(MessageContent.MaxAttachments(linkedBody, outerMid));
         }
+
         return items;
     }
 }

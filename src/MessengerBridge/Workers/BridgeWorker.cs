@@ -75,6 +75,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                     verified = true;
                     logger.LogInformation("{Platform}: bot, group and polling checks passed.", client.Platform);
                 }
+
                 long? cursor = await store.GetCursorAsync(client.Platform, ct);
                 if (client.Platform == Platform.Max)
                 {
@@ -96,7 +97,10 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 // Prevent busy polling if the API returns immediately (including filtered bot events).
                 await Task.Delay(TimeSpan.FromMilliseconds(500), ct);
             }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                return;
+            }
             catch (Exception ex) when (ex is ConfigurationException or ApiException { Transient: false })
             {
                 StopForConfiguration(client.Platform, ex);
@@ -139,12 +143,14 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                     await Task.Delay(500, ct);
                     continue;
                 }
+
                 long wait = item.NextAttemptAt - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
                 if (wait > 0)
                 {
                     await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(wait, 1000)), ct);
                     continue;
                 }
+
                 string targetId;
                 try
                 {
@@ -156,6 +162,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                         {
                             await store.SetAttachmentAsync(item.Id, prepared, ct);
                         }
+
                         targetId = await destination.SendAttachmentAsync(item.DestinationChatId, item.Text, prepared, sourceClient, ct);
                     }
                     else
@@ -163,7 +170,10 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                         targetId = await destination.SendAsync(item.DestinationChatId, item.Text, ct);
                     }
                 }
-                catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested)
+                {
+                    return;
+                }
                 catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or
                     ApiException or AttachmentException or System.Text.Json.JsonException)
                 {
@@ -214,7 +224,10 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
 
                 await Task.Delay(TimeSpan.FromHours(6), ct);
             }
-            catch (OperationCanceledException) when (ct.IsCancellationRequested) { return; }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                return;
+            }
             catch (Exception ex)
             {
                 logger.LogWarning("Database cleanup failed: {Reason}.", SafeError.Describe(ex));

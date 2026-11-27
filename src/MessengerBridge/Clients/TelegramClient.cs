@@ -113,6 +113,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
             {
                 throw new ConfigurationException($"Группа Telegram преобразована в супергруппу: задайте ChatId={migrated.GetInt64()} (см. README).");
             }
+
             bool hasSenderChat = message.TryGetProperty("sender_chat", out JsonElement senderChat) &&
                 senderChat.ValueKind == JsonValueKind.Object;
             bool hasFrom = message.TryGetProperty("from", out JsonElement sender) &&
@@ -122,6 +123,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
             {
                 continue;
             }
+
             if (hasSenderChat && hasFrom && sender.IsBot() && !IsTelegramPseudoBot(sender))
             {
                 continue;
@@ -139,6 +141,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
                 message.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture),
                 chatId, author, text, attachments));
         }
+
         return new PollBatch(next, messages);
     }
 
@@ -163,16 +166,19 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         {
             return hasFrom ? sender.Author() : "";
         }
+
         string chatName = senderChat.ChatName();
         string? signature = message.Text("author_signature")?.Trim();
         if (!string.IsNullOrWhiteSpace(chatName))
         {
             return string.IsNullOrWhiteSpace(signature) ? chatName : $"{chatName} ({signature})";
         }
+
         if (!string.IsNullOrWhiteSpace(signature))
         {
             return signature;
         }
+
         if (hasFrom && !sender.IsBot())
         {
             string fromName = sender.Author();
@@ -181,6 +187,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
                 return fromName;
             }
         }
+
         return senderChat.Text("type") == "channel" ? "Канал"
             : hasFrom && IsTelegramPseudoBot(sender) ? "Администратор" : "";
     }
@@ -218,6 +225,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         {
             throw new AttachmentException("Облачный Telegram Bot API позволяет скачивать файлы размером не более 20 МиБ.");
         }
+
         JsonElement file = await CallAsync("getFile", new { file_id = attachment.FileId }, ct);
         string path = file.Text("file_path") ?? throw new AttachmentException("Telegram не предоставил путь к файлу.");
         string escaped = string.Join('/', path.Split('/').Select(Uri.EscapeDataString));

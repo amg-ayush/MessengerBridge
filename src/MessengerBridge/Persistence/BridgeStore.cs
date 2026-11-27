@@ -92,11 +92,13 @@ public sealed class BridgeStore : IDisposable
                 hasAttachment |= reader.GetString(1) == "attachment";
             }
         }
+
         if (!hasAttachment)
         {
             cmd.CommandText = "ALTER TABLE outbox ADD COLUMN attachment TEXT";
             cmd.ExecuteNonQuery();
         }
+
         if (!hadMessageLinks)
         {
             cmd.CommandText = """
@@ -121,8 +123,14 @@ public sealed class BridgeStore : IDisposable
     private async Task<T> LockedAsync<T>(Func<T> action, CancellationToken ct)
     {
         await _gate.WaitAsync(ct);
-        try { return action(); }
-        finally { _gate.Release(); }
+        try
+        {
+            return action();
+        }
+        finally
+        {
+            _gate.Release();
+        }
     }
 
     /// <summary>
@@ -186,6 +194,7 @@ public sealed class BridgeStore : IDisposable
                 inserted += cmd.ExecuteNonQuery();
             }
         }
+
         if (batch.NextCursor is { } cursor)
         {
             using SqliteCommand cmd = _connection.CreateCommand();
@@ -198,6 +207,7 @@ public sealed class BridgeStore : IDisposable
             cmd.Parameters.AddWithValue("$value", cursor);
             cmd.ExecuteNonQuery();
         }
+
         transaction.Commit();
         return inserted;
     }, ct);

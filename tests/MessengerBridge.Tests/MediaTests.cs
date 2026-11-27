@@ -120,6 +120,7 @@ public sealed class MediaTests
             {
                 await store.SaveBatchAsync(Platform.Telegram, -2, new PollBatch(10, [new("old", -1, "A", "old text")]));
             }
+
             using (SqliteConnection connection = new($"Data Source={path};Pooling=False"))
             {
                 connection.Open();
@@ -127,6 +128,7 @@ public sealed class MediaTests
                 command.CommandText = "ALTER TABLE outbox DROP COLUMN attachment";
                 command.ExecuteNonQuery();
             }
+
             PollBatch media = new(11, [new("new", -1, "A", new string('x', 2400) + "😀",
                 [new("image", FileId: "photo"), new("file", FileId: "document", FileName: "a.pdf")])]);
             long firstMediaId;
@@ -144,6 +146,7 @@ public sealed class MediaTests
                 Assert.InRange(first.Text.Length, 1, 1000);
                 await store.SetAttachmentAsync(first.Id, first.Attachment with { UploadedToken = "uploaded" });
             }
+
             using (BridgeStore store = new(path))
             {
                 Assert.Equal(11, await store.GetCursorAsync(Platform.Telegram));
@@ -157,6 +160,7 @@ public sealed class MediaTests
                     combined.Append(item.Text["🎃 A из Телеграм\n\n".Length..]);
                     await store.MarkSentAsync(item.Id, "target-" + i);
                 }
+
                 Assert.Equal(media.Messages[0].Text, combined.ToString());
                 OutboxItem secondFile = (await store.GetNextAsync(Platform.Telegram))!;
                 Assert.Equal("document", secondFile.Attachment!.FileId);
@@ -184,6 +188,7 @@ public sealed class MediaTests
             {
                 return Task.FromResult(Response("""{"ok":true,"result":{"file_path":"photos/a.jpg"}}"""));
             }
+
             Assert.Equal("/file/bot1:fake/photos/a.jpg", request.RequestUri.AbsolutePath);
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) });
         });
@@ -201,12 +206,14 @@ public sealed class MediaTests
                 Assert.Equal(bytes, await content.ReadAsByteArrayAsync());
                 return Response("""{"photos":{"photo-id":{"token":"uploaded-photo"}}}""");
             }
+
             Assert.Equal("max-secret", Assert.Single(request.Headers.GetValues("Authorization")));
             if (request.RequestUri.AbsolutePath == "/uploads")
             {
                 Assert.Equal("?type=image", request.RequestUri.Query);
                 return Response("""{"url":"https://upload.example/photo"}""");
             }
+
             JsonElement body = Json(await request.Content!.ReadAsStringAsync());
             Assert.Equal("[Telegram] Анна", body.GetProperty("text").GetString());
             Assert.Equal("image", body.GetProperty("attachments")[0].GetProperty("type").GetString());
@@ -257,6 +264,7 @@ public sealed class MediaTests
                 Assert.Equal(new byte[] { 3, 2, 1 }, await Assert.Single(form).ReadAsByteArrayAsync());
                 return Response(uploadType == "file" ? """{"fileId":99,"token":"ready"}""" : "<retval>1</retval>");
             }
+
             Assert.Equal("?type=" + uploadType, request.RequestUri.Query);
             return Response(uploadType == "file" ? """{"url":"https://upload.example/file"}""" :
                 """{"url":"https://upload.example/media","token":"ready"}""");
@@ -297,6 +305,7 @@ public sealed class MediaTests
                 Assert.False(request.Headers.Contains("Authorization"));
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) });
             }
+
             Assert.Equal("max-secret", Assert.Single(request.Headers.GetValues("Authorization")));
             Assert.Equal("/videos/video-token", request.RequestUri.AbsolutePath);
             return Task.FromResult(Response("""{"urls":{"mp4_720":"https://cdn.example/video.mp4"}}"""));
@@ -362,6 +371,7 @@ public sealed class MediaTests
                       {"type":"image","payload":{"url":"https://cdn.example/fresh.jpg","token":"b"}}]}}]}
                     """));
             }
+
             Assert.Equal("https://cdn.example/fresh.jpg", request.RequestUri.AbsoluteUri);
             Assert.False(request.Headers.Contains("Authorization"));
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([5, 6]) });
@@ -378,6 +388,7 @@ public sealed class MediaTests
             Assert.Equal(2, await file.Content.ReadAsync(bytes));
             Assert.Equal(new byte[] { 5, 6 }, bytes);
         }
+
         Assert.False(File.Exists(temporaryPath));
     }
 
@@ -410,6 +421,7 @@ public sealed class MediaTests
                       {"type":"image","payload":{"url":"https://cdn.example/fresh-fwd.jpg","token":"fwd-img"}}]}}}]}
                     """));
             }
+
             Assert.Equal("https://cdn.example/fresh-fwd.jpg", request.RequestUri.AbsoluteUri);
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([7, 8]) });
         });
@@ -448,7 +460,7 @@ public sealed class MediaTests
             new("file", Size: MediaTransfer.MaxBytes + 1), default));
         using TelegramClient telegram = new(new HttpClient(handler) { BaseAddress = new Uri("https://telegram.example/") },
             new BridgeOptions { Telegram = new EndpointOptions { Token = "1:fake" } });
-        await Assert.ThrowsAsync<AttachmentException>(() => telegram.DownloadAsync(new("file", FileId: "large", Size: 20L * 1024 * 1024 + 1), default));
+        await Assert.ThrowsAsync<AttachmentException>(() => telegram.DownloadAsync(new("file", FileId: "large", Size: (20L * 1024 * 1024) + 1), default));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("http://cdn.example/file"));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("https://localhost/file"));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("https://secret@cdn.example/file"));

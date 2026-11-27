@@ -55,12 +55,14 @@ public static class MessageFormatter
         {
             parts.Add(header.TrimEnd());
         }
+
         while (remaining.Length > 0)
         {
             int length = SafeLength(remaining, limit - header.Length);
             parts.Add(header + remaining[..length]);
             remaining = remaining[length..];
         }
+
         return parts;
     }
 

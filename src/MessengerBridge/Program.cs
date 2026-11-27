@@ -24,6 +24,7 @@ public static class Program
                 Console.Error.WriteLine("Usage: MessengerBridge [--check | --status | --retry-failed]");
                 return 2;
             }
+
             string? mode = args.FirstOrDefault();
             // Config and data resolve beside the compiled app, independent of the current directory.
             HostApplicationBuilder builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
@@ -66,6 +67,7 @@ public static class Program
                 Console.WriteLine("MAX: OK (TLS, bot, group, administrator, no Webhook).");
                 return 0;
             }
+
             BridgeStore store = host.Services.GetRequiredService<BridgeStore>();
             if (mode == "--retry-failed")
             {
@@ -73,6 +75,7 @@ public static class Program
                 Console.WriteLine($"Requeued {count} failed message part(s) using current ChatId settings.");
                 return 0;
             }
+
             if (mode == "--status")
             {
                 IReadOnlyList<string> status = await store.GetStatusAsync();
@@ -88,6 +91,7 @@ public static class Program
 
                 return 0;
             }
+
             Console.WriteLine("MessengerBridge: Telegram <-> MAX. Stop with Ctrl+C.");
             Console.WriteLine($"Database: {options.DatabasePath}");
             await host.RunAsync();

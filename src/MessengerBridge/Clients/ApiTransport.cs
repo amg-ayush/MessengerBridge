@@ -123,6 +123,7 @@ public static class ApiTransport
                 parsed = error.RootElement.Clone();
             }
             catch (JsonException) { }
+
             throw parsed is { } errorRoot
                 ? CreateException(errorRoot, (int)response.StatusCode, seconds)
                 : new ApiException((int)response.StatusCode, seconds);

@@ -26,10 +26,12 @@ public static class MessageContent
                 }
             }
         }
+
         if (message.TryGetProperty("contact", out JsonElement contact))
         {
             text += $"\nКонтакт: {contact.Text("first_name")} {contact.Text("last_name")}\n{contact.Text("phone_number")}\n{contact.Text("vcard")}";
         }
+
         JsonElement location;
         if (message.TryGetProperty("venue", out JsonElement venue))
         {
@@ -40,11 +42,13 @@ public static class MessageContent
         {
             message.TryGetProperty("location", out location);
         }
+
         text = AddLocation(text, location);
         if (message.TryGetProperty("poll", out _))
         {
             text += "\n" + PollTextFormatter.FormatTelegram(message);
         }
+
         if (message.TryGetProperty("dice", out JsonElement dice) && dice.ValueKind == JsonValueKind.Object)
         {
             string? diceEmoji = dice.Text("emoji");
@@ -54,6 +58,7 @@ public static class MessageContent
                 text += $"\n{diceEmoji} {diceValue}".TrimEnd();
             }
         }
+
         if (message.TryGetProperty("story", out JsonElement story) && story.ValueKind == JsonValueKind.Object)
         {
             string owner = story.TryGetProperty("chat", out JsonElement storyChat) ? storyChat.ChatName() : "";
@@ -61,17 +66,20 @@ public static class MessageContent
                 ? "[Пересланная история Telegram]"
                 : $"[Пересланная история Telegram от {owner}]");
         }
+
         if (message.TryGetProperty("reply_markup", out JsonElement keyboard) &&
             keyboard.TryGetProperty("inline_keyboard", out JsonElement rows))
         {
             text = AddButtons(text, rows);
         }
+
         string body = text.Trim();
         if (TelegramForwardLabel(message) is { } forwardLabel)
         {
             bool hasAttachments = TelegramAttachments(message).Any(a => !string.IsNullOrWhiteSpace(a.FileId));
             return FormatForwardedBlock(forwardLabel, body, hasAttachments);
         }
+
         return body;
     }
 
@@ -88,16 +96,20 @@ public static class MessageContent
                 files.Add(TelegramFile(photo.EnumerateArray().OrderBy(p => Number(p, "width") * Number(p, "height")).Last(),
                     "image", "live-photo.jpg", "image/jpeg"));
             }
+
             if (live.Text("file_id") is not null)
             {
                 files.Add(TelegramFile(live, "video", "live-photo.mp4", "video/mp4"));
             }
+
             return files;
         }
+
         if (message.TryGetProperty("photo", out JsonElement photos) && photos.GetArrayLength() > 0)
         {
             return [TelegramFile(photos.EnumerateArray().OrderBy(p => Number(p, "width") * Number(p, "height")).Last(), "image", "photo.jpg", "image/jpeg")];
         }
+
         foreach ((string field, string type, string name, string mime) in new[]
         {
             ("animation", "animation", "animation.mp4", "video/mp4"),
@@ -117,14 +129,17 @@ public static class MessageContent
                     {
                         return [TelegramFile(file, "file", "sticker.tgs", "application/x-tgsticker")];
                     }
+
                     if (file.TryGetProperty("is_video", out JsonElement video) && video.ValueKind == JsonValueKind.True)
                     {
                         return [TelegramFile(file, "video", "sticker.webm", "video/webm")];
                     }
                 }
+
                 return [TelegramFile(file, type, name, mime)];
             }
         }
+
         return [];
     }
 
@@ -137,6 +152,7 @@ public static class MessageContent
         {
             return "";
         }
+
         string text = body.Text("text") ?? "";
         if (body.TryGetProperty("markup", out JsonElement markup) && markup.ValueKind == JsonValueKind.Array)
         {
@@ -145,6 +161,7 @@ public static class MessageContent
                 text = AddLink(text, item.Text("url"));
             }
         }
+
         foreach (JsonElement item in Attachments(body))
         {
             string? type = item.Text("type");
@@ -163,12 +180,14 @@ public static class MessageContent
                     {
                         text += "\n" + user.Author();
                     }
+
                     break;
                 case "inline_keyboard":
                     if (payload.TryGetProperty("buttons", out JsonElement buttons))
                     {
                         text = AddButtons(text, buttons);
                     }
+
                     break;
                 case "sticker" when string.IsNullOrWhiteSpace(payload.Text("url")):
                     text += $"\n[Стикер MAX: {payload.Text("code")}]";
@@ -183,6 +202,7 @@ public static class MessageContent
                     break;
             }
         }
+
         return text.Trim();
     }
 
@@ -202,16 +222,19 @@ public static class MessageContent
             {
                 continue;
             }
+
             string? url = payload.Text("url");
             if (type == "sticker" && string.IsNullOrWhiteSpace(url))
             {
                 continue;
             }
+
             string kind = type == "sticker" ? "file" : type;
             string? fileName = item.Text("filename");
             result.Add(new MessageAttachment(kind, Url: url, FileName: fileName, Size: item.Number("size"),
                 Token: payload.Text("token"), MessageId: resolvedMessageId));
         }
+
         return result;
     }
 
@@ -233,20 +256,24 @@ public static class MessageContent
             };
             return FormatForwardLabelByKind(type, name);
         }
+
         if (message.TryGetProperty("forward_from_chat", out JsonElement fwdChat) && fwdChat.ValueKind == JsonValueKind.Object)
         {
             string chatName = WithSignature(fwdChat.ChatName(), message.Text("forward_signature"));
             string? chatType = fwdChat.Text("type") == "channel" ? "channel" : "chat";
             return FormatForwardLabelByKind(chatType, chatName);
         }
+
         if (message.TryGetProperty("forward_from", out JsonElement fwdUser) && fwdUser.ValueKind == JsonValueKind.Object)
         {
             return FormatForwardLabelByKind("user", fwdUser.ChatName());
         }
+
         if (message.Text("forward_sender_name") is { Length: > 0 } hiddenName)
         {
             return FormatForwardLabelByKind("hidden_user", hiddenName.Trim());
         }
+
         return message.Number("forward_date") is not null ? "Пересланное сообщение" : null;
     }
 
@@ -260,6 +287,7 @@ public static class MessageContent
         {
             senderName = link.Text("chatName")?.Trim() ?? "";
         }
+
         return !string.IsNullOrWhiteSpace(senderName) ? $"Переслано от {senderName}" : "Пересланное сообщение";
     }
 
@@ -274,10 +302,12 @@ public static class MessageContent
         {
             return $"{originLabel}:\n{bodyText}";
         }
+
         if (hasAttachments)
         {
             return originLabel;
         }
+
         return originLabel == "Пересланное сообщение"
             ? "[Пересланное сообщение без доступного содержимого]"
             : $"{originLabel}:\n[Пересланное сообщение без доступного содержимого]";
@@ -298,6 +328,7 @@ public static class MessageContent
         {
             return $"{name} ({trimmed})";
         }
+
         return !string.IsNullOrWhiteSpace(name) ? name : trimmed ?? "";
     }
 
@@ -308,6 +339,7 @@ public static class MessageContent
         {
             return "Пересланное сообщение";
         }
+
         return type switch
         {
             "channel" => $"Переслано из канала {name}",
@@ -329,9 +361,9 @@ public static class MessageContent
     /// <summary>Возвращает массив вложений либо пустой список.</summary>
     /// <param name="body">Содержимое MAX.</param>
     /// <returns>Вложения без изменения исходного JSON.</returns>
-    private static IEnumerable<JsonElement> Attachments(JsonElement body) =>
+    private static JsonElement.ArrayEnumerator Attachments(JsonElement body) =>
         body.ValueKind == JsonValueKind.Object && body.TryGetProperty("attachments", out JsonElement array) &&
-        array.ValueKind == JsonValueKind.Array ? array.EnumerateArray() : [];
+        array.ValueKind == JsonValueKind.Array ? array.EnumerateArray() : default;
 
     /// <summary>Читает размер изображения для выбора наибольшего варианта.</summary>
     /// <param name="item">JSON-объект изображения.</param>
@@ -357,6 +389,7 @@ public static class MessageContent
         {
             return text;
         }
+
         string lat = latitude.GetDouble().ToString(CultureInfo.InvariantCulture);
         string lon = longitude.GetDouble().ToString(CultureInfo.InvariantCulture);
         return text + $"\nГеопозиция: {lat}, {lon}\nhttps://maps.google.com/?q={lat},{lon}";
@@ -375,6 +408,7 @@ public static class MessageContent
                 text = AddLink(text, button.Text("url"));
             }
         }
+
         return text;
     }
 }

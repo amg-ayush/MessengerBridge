@@ -17,6 +17,7 @@ public static class PollTextFormatter
         {
             return "[Содержимое опроса Telegram недоступно]";
         }
+
         bool quiz = poll.Text("type") == "quiz";
         List<string> lines =
         [
@@ -27,23 +28,28 @@ public static class PollTextFormatter
         {
             lines.Add(description);
         }
+
         List<string> modes = [];
         if (poll.Flag("is_anonymous") is { } anonymous)
         {
             modes.Add(anonymous ? "анонимный" : "неанонимный");
         }
+
         if (poll.Flag("allows_multiple_answers") is { } multiple)
         {
             modes.Add(multiple ? "можно выбрать несколько вариантов" : "один вариант ответа");
         }
+
         if (modes.Count > 0)
         {
             lines.Add("Режим: " + string.Join("; ", modes) + ".");
         }
+
         if (poll.Flag("is_closed") is { } closed)
         {
             lines.Add("Статус на момент пересылки: " + (closed ? "завершён." : "открыт."));
         }
+
         lines.Add("Варианты и данные API на момент пересылки:");
         int index = 0;
         if (poll.TryGetProperty("options", out JsonElement options) && options.ValueKind == JsonValueKind.Array)
@@ -55,23 +61,28 @@ public static class PollTextFormatter
                 {
                     line += " — голосов: " + votes.ToString(CultureInfo.InvariantCulture);
                 }
+
                 lines.Add(line);
             }
         }
+
         if (index == 0)
         {
             lines.Add("[Варианты ответа недоступны]");
         }
+
         if (poll.Number("total_voter_count") is { } total)
         {
             lines.Add("Проголосовало участников: " + total.ToString(CultureInfo.InvariantCulture) + ".");
         }
+
         lines.Add("Голоса, результаты и закрытие опроса после пересылки не синхронизируются.");
         string? link = OriginalLink(message);
         if (link is not null)
         {
             lines.Add("Оригинал: " + link);
         }
+
         return string.Join('\n', lines);
     }
 
@@ -86,16 +97,19 @@ public static class PollTextFormatter
         {
             return null;
         }
+
         if (chat.Text("username") is { Length: > 0 } username)
         {
             return $"https://t.me/{Uri.EscapeDataString(username)}/{messageId.ToString(CultureInfo.InvariantCulture)}";
         }
+
         string? chatId = chat.Number("id")?.ToString(CultureInfo.InvariantCulture);
         if (chat.Text("type") is "supergroup" or "channel" && chatId is { Length: > 4 } &&
             chatId.StartsWith("-100", StringComparison.Ordinal))
         {
             return $"https://t.me/c/{chatId[4..]}/{messageId.ToString(CultureInfo.InvariantCulture)}";
         }
+
         return null;
     }
 }

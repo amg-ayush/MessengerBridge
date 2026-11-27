@@ -206,6 +206,7 @@ public sealed class BridgeTests : IDisposable
             Assert.Equal(1, await store.SaveBatchAsync(Platform.Telegram, -2, batch));
             id = (await store.GetNextAsync(Platform.Telegram))!.Id;
         }
+
         using (BridgeStore store = new(Db))
         {
             Assert.Equal(42, await store.GetCursorAsync(Platform.Telegram));
@@ -213,6 +214,7 @@ public sealed class BridgeTests : IDisposable
             Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, batch));
             await store.MarkSentAsync(id, "target-1");
         }
+
         using (BridgeStore store = new(Db))
         {
             Assert.Equal(0, await store.SaveBatchAsync(Platform.Telegram, -2, batch));
@@ -239,6 +241,7 @@ public sealed class BridgeTests : IDisposable
                 """;
             cmd.ExecuteNonQuery();
         }
+
         await Assert.ThrowsAsync<SqliteException>(() => store.SaveBatchAsync(Platform.Max, -2,
             new PollBatch(200, [new("ok", -1, "A", "first"), new("bad", -1, "B", "second")])));
         Assert.Equal(100, await store.GetCursorAsync(Platform.Max));
