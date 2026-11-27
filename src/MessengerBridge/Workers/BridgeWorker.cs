@@ -13,7 +13,7 @@ namespace MessengerBridge.Workers;
 /// <param name="options">Настройки чатов, начального marker и частоты отправки.</param>
 /// <param name="logger">Журнал событий без содержимого переписки.</param>
 /// <param name="lifetime">Управление остановкой приложения при неисправимой ошибке.</param>
-public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeStore store,
+public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeStore store,
     BridgeOptions options, ILogger<BridgeWorker> logger, IHostApplicationLifetime lifetime) : BackgroundService
 {
     /// <summary>
@@ -32,7 +32,9 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 RelayAsync(Platform.Max, telegram, stoppingToken),
                 MaintainStoreAsync(stoppingToken));
         }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+        }
         catch (Exception ex)
         {
             logger.LogCritical("Bridge stopped: {Reason}", SafeError.Describe(ex));
@@ -63,7 +65,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
     /// <returns>Задача цикла приёма до отмены или неисправимой ошибки.</returns>
     private async Task ReceiveAsync(IMessengerClient client, long destinationChatId, CancellationToken ct)
     {
-        bool verified = false;
+        var verified = false;
         int failures = 0;
         while (!ct.IsCancellationRequested)
         {
@@ -73,7 +75,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 {
                     await client.VerifyAsync(ct);
                     verified = true;
-                    logger.LogInformation("{Platform}: bot, group and polling checks passed.", client.Platform);
+                    LogPollingChecksPassed(logger, client.Platform);
                 }
 
                 long? cursor = await store.GetCursorAsync(client.Platform, ct);
@@ -92,7 +94,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 failures = 0;
                 if (count > 0)
                 {
-                    logger.LogInformation("{Platform}: queued {Count} message part(s).", client.Platform, count);
+                    LogQueuedMessages(logger, client.Platform, count);
                 }
                 // Prevent busy polling if the API returns immediately (including filtered bot events).
                 await Task.Delay(TimeSpan.FromMilliseconds(500), ct);
@@ -156,7 +158,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 {
                     if (item.Attachment is { } attachment)
                     {
-                        IMessengerClient sourceClient = source == Platform.Telegram ? telegram : max;
+                        IMessengerClient sourceClient = (source == Platform.Telegram) ? telegram : max;
                         MessageAttachment prepared = await destination.PrepareAttachmentAsync(attachment, sourceClient, ct);
                         if (prepared != attachment)
                         {
@@ -189,11 +191,13 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 }
                 // A DB failure after a successful send must stop this sender, not trigger immediate resend.
                 await store.MarkSentAsync(item.Id, targetId, ct);
-                logger.LogInformation("{Source} -> {Target}: delivered queue #{Id}.", source, destination.Platform, item.Id);
+                LogDeliveredQueuePart(logger, source, destination.Platform, item.Id);
                 await Task.Delay(sendIntervalMilliseconds, ct);
             }
         }
-        catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+        }
         catch (Exception ex)
         {
             StopForConfiguration(destination.Platform, ex);
@@ -219,7 +223,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                 int deleted = await store.CleanupAsync(retentionDays, ct: ct);
                 if (deleted > 0)
                 {
-                    logger.LogInformation("Database compacted: removed {Count} delivered queue part(s).", deleted);
+                    LogDatabaseCompacted(logger, deleted);
                 }
 
                 await Task.Delay(TimeSpan.FromHours(6), ct);
@@ -235,4 +239,28 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
             }
         }
     }
+
+    /// <summary>
+    /// Записывает событие успешной проверки подключения и прав бота для платформы.
+    /// </summary>
+    [LoggerMessage(Level = LogLevel.Information, Message = "{Platform}: bot, group and polling checks passed.")]
+    private static partial void LogPollingChecksPassed(ILogger logger, Platform platform);
+
+    /// <summary>
+    /// Записывает число частей сообщений, поставленных в очередь после опроса платформы.
+    /// </summary>
+    [LoggerMessage(Level = LogLevel.Information, Message = "{Platform}: queued {Count} message part(s).")]
+    private static partial void LogQueuedMessages(ILogger logger, Platform platform, int count);
+
+    /// <summary>
+    /// Записывает факт доставки одной части сообщения из очереди.
+    /// </summary>
+    [LoggerMessage(Level = LogLevel.Information, Message = "{Source} -> {Target}: delivered queue #{Id}.")]
+    private static partial void LogDeliveredQueuePart(ILogger logger, Platform source, Platform target, long id);
+
+    /// <summary>
+    /// Записывает число удалённых устаревших записей после уплотнения SQLite.
+    /// </summary>
+    [LoggerMessage(Level = LogLevel.Information, Message = "Database compacted: removed {Count} delivered queue part(s).")]
+    private static partial void LogDatabaseCompacted(ILogger logger, int count);
 }

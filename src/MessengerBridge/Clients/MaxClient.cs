@@ -21,10 +21,17 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// HTTP-клиент MAX без общего заголовка авторизации для внешних ссылок.
     /// </summary>
     private readonly HttpClient _http = http;
+
     /// <summary>
     /// Настройки исходной группы MAX и ожидания событий.
     /// </summary>
     private readonly BridgeOptions _options = options;
+
+    /// <summary>
+    /// Приоритетный порядок полей качества видео при разборе ответов MAX.
+    /// </summary>
+    private static readonly string[] _videoQualityFields = ["mp4_1080", "mp4_720", "mp4_480", "mp4_360", "mp4_240", "mp4_144"];
+
     /// <summary>
     /// Платформа MAX, обслуживаемая клиентом.
     /// </summary>
@@ -59,34 +66,34 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// <summary>
     /// Проверяет доступ к группе MAX, права бота и отсутствие активного Webhook.
     /// </summary>
-    /// <param name="ct">Токен отмены операции.</param>
+    /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Задача, представляющая выполнение операции.</returns>
     /// <exception cref="ConfigurationException">Тип группы, права бота или настройки Webhook не позволяют запустить мост.</exception>
     /// <exception cref="ApiException">API отклонил один из проверочных запросов.</exception>
-    public async Task VerifyAsync(CancellationToken ct)
+    public async Task VerifyAsync(CancellationToken cancellationToken)
     {
-        await GetAsync("me", ct);
-        JsonElement subscriptions = await GetAsync("subscriptions", ct);
+        await GetAsync("me", cancellationToken);
+        JsonElement subscriptions = await GetAsync("subscriptions", cancellationToken);
         if (subscriptions.GetProperty("subscriptions").GetArrayLength() != 0)
         {
             throw new ConfigurationException("В MAX настроены активные подписки Webhook. Удалите их перед запуском опроса событий.");
         }
 
-        JsonElement chat = await GetAsync($"chats/{_options.Max.ChatId}", ct);
+        JsonElement chat = await GetAsync($"chats/{_options.Max.ChatId}", cancellationToken);
         if (chat.Text("type") != "chat")
         {
             throw new ConfigurationException("ChatId MAX должен указывать на групповой чат.");
         }
 
-        JsonElement member = await GetAsync($"chats/{_options.Max.ChatId}/members/me", ct);
+        JsonElement member = await GetAsync($"chats/{_options.Max.ChatId}/members/me", cancellationToken);
         if (!member.TryGetProperty("is_admin", out JsonElement admin) || admin.ValueKind != JsonValueKind.True)
         {
             throw new ConfigurationException("Назначьте бота MAX администратором группы.");
         }
 
-        if (!member.TryGetProperty("permissions", out JsonElement permissions) ||
-            permissions.ValueKind != JsonValueKind.Array ||
-            !permissions.EnumerateArray().Any(p => p.GetString() == "read_all_messages"))
+        if (!member.TryGetProperty("permissions", out JsonElement permissions)
+            || permissions.ValueKind != JsonValueKind.Array
+            || !permissions.EnumerateArray().Any(p => p.GetString() == "read_all_messages"))
         {
             throw new ConfigurationException("Включите право администратора read_all_messages для бота MAX.");
         }
@@ -96,12 +103,12 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// Получает события MAX и отбирает сообщения пользователей настроенной группы, включая вложения.
     /// </summary>
     /// <param name="cursor">Следующий offset Telegram либо marker MAX; null означает начальный запрос.</param>
-    /// <param name="ct">Токен отмены операции.</param>
+    /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Отобранные сообщения и курсор продолжения чтения.</returns>
-    public async Task<PollBatch> PollAsync(long? cursor, CancellationToken ct)
+    public async Task<PollBatch> PollAsync(long? cursor, CancellationToken cancellationToken)
     {
-        string marker = cursor is { } value ? "&marker=" + value.ToString(CultureInfo.InvariantCulture) : "";
-        JsonElement root = await GetAsync($"updates?limit=100&timeout={_options.PollTimeoutSeconds}&types=message_created{marker}", ct);
+        string marker = (cursor is { } value) ? "&marker=" + value.ToString(CultureInfo.InvariantCulture) : "";
+        JsonElement root = await GetAsync($"updates?limit=100&timeout={_options.PollTimeoutSeconds}&types=message_created{marker}", cancellationToken);
         return ParseUpdates(root, _options.Max.ChatId);
     }
 
@@ -116,42 +123,43 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         List<IncomingMessage> messages = [];
         foreach (JsonElement update in root.GetProperty("updates").EnumerateArray())
         {
-            if (update.Text("update_type") != "message_created" ||
-                !update.TryGetProperty("message", out JsonElement message) ||
-                message.ValueKind != JsonValueKind.Object ||
-                !message.TryGetProperty("recipient", out JsonElement recipient) ||
-                !recipient.TryGetProperty("chat_id", out JsonElement recipientChat) ||
-                recipientChat.ValueKind != JsonValueKind.Number || !recipientChat.TryGetInt64(out long recipientId) ||
-                recipientId != chatId)
+            if (update.Text("update_type") != "message_created"
+                || !update.TryGetProperty("message", out JsonElement message)
+                || message.ValueKind != JsonValueKind.Object
+                || !message.TryGetProperty("recipient", out JsonElement recipient)
+                || !recipient.TryGetProperty("chat_id", out JsonElement recipientChat)
+                || recipientChat.ValueKind != JsonValueKind.Number
+                || !recipientChat.TryGetInt64(out long recipientId)
+                || recipientId != chatId)
             {
                 continue;
             }
 
-            bool hasSender = message.TryGetProperty("sender", out JsonElement sender) &&
-                sender.ValueKind == JsonValueKind.Object;
+            bool hasSender = message.TryGetProperty("sender", out JsonElement sender)
+                && sender.ValueKind == JsonValueKind.Object;
             if (hasSender && sender.IsBot())
             {
                 continue;
             }
 
-            bool hasBody = message.TryGetProperty("body", out JsonElement body) &&
-                body.ValueKind == JsonValueKind.Object;
+            bool hasBody = message.TryGetProperty("body", out JsonElement body)
+                && body.ValueKind == JsonValueKind.Object;
             string? bodyMid = hasBody ? body.Text("mid") : null;
             string bodyText = hasBody ? MessageContent.MaxText(body) : "";
             IReadOnlyList<MessageAttachment> bodyAttachments = hasBody
                 ? MessageContent.MaxAttachments(body, bodyMid) : [];
 
-            bool isForward = message.TryGetProperty("link", out JsonElement link) &&
-                link.ValueKind == JsonValueKind.Object &&
-                string.Equals(link.Text("type"), "forward", StringComparison.OrdinalIgnoreCase);
+            bool isForward = message.TryGetProperty("link", out JsonElement link)
+                && link.ValueKind == JsonValueKind.Object
+                && string.Equals(link.Text("type"), "forward", StringComparison.OrdinalIgnoreCase);
 
             string text = bodyText;
             List<MessageAttachment> attachments = [.. bodyAttachments];
             string? linkedMid = null;
             if (isForward)
             {
-                bool hasLinkedMessage = link.TryGetProperty("message", out JsonElement linkedBody) &&
-                    linkedBody.ValueKind == JsonValueKind.Object;
+                bool hasLinkedMessage = link.TryGetProperty("message", out JsonElement linkedBody)
+                    && linkedBody.ValueKind == JsonValueKind.Object;
                 linkedMid = (hasLinkedMessage ? linkedBody.Text("mid") : null) ?? link.Text("mid");
                 string forwardedText = hasLinkedMessage ? MessageContent.MaxText(linkedBody) : "";
                 IReadOnlyList<MessageAttachment> forwardedAttachments = hasLinkedMessage
@@ -159,12 +167,12 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
                 attachments.AddRange(forwardedAttachments);
                 string forwardedBlock = MessageContent.FormatForwardedBlock(
                     MessageContent.MaxForwardLabel(link), forwardedText, forwardedAttachments.Count > 0);
-                text = string.IsNullOrWhiteSpace(bodyText)
+                text = (string.IsNullOrWhiteSpace(bodyText))
                     ? forwardedBlock
                     : $"{bodyText}\n\n{forwardedBlock}";
             }
 
-            string? mid = !string.IsNullOrWhiteSpace(bodyMid) ? bodyMid : BuildForwardId(message, linkedMid);
+            string? mid = (!string.IsNullOrWhiteSpace(bodyMid)) ? bodyMid : BuildForwardId(message, linkedMid);
             if ((string.IsNullOrWhiteSpace(text) && attachments.Count == 0) || string.IsNullOrWhiteSpace(mid))
             {
                 continue;
@@ -174,7 +182,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             messages.Add(new IncomingMessage(mid, chatId, author, text, attachments));
         }
 
-        long? next = root.TryGetProperty("marker", out JsonElement marker) && marker.ValueKind == JsonValueKind.Number
+        long? next = (root.TryGetProperty("marker", out JsonElement marker) && marker.ValueKind == JsonValueKind.Number)
             ? marker.GetInt64() : null;
         return new PollBatch(next, messages);
     }
@@ -196,7 +204,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             return $"fwd:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
         }
 
-        return !string.IsNullOrWhiteSpace(linkedMid) ? $"fwd:{linkedMid}" : null;
+        return (!string.IsNullOrWhiteSpace(linkedMid)) ? $"fwd:{linkedMid}" : null;
     }
 
     /// <summary>
@@ -204,12 +212,12 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     /// </summary>
     /// <param name="chatId">Идентификатор целевого группового чата.</param>
     /// <param name="text">Текст сообщения с заголовком моста, без включения режима разметки.</param>
-    /// <param name="ct">Токен отмены операции.</param>
+    /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Идентификатор отправленного сообщения.</returns>
-    public async Task<string> SendAsync(long chatId, string text, CancellationToken ct)
+    public async Task<string> SendAsync(long chatId, string text, CancellationToken cancellationToken)
     {
         JsonElement root = await ApiAsync(HttpMethod.Post,
-            $"messages?chat_id={chatId}", new { text, notify = true }, ct);
+            $"messages?chat_id={chatId}", new { text, notify = true }, cancellationToken);
         return root.GetProperty("message").GetProperty("body").GetProperty("mid").GetString()
             ?? throw new JsonException("В ответе API отсутствует идентификатор сообщения.");
     }
@@ -232,7 +240,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             if (result.TryGetProperty("messages", out JsonElement messages) && messages.GetArrayLength() > 0)
             {
                 MessageAttachment? refreshed = ExtractMessageAttachments(messages[0], messageId).FirstOrDefault(a =>
-                    attachment.Token is { } token ? a.Token == token : a.Type == attachment.Type && a.FileName == attachment.FileName);
+                    (attachment.Token is { } token) ? a.Token == token : a.Type == attachment.Type && a.FileName == attachment.FileName);
                 url = refreshed?.Url ?? url;
             }
         }
@@ -242,8 +250,10 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             JsonElement video = await GetAsync("videos/" + Uri.EscapeDataString(videoToken), ct);
             if (video.TryGetProperty("urls", out JsonElement urls) && urls.ValueKind == JsonValueKind.Object)
             {
-                url = new[] { "mp4_1080", "mp4_720", "mp4_480", "mp4_360", "mp4_240", "mp4_144" }
-                    .Select(field => urls.Text(field)).FirstOrDefault(u => !string.IsNullOrWhiteSpace(u)) ?? url;
+                string? videoUrl = _videoQualityFields
+                    .Select(field => urls.Text(field))
+                    .FirstOrDefault(u => !string.IsNullOrWhiteSpace(u));
+                url = videoUrl ?? url;
             }
         }
 
@@ -283,7 +293,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         string type = attachment.Type switch
         {
             "voice" => "audio",
-            "animation" => file.ContentType == "image/gif" ? "image" : "video",
+            "animation" => (file.ContentType == "image/gif") ? "image" : "video",
             "image" or "video" or "audio" => attachment.Type,
             _ => "file"
         };
@@ -291,7 +301,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         Uri url = MediaTransfer.Address(endpoint.Text("url"));
         using MultipartFormDataContent form = new();
         StreamContent content = new(file.Content);
-        content.Headers.ContentType = MediaTypeHeaderValue.TryParse(file.ContentType, out MediaTypeHeaderValue? mime)
+        content.Headers.ContentType = (MediaTypeHeaderValue.TryParse(file.ContentType, out MediaTypeHeaderValue? mime))
             ? mime : new MediaTypeHeaderValue("application/octet-stream");
         form.Add(content, "data", file.FileName);
         using HttpResponseMessage response = await _http.PostAsync(url, form, ct);
@@ -304,7 +314,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         string? token = endpoint.Text("token");
         if (token is null)
         {
-            using JsonDocument document = JsonDocument.Parse(uploaded);
+            using var document = JsonDocument.Parse(uploaded);
             token = document.RootElement.Text("token");
             if (token is null && document.RootElement.TryGetProperty("photos", out JsonElement photos))
             {
@@ -356,9 +366,11 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             items.AddRange(MessageContent.MaxAttachments(body, outerMid));
         }
 
-        if (message.TryGetProperty("link", out JsonElement link) && link.ValueKind == JsonValueKind.Object &&
-            string.Equals(link.Text("type"), "forward", StringComparison.OrdinalIgnoreCase) &&
-            link.TryGetProperty("message", out JsonElement linkedBody) && linkedBody.ValueKind == JsonValueKind.Object)
+        if (message.TryGetProperty("link", out JsonElement link)
+            && link.ValueKind == JsonValueKind.Object
+            && string.Equals(link.Text("type"), "forward", StringComparison.OrdinalIgnoreCase)
+            && link.TryGetProperty("message", out JsonElement linkedBody)
+            && linkedBody.ValueKind == JsonValueKind.Object)
         {
             items.AddRange(MessageContent.MaxAttachments(linkedBody, outerMid));
         }

@@ -15,9 +15,15 @@ namespace MessengerBridge.Clients;
 public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMessengerClient, IDisposable
 {
     /// <summary>
+    /// Список типов обновлений Telegram, запрашиваемых при long polling.
+    /// </summary>
+    private static readonly string[] _allowedUpdates = ["message"];
+
+    /// <summary>
     /// Платформа Telegram, обслуживаемая клиентом.
     /// </summary>
     public Platform Platform => Platform.Telegram;
+
     /// <summary>
     /// Формирует относительный путь метода Telegram с токеном бота.
     /// </summary>
@@ -39,20 +45,20 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <summary>
     /// Проверяет доступ к группе Telegram, права бота и отсутствие активного Webhook.
     /// </summary>
-    /// <param name="ct">Токен отмены операции.</param>
+    /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Задача, представляющая выполнение операции.</returns>
     /// <exception cref="ConfigurationException">Тип группы, права бота или настройки Webhook не позволяют запустить мост.</exception>
     /// <exception cref="ApiException">API отклонил один из проверочных запросов.</exception>
-    public async Task VerifyAsync(CancellationToken ct)
+    public async Task VerifyAsync(CancellationToken cancellationToken)
     {
-        JsonElement me = await CallAsync("getMe", new { }, ct);
-        JsonElement webhook = await CallAsync("getWebhookInfo", new { }, ct);
+        JsonElement me = await CallAsync("getMe", new { }, cancellationToken);
+        JsonElement webhook = await CallAsync("getWebhookInfo", new { }, cancellationToken);
         if (!string.IsNullOrEmpty(webhook.Text("url")))
         {
             throw new ConfigurationException("В Telegram настроен активный Webhook. Удалите его перед запуском опроса событий.");
         }
 
-        JsonElement chat = await CallAsync("getChat", new { chat_id = options.Telegram.ChatId }, ct);
+        JsonElement chat = await CallAsync("getChat", new { chat_id = options.Telegram.ChatId }, cancellationToken);
         if (chat.Text("type") is not ("group" or "supergroup"))
         {
             throw new ConfigurationException("ChatId Telegram должен указывать на группу или супергруппу.");
@@ -62,7 +68,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         {
             chat_id = options.Telegram.ChatId,
             user_id = me.GetProperty("id").GetInt64()
-        }, ct);
+        }, cancellationToken);
         if (member.Text("status") is not ("administrator" or "creator"))
         {
             throw new ConfigurationException("Назначьте бота Telegram администратором группы.");
@@ -73,17 +79,17 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// Получает события Telegram и отбирает сообщения пользователей настроенной группы, включая вложения.
     /// </summary>
     /// <param name="cursor">Следующий offset Telegram либо marker MAX; null означает начальный запрос.</param>
-    /// <param name="ct">Токен отмены операции.</param>
+    /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Отобранные сообщения и курсор продолжения чтения.</returns>
-    public async Task<PollBatch> PollAsync(long? cursor, CancellationToken ct)
+    public async Task<PollBatch> PollAsync(long? cursor, CancellationToken cancellationToken)
     {
         JsonElement updates = await CallAsync("getUpdates", new
         {
             offset = cursor,
             limit = 100,
             timeout = options.PollTimeoutSeconds,
-            allowed_updates = new[] { "message" }
-        }, ct);
+            allowed_updates = _allowedUpdates
+        }, cancellationToken);
         return ParseUpdates(updates, options.Telegram.ChatId, cursor);
     }
 
@@ -102,9 +108,9 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         foreach (JsonElement update in updates.EnumerateArray())
         {
             long candidate = checked(update.GetProperty("update_id").GetInt64() + 1);
-            next = next is { } value ? Math.Max(value, candidate) : candidate;
-            if (!update.TryGetProperty("message", out JsonElement message) ||
-                message.GetProperty("chat").GetProperty("id").GetInt64() != chatId)
+            next = (next is { } value) ? Math.Max(value, candidate) : candidate;
+            if (!update.TryGetProperty("message", out JsonElement message)
+                || message.GetProperty("chat").GetProperty("id").GetInt64() != chatId)
             {
                 continue;
             }
@@ -114,10 +120,10 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
                 throw new ConfigurationException($"Группа Telegram преобразована в супергруппу: задайте ChatId={migrated.GetInt64()} (см. README).");
             }
 
-            bool hasSenderChat = message.TryGetProperty("sender_chat", out JsonElement senderChat) &&
-                senderChat.ValueKind == JsonValueKind.Object;
-            bool hasFrom = message.TryGetProperty("from", out JsonElement sender) &&
-                sender.ValueKind == JsonValueKind.Object;
+            bool hasSenderChat = message.TryGetProperty("sender_chat", out JsonElement senderChat)
+                && senderChat.ValueKind == JsonValueKind.Object;
+            bool hasFrom = message.TryGetProperty("from", out JsonElement sender)
+                && sender.ValueKind == JsonValueKind.Object;
             // Ignore regular bots and service messages without a user/chat sender; allow anonymous admins, channels and auto-forwards.
             if (!hasSenderChat && (!hasFrom || sender.IsBot()))
             {
@@ -149,8 +155,8 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="sender">JSON-объект отправителя from.</param>
     /// <returns>true для GroupAnonymousBot и Channel_Bot.</returns>
     private static bool IsTelegramPseudoBot(JsonElement sender) =>
-        sender.Number("id") is 1087968824 or 136817688 ||
-        sender.Text("username") is "GroupAnonymousBot" or "Channel_Bot";
+        sender.Number("id") is 1087968824 or 136817688
+            || sender.Text("username") is "GroupAnonymousBot" or "Channel_Bot";
 
     /// <summary>Выбирает отображаемое имя отправителя с учётом каналов, анонимных администраторов и подписи.</summary>
     /// <param name="message">Объект сообщения Telegram.</param>
@@ -171,7 +177,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         string? signature = message.Text("author_signature")?.Trim();
         if (!string.IsNullOrWhiteSpace(chatName))
         {
-            return string.IsNullOrWhiteSpace(signature) ? chatName : $"{chatName} ({signature})";
+            return (string.IsNullOrWhiteSpace(signature)) ? chatName : $"{chatName} ({signature})";
         }
 
         if (!string.IsNullOrWhiteSpace(signature))
@@ -188,8 +194,8 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
             }
         }
 
-        return senderChat.Text("type") == "channel" ? "Канал"
-            : hasFrom && IsTelegramPseudoBot(sender) ? "Администратор" : "";
+        return (senderChat.Text("type") == "channel") ? "Канал"
+            : (hasFrom && IsTelegramPseudoBot(sender)) ? "Администратор" : "";
     }
 
     /// <summary>
@@ -197,15 +203,15 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// </summary>
     /// <param name="chatId">Идентификатор целевого группового чата.</param>
     /// <param name="text">Текст сообщения с заголовком моста, без включения режима разметки.</param>
-    /// <param name="ct">Токен отмены операции.</param>
+    /// <param name="cancellationToken">Токен отмены операции.</param>
     /// <returns>Идентификатор отправленного сообщения.</returns>
-    public async Task<string> SendAsync(long chatId, string text, CancellationToken ct)
+    public async Task<string> SendAsync(long chatId, string text, CancellationToken cancellationToken)
     {
         JsonElement message = await CallAsync("sendMessage", new
         {
             chat_id = chatId,
             text
-        }, ct);
+        }, cancellationToken);
         return message.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture);
     }
 
@@ -254,11 +260,11 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         using MediaFile file = await source.DownloadAsync(attachment, ct);
         string field = attachment.Type switch
         {
-            "image" when file.Content.Length <= 10L * 1024 * 1024 &&
-                !new[] { ".heic", ".tif", ".tiff", ".bmp" }.Contains(Path.GetExtension(file.FileName).ToLowerInvariant()) => "photo",
+            "image" when file.Content.Length <= 10L * 1024 * 1024
+                && !new[] { ".heic", ".tif", ".tiff", ".bmp" }.Contains(Path.GetExtension(file.FileName).ToLowerInvariant()) => "photo",
             "video" when !new[] { ".webm", ".mkv", ".mov" }.Contains(Path.GetExtension(file.FileName).ToLowerInvariant()) => "video",
-            "audio" when file.ContentType.StartsWith("audio/ogg", StringComparison.OrdinalIgnoreCase) ||
-                new[] { ".ogg", ".opus" }.Contains(Path.GetExtension(file.FileName).ToLowerInvariant()) => "voice",
+            "audio" when file.ContentType.StartsWith("audio/ogg", StringComparison.OrdinalIgnoreCase)
+                || new[] { ".ogg", ".opus" }.Contains(Path.GetExtension(file.FileName).ToLowerInvariant()) => "voice",
             "audio" when Path.GetExtension(file.FileName).ToLowerInvariant() is ".mp3" or ".m4a" => "audio",
             "voice" => "voice",
             "animation" => "animation",
@@ -277,7 +283,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         form.Add(new StringContent(chatId.ToString(CultureInfo.InvariantCulture)), "chat_id");
         form.Add(new StringContent(text), "caption");
         StreamContent content = new(file.Content);
-        content.Headers.ContentType = MediaTypeHeaderValue.TryParse(file.ContentType, out MediaTypeHeaderValue? mime)
+        content.Headers.ContentType = (MediaTypeHeaderValue.TryParse(file.ContentType, out MediaTypeHeaderValue? mime))
             ? mime : new MediaTypeHeaderValue("application/octet-stream");
         form.Add(content, field, file.FileName);
         JsonElement result = await ApiTransport.ReadTelegramAsync(await http.PostAsync(Method(method), form, ct), ct);

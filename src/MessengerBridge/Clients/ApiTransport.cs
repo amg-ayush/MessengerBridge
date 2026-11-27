@@ -63,9 +63,11 @@ public static class ApiTransport
             JsonElement root = await ReadInternalAsync(response, ct, headerRetryAfter);
             if (!root.GetProperty("ok").GetBoolean())
             {
-                int status = root.TryGetProperty("error_code", out JsonElement code) &&
-                    code.ValueKind == JsonValueKind.Number && code.TryGetInt32(out int errorCode)
-                    ? errorCode : 500;
+                int status = (root.TryGetProperty("error_code", out JsonElement code)
+                    && code.ValueKind == JsonValueKind.Number
+                    && code.TryGetInt32(out int errorCode))
+                    ? errorCode
+                    : 500;
                 throw CreateException(root, status, headerRetryAfter);
             }
 
@@ -85,18 +87,20 @@ public static class ApiTransport
         int? seconds = retryAfterSeconds;
         long? migrate = null;
         bool attachmentNotReady = error.Text("code") == "attachment.not.ready";
-        if (error.ValueKind == JsonValueKind.Object &&
-            error.TryGetProperty("parameters", out JsonElement parameters) &&
-            parameters.ValueKind == JsonValueKind.Object)
+        if (error.ValueKind == JsonValueKind.Object
+            && error.TryGetProperty("parameters", out JsonElement parameters)
+            && parameters.ValueKind == JsonValueKind.Object)
         {
-            if (parameters.TryGetProperty("retry_after", out JsonElement after) &&
-                after.ValueKind == JsonValueKind.Number && after.TryGetInt32(out int retryValue))
+            if (parameters.TryGetProperty("retry_after", out JsonElement after)
+                && after.ValueKind == JsonValueKind.Number
+                && after.TryGetInt32(out int retryValue))
             {
                 seconds = retryValue;
             }
 
-            if (parameters.TryGetProperty("migrate_to_chat_id", out JsonElement id) &&
-                id.ValueKind == JsonValueKind.Number && id.TryGetInt64(out long chatId))
+            if (parameters.TryGetProperty("migrate_to_chat_id", out JsonElement id)
+                && id.ValueKind == JsonValueKind.Number
+                && id.TryGetInt64(out long chatId))
             {
                 migrate = chatId;
             }
@@ -119,17 +123,19 @@ public static class ApiTransport
             JsonElement? parsed = null;
             try
             {
-                using JsonDocument error = JsonDocument.Parse(json);
+                using var error = JsonDocument.Parse(json);
                 parsed = error.RootElement.Clone();
             }
-            catch (JsonException) { }
+            catch (JsonException)
+            {
+            }
 
-            throw parsed is { } errorRoot
+            throw (parsed is { } errorRoot)
                 ? CreateException(errorRoot, (int)response.StatusCode, seconds)
                 : new ApiException((int)response.StatusCode, seconds);
         }
 
-        using JsonDocument doc = JsonDocument.Parse(json);
+        using var doc = JsonDocument.Parse(json);
         return doc.RootElement.Clone();
     }
 
@@ -144,6 +150,6 @@ public static class ApiTransport
             retry = Math.Max(0, (date - DateTimeOffset.UtcNow).TotalSeconds);
         }
 
-        return retry is { } value ? (int)Math.Ceiling(Math.Min(value, int.MaxValue)) : null;
+        return (retry is { } value) ? (int)Math.Ceiling(Math.Min(value, int.MaxValue)) : null;
     }
 }

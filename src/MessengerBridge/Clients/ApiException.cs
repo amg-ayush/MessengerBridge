@@ -14,14 +14,17 @@ public sealed class ApiException(int status, int? retryAfterSeconds = null, long
     /// Код ошибки API.
     /// </summary>
     public int Status { get; } = status;
+
     /// <summary>
     /// Минимальная задержка повторной попытки в секундах, указанная API.
     /// </summary>
     public int? RetryAfterSeconds { get; } = retryAfterSeconds;
+
     /// <summary>
     /// Новый идентификатор Telegram-группы, если API сообщил о миграции.
     /// </summary>
     public long? MigratedChatId { get; } = migratedChatId;
+
     /// <summary>
     /// Признак временной ошибки, для которой следует запланировать повторную попытку.
     /// </summary>

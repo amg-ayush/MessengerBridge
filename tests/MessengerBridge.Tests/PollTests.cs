@@ -121,7 +121,7 @@ public sealed class PollTests
     /// <returns>Копия корневого JSON-элемента.</returns>
     private static JsonElement Json(string json)
     {
-        using JsonDocument document = JsonDocument.Parse(json);
+        using var document = JsonDocument.Parse(json);
         return document.RootElement.Clone();
     }
 }

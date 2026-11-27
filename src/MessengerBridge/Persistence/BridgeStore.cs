@@ -15,10 +15,12 @@ public sealed class BridgeStore : IDisposable
     /// Единственное соединение с локальной SQLite-базой.
     /// </summary>
     private readonly SqliteConnection _connection;
+
     /// <summary>
     /// Синхронизирует доступ параллельных обработчиков к соединению.
     /// </summary>
     private readonly SemaphoreSlim _gate = new(1);
+
     /// <summary>
     /// Значок в начале заголовка сообщений, которые ставятся в очередь.
     /// </summary>
@@ -34,12 +36,13 @@ public sealed class BridgeStore : IDisposable
         _headerIcon = headerIcon;
         string fullPath = Path.GetFullPath(path);
         Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-        _connection = new SqliteConnection(new SqliteConnectionStringBuilder
+        SqliteConnectionStringBuilder builder = new()
         {
             DataSource = fullPath,
             Pooling = false,
             DefaultTimeout = 10
-        }.ToString());
+        };
+        _connection = new SqliteConnection(builder.ToString());
         _connection.Open();
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='message_links'";
@@ -84,7 +87,7 @@ public sealed class BridgeStore : IDisposable
         cmd.ExecuteNonQuery();
         // Existing databases retain cursors, delivery history and pending text messages.
         cmd.CommandText = "PRAGMA table_info(outbox)";
-        bool hasAttachment = false;
+        var hasAttachment = false;
         using (SqliteDataReader reader = cmd.ExecuteReader())
         {
             while (reader.Read())
@@ -144,7 +147,7 @@ public sealed class BridgeStore : IDisposable
         using SqliteCommand cmd = _connection.CreateCommand();
         cmd.CommandText = "SELECT value FROM cursors WHERE source=$source";
         cmd.Parameters.AddWithValue("$source", source.ToString());
-        return cmd.ExecuteScalar() is long value ? (long?)value : null;
+        return (cmd.ExecuteScalar() is long value) ? (long?)value : null;
     }, ct);
 
     // Enqueue and cursor advancement commit together, before acknowledging updates remotely.
@@ -169,10 +172,19 @@ public sealed class BridgeStore : IDisposable
             int total = parts.Count + Math.Max(0, attachments.Count - 1);
             for (int part = 0; part < total; part++)
             {
-                MessageAttachment? attachment = part == 0 ? attachments.FirstOrDefault() :
-                    part >= parts.Count ? attachments[part - parts.Count + 1] : null;
-                string text = part < parts.Count ? parts[part] :
-                    MessageFormatter.Format(source, message with { Text = "", Attachments = [attachment!] }, _headerIcon)[0];
+                MessageAttachment? attachment = null;
+                if (part == 0)
+                {
+                    attachment = (attachments.Count > 0) ? attachments[0] : null;
+                }
+                else if (part >= parts.Count)
+                {
+                    attachment = attachments[part - parts.Count + 1];
+                }
+
+                string text = (part < parts.Count)
+                    ? parts[part]
+                    : MessageFormatter.Format(source, message with { Text = "", Attachments = [attachment!] }, _headerIcon)[0];
                 using SqliteCommand cmd = _connection.CreateCommand();
                 cmd.Transaction = transaction;
                 cmd.CommandText = """
@@ -190,7 +202,7 @@ public sealed class BridgeStore : IDisposable
                 cmd.Parameters.AddWithValue("$part", part);
                 cmd.Parameters.AddWithValue("$destination", destinationChatId);
                 cmd.Parameters.AddWithValue("$text", text);
-                cmd.Parameters.AddWithValue("$attachment", attachment is null ? DBNull.Value : JsonSerializer.Serialize(attachment));
+                cmd.Parameters.AddWithValue("$attachment", (attachment is null) ? DBNull.Value : JsonSerializer.Serialize(attachment));
                 inserted += cmd.ExecuteNonQuery();
             }
         }
@@ -228,9 +240,9 @@ public sealed class BridgeStore : IDisposable
             """;
         cmd.Parameters.AddWithValue("$source", source.ToString());
         using SqliteDataReader reader = cmd.ExecuteReader();
-        return reader.Read() ? new OutboxItem(reader.GetInt64(0), source, reader.GetInt64(1),
+        return (reader.Read()) ? new OutboxItem(reader.GetInt64(0), source, reader.GetInt64(1),
             reader.GetString(2), reader.GetInt32(3), reader.GetInt64(4),
-            reader.IsDBNull(5) ? null : JsonSerializer.Deserialize<MessageAttachment>(reader.GetString(5))) : null;
+            (reader.IsDBNull(5)) ? null : JsonSerializer.Deserialize<MessageAttachment>(reader.GetString(5))) : null;
     }, ct);
 
     /// <summary>Сохраняет токен загрузки до попытки отправить сообщение с вложением.</summary>
@@ -487,7 +499,7 @@ public sealed class BridgeStore : IDisposable
         {
             while (reader.Read())
             {
-                lines.Add($"{reader.GetString(0)} -> {(reader.GetString(0) == "Telegram" ? "MAX" : "Telegram")}: {reader.GetString(1)}={reader.GetInt64(2)}");
+                lines.Add($"{reader.GetString(0)} -> {((reader.GetString(0) == "Telegram") ? "MAX" : "Telegram")}: {reader.GetString(1)}={reader.GetInt64(2)}");
             }
         }
 
@@ -496,7 +508,7 @@ public sealed class BridgeStore : IDisposable
         {
             while (reader.Read())
             {
-                lines.Add($"{reader.GetString(0)} -> {(reader.GetString(0) == "Telegram" ? "MAX" : "Telegram")}: links={reader.GetInt64(1)}");
+                lines.Add($"{reader.GetString(0)} -> {((reader.GetString(0) == "Telegram") ? "MAX" : "Telegram")}: links={reader.GetInt64(1)}");
             }
         }
 

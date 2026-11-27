@@ -20,6 +20,7 @@ public sealed class BridgeTests : IDisposable
     /// Уникальный временный каталог базы данных текущего теста.
     /// </summary>
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "bridge-tests-" + Guid.NewGuid());
+
     /// <summary>
     /// Путь к SQLite-базе текущего теста.
     /// </summary>
@@ -231,10 +232,10 @@ public sealed class BridgeTests : IDisposable
     {
         using BridgeStore store = new(Db);
         await store.SaveBatchAsync(Platform.Max, -2, new PollBatch(100, []));
-        using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
+        await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
         {
             connection.Open();
-            using SqliteCommand cmd = connection.CreateCommand();
+            await using SqliteCommand cmd = connection.CreateCommand();
             cmd.CommandText = """
                 CREATE TRIGGER reject_bad BEFORE INSERT ON outbox
                 WHEN NEW.source_message_id='bad' BEGIN SELECT RAISE(ABORT, 'simulated failure'); END;
@@ -341,7 +342,7 @@ public sealed class BridgeTests : IDisposable
                 Json(await request.Content!.ReadAsStringAsync())));
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
-                Content = new StringContent(requests.Count == 1
+                Content = new StringContent((requests.Count == 1)
                     ? "{\"ok\":true,\"result\":[]}" : "{\"ok\":true,\"result\":{\"message_id\":7}}")
             };
         });
@@ -423,7 +424,7 @@ public sealed class BridgeTests : IDisposable
         int call = 0;
         using FakeHandler handler = new(_ => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
-            Content = new StringContent(++call == 1
+            Content = new StringContent((++call == 1)
                 ? """{"ok":false,"error_code":429,"parameters":{"retry_after":42}}"""
                 : """{"ok":false,"error_code":400,"parameters":{"migrate_to_chat_id":-1005369085414}}""")
         }));
@@ -481,12 +482,12 @@ public sealed class BridgeTests : IDisposable
         Assert.Equal("old-msg", await store.GetSourceMessageIdAsync(Platform.Telegram, -2, "max-part-1"));
 
         DateTimeOffset now = new(2026, 11, 27, 12, 0, 0, TimeSpan.Zero);
-        using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
+        await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
         {
             connection.Open();
-            using SqliteCommand cmd = connection.CreateCommand();
+            await using SqliteCommand cmd = connection.CreateCommand();
             cmd.CommandText = "SELECT text,attachment FROM outbox WHERE source_message_id='old-msg'";
-            using (SqliteDataReader reader = cmd.ExecuteReader())
+            await using (SqliteDataReader reader = cmd.ExecuteReader())
             {
                 while (reader.Read())
                 {
@@ -533,10 +534,10 @@ public sealed class BridgeTests : IDisposable
             await store.MarkSentAsync(item.Id, "tg-999");
         }
 
-        using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
+        await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
         {
             connection.Open();
-            using SqliteCommand cmd = connection.CreateCommand();
+            await using SqliteCommand cmd = connection.CreateCommand();
             cmd.CommandText = """
                 DROP TABLE message_links;
                 UPDATE outbox SET text='Старый текст', attachment='{"Type":"image"}' WHERE source_message_id='mid.legacy';
@@ -551,12 +552,12 @@ public sealed class BridgeTests : IDisposable
             Assert.Equal(0, await upgraded.CleanupAsync(30));
         }
 
-        using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
+        await using (SqliteConnection connection = new($"Data Source={Db};Pooling=False"))
         {
             connection.Open();
-            using SqliteCommand cmd = connection.CreateCommand();
+            await using SqliteCommand cmd = connection.CreateCommand();
             cmd.CommandText = "SELECT text,attachment FROM outbox WHERE source_message_id='mid.legacy'";
-            using SqliteDataReader reader = cmd.ExecuteReader();
+            await using SqliteDataReader reader = cmd.ExecuteReader();
             Assert.True(reader.Read());
             Assert.Equal("", reader.GetString(0));
             Assert.True(reader.IsDBNull(1));
@@ -575,7 +576,7 @@ public sealed class BridgeTests : IDisposable
         {
             requests.Add(request.RequestUri!.PathAndQuery);
             Assert.Equal("fake-token", Assert.Single(request.Headers.GetValues("Authorization")));
-            string result = request.Method == HttpMethod.Get
+            string result = (request.Method == HttpMethod.Get)
                 ? "{\"updates\":[],\"marker\":83041}"
                 : "{\"message\":{\"body\":{\"mid\":\"mid.sent\"}}}";
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(result) });
@@ -617,7 +618,7 @@ public sealed class BridgeTests : IDisposable
     /// <returns>Корневой элемент, доступный после освобождения JSON-документа.</returns>
     private static JsonElement Json(string text)
     {
-        using JsonDocument doc = JsonDocument.Parse(text);
+        using var doc = JsonDocument.Parse(text);
         return doc.RootElement.Clone();
     }
 
@@ -631,5 +632,4 @@ public sealed class BridgeTests : IDisposable
             Directory.Delete(_directory, true);
         }
     }
-
 }

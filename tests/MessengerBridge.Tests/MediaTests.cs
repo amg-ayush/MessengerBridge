@@ -121,10 +121,10 @@ public sealed class MediaTests
                 await store.SaveBatchAsync(Platform.Telegram, -2, new PollBatch(10, [new("old", -1, "A", "old text")]));
             }
 
-            using (SqliteConnection connection = new($"Data Source={path};Pooling=False"))
+            await using (SqliteConnection connection = new($"Data Source={path};Pooling=False"))
             {
                 connection.Open();
-                using SqliteCommand command = connection.CreateCommand();
+                await using SqliteCommand command = connection.CreateCommand();
                 command.CommandText = "ALTER TABLE outbox DROP COLUMN attachment";
                 command.ExecuteNonQuery();
             }
@@ -218,7 +218,7 @@ public sealed class MediaTests
             Assert.Equal("[Telegram] Анна", body.GetProperty("text").GetString());
             Assert.Equal("image", body.GetProperty("attachments")[0].GetProperty("type").GetString());
             Assert.Equal("uploaded-photo", body.GetProperty("attachments")[0].GetProperty("payload").GetProperty("token").GetString());
-            return ++sends == 1
+            return (++sends == 1)
                 ? Response("""{"code":"attachment.not.ready","message":"sensitive-content"}""", HttpStatusCode.BadRequest)
                 : Response("""{"message":{"body":{"mid":"sent-photo"}}}""");
         });
@@ -252,7 +252,7 @@ public sealed class MediaTests
     public async Task MaxAudioVideoAndFileUploadsUseDocumentedTokens(string type, string uploadType)
     {
         using FakeHandler telegramHandler = new(request => Task.FromResult(
-            request.RequestUri!.AbsolutePath.EndsWith("getFile", StringComparison.Ordinal)
+            (request.RequestUri!.AbsolutePath.EndsWith("getFile", StringComparison.Ordinal))
                 ? Response("""{"ok":true,"result":{"file_path":"media/file"}}""")
                 : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([3, 2, 1]) }));
         using FakeHandler maxHandler = new(async request =>
@@ -262,12 +262,13 @@ public sealed class MediaTests
                 Assert.False(request.Headers.Contains("Authorization"));
                 MultipartFormDataContent form = Assert.IsType<MultipartFormDataContent>(request.Content);
                 Assert.Equal(new byte[] { 3, 2, 1 }, await Assert.Single(form).ReadAsByteArrayAsync());
-                return Response(uploadType == "file" ? """{"fileId":99,"token":"ready"}""" : "<retval>1</retval>");
+                return Response((uploadType == "file") ? """{"fileId":99,"token":"ready"}""" : "<retval>1</retval>");
             }
 
             Assert.Equal("?type=" + uploadType, request.RequestUri.Query);
-            return Response(uploadType == "file" ? """{"url":"https://upload.example/file"}""" :
-                """{"url":"https://upload.example/media","token":"ready"}""");
+            return Response((uploadType == "file")
+                ? """{"url":"https://upload.example/file"}"""
+                : """{"url":"https://upload.example/media","token":"ready"}""");
         });
         BridgeOptions options = new()
         {
@@ -327,7 +328,7 @@ public sealed class MediaTests
         };
         using MaxClient max = new(new HttpClient(maxHandler) { BaseAddress = new Uri("https://max.example/") }, options);
         using TelegramClient telegram = new(new HttpClient(telegramHandler) { BaseAddress = new Uri("https://telegram.example/") }, options);
-        MessageAttachment attachment = new(type, Url: "https://cdn.example/file", FileName: fileName, Token: type == "video" ? "video-token" : null);
+        MessageAttachment attachment = new(type, Url: "https://cdn.example/file", FileName: fileName, Token: (type == "video") ? "video-token" : null);
         Assert.Equal("123", await telegram.SendAttachmentAsync(-1, "[MAX] Борис\nПодпись https://example.com", attachment, max, default));
     }
 
@@ -384,7 +385,7 @@ public sealed class MediaTests
             temporaryPath = Assert.IsType<FileStream>(file.Content).Name;
             Assert.True(File.Exists(temporaryPath));
             Assert.Equal("fresh.jpg", file.FileName);
-            byte[] bytes = new byte[2];
+            var bytes = new byte[2];
             Assert.Equal(2, await file.Content.ReadAsync(bytes));
             Assert.Equal(new byte[] { 5, 6 }, bytes);
         }
@@ -429,7 +430,7 @@ public sealed class MediaTests
             new BridgeOptions { Max = new EndpointOptions { Token = "max-secret" } });
         using MediaFile file = await max.DownloadAsync(attachment, default);
         Assert.Equal("fresh-fwd.jpg", file.FileName);
-        byte[] bytes = new byte[2];
+        var bytes = new byte[2];
         Assert.Equal(2, await file.Content.ReadAsync(bytes));
         Assert.Equal(new byte[] { 7, 8 }, bytes);
     }
@@ -478,7 +479,7 @@ public sealed class MediaTests
     /// <returns>Копия корневого элемента.</returns>
     private static JsonElement Json(string json)
     {
-        using JsonDocument document = JsonDocument.Parse(json);
+        using var document = JsonDocument.Parse(json);
         return document.RootElement.Clone();
     }
 }

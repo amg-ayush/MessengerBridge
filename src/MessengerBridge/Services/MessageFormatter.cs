@@ -45,8 +45,8 @@ public static class MessageFormatter
         }
 
         icon = icon.Trim();
-        string prefix = icon.Length > 0 ? icon + " " : "";
-        string header = $"{prefix}{author} из {(source == Platform.Max ? "МАХ" : "Телеграм")}\n\n";
+        string prefix = (icon.Length > 0) ? icon + " " : "";
+        string header = $"{prefix}{author} из {((source == Platform.Max) ? "МАХ" : "Телеграм")}\n\n";
         bool hasMedia = message.Attachments is { Count: > 0 };
         int limit = hasMedia ? 1000 : MaxLength;
         List<string> parts = [];
@@ -75,8 +75,10 @@ public static class MessageFormatter
     private static int SafeLength(string text, int limit)
     {
         int length = Math.Min(text.Length, limit);
-        if (length < text.Length && length > 0 && char.IsHighSurrogate(text[length - 1]) &&
-            char.IsLowSurrogate(text[length]))
+        if (length < text.Length
+            && length > 0
+            && char.IsHighSurrogate(text[length - 1])
+            && char.IsLowSurrogate(text[length]))
         {
             length--;
         }

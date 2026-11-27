@@ -16,8 +16,10 @@ public static class MediaTransfer
     /// <exception cref="AttachmentException">Ссылка отсутствует или имеет недопустимый формат.</exception>
     public static Uri Address(string? url)
     {
-        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? address) || address.Scheme != "https" ||
-            address.UserInfo.Length != 0 || address.IsLoopback)
+        if (!Uri.TryCreate(url, UriKind.Absolute, out Uri? address)
+            || address.Scheme != "https"
+            || address.UserInfo.Length != 0
+            || address.IsLoopback)
         {
             throw new AttachmentException("API не предоставил допустимую HTTPS-ссылку на вложение.");
         }
@@ -46,7 +48,7 @@ public static class MediaTransfer
             if (response.StatusCode is HttpStatusCode.MovedPermanently or HttpStatusCode.Redirect or
                 HttpStatusCode.SeeOther or HttpStatusCode.TemporaryRedirect or HttpStatusCode.PermanentRedirect)
             {
-                address = Address(response.Headers.Location is { } location ? new Uri(address, location).AbsoluteUri : null);
+                address = Address((response.Headers.Location is { } location) ? new Uri(address, location).AbsoluteUri : null);
                 continue;
             }
 
@@ -60,8 +62,10 @@ public static class MediaTransfer
                 throw new AttachmentException("Вложение превышает предел передачи 50 МиБ.");
             }
 
-            string name = attachment.FileName ?? response.Content.Headers.ContentDisposition?.FileNameStar ??
-                response.Content.Headers.ContentDisposition?.FileName?.Trim('"') ?? Path.GetFileName(address.LocalPath);
+            string name = attachment.FileName
+                ?? response.Content.Headers.ContentDisposition?.FileNameStar
+                ?? response.Content.Headers.ContentDisposition?.FileName?.Trim('"')
+                ?? Path.GetFileName(address.LocalPath);
             name = Path.GetFileName(name.Replace('\\', '/'));
             name = string.Concat(name.Where(c => !char.IsControl(c) && !Path.GetInvalidFileNameChars().Contains(c)));
             if (string.IsNullOrWhiteSpace(name))
@@ -74,8 +78,8 @@ public static class MediaTransfer
                 FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
             try
             {
-                using Stream input = await response.Content.ReadAsStreamAsync(ct);
-                byte[] buffer = new byte[81920];
+                await using Stream input = await response.Content.ReadAsStreamAsync(ct);
+                var buffer = new byte[81920];
                 long total = 0;
                 int read;
                 while ((read = await input.ReadAsync(buffer, ct)) > 0)

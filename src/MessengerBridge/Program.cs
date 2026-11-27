@@ -39,7 +39,7 @@ public static class Program
             options.DatabasePath = Path.GetFullPath(options.DatabasePath, AppContext.BaseDirectory);
             Directory.CreateDirectory(Path.GetDirectoryName(options.DatabasePath)!);
             // Prevent two instances from delivering from the same local outbox.
-            using FileStream instanceLock = new(options.DatabasePath + ".lock", FileMode.OpenOrCreate,
+            await using FileStream instanceLock = new(options.DatabasePath + ".lock", FileMode.OpenOrCreate,
                 FileAccess.ReadWrite, FileShare.None);
 
             builder.Logging.ClearProviders();
@@ -100,7 +100,7 @@ public static class Program
         catch (Exception ex)
         {
             // Do not dump HTTP exception details: these can contain the Telegram token.
-            Console.Error.WriteLine(ex is InvalidOperationException ? ex.Message : SafeError.Describe(ex));
+            Console.Error.WriteLine((ex is InvalidOperationException) ? ex.Message : SafeError.Describe(ex));
             if (ex is IOException)
             {
                 Console.Error.WriteLine("Check the data path and that another bridge instance isn't running.");

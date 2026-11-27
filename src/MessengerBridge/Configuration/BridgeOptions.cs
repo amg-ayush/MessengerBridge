@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using MessengerBridge.Services;
 
 namespace MessengerBridge.Configuration;
@@ -5,7 +6,7 @@ namespace MessengerBridge.Configuration;
 /// <summary>
 /// Настройки двух мессенджеров, локального хранилища и режима работы моста.
 /// </summary>
-public sealed class BridgeOptions
+public sealed partial class BridgeOptions
 {
     /// <summary>
     /// Консервативная пауза по умолчанию между отправками в группу Telegram в миллисекундах.
@@ -36,30 +37,37 @@ public sealed class BridgeOptions
     /// Настройки подключения к Telegram и идентификатор исходной группы.
     /// </summary>
     public EndpointOptions Telegram { get; set; } = new();
+
     /// <summary>
     /// Настройки подключения к MAX и идентификатор исходной группы.
     /// </summary>
     public EndpointOptions Max { get; set; } = new();
+
     /// <summary>
     /// Путь к SQLite; относительный путь разрешается от каталога сборки приложения.
     /// </summary>
     public string DatabasePath { get; set; } = "data/bridge.db";
+
     /// <summary>
     /// Тайм-аут ожидания событий long polling в секундах, от 1 до 60.
     /// </summary>
     public int PollTimeoutSeconds { get; set; } = 30;
+
     /// <summary>
     /// Начальный marker MAX при отсутствии сохранённого курсора; null оставляет выбор API.
     /// </summary>
     public long? InitialMaxMarker { get; set; }
+
     /// <summary>
     /// Устаревшая общая пауза между отправками в миллисекундах; применяется как резерв для направлений без собственной настройки.
     /// </summary>
     public int? SendIntervalMilliseconds { get; set; }
+
     /// <summary>
     /// Срок хранения доставленных записей в outbox в днях; 0 удаляет их при ближайшей очистке, null отключает удаление.
     /// </summary>
     public int? RetentionDays { get; set; } = DefaultRetentionDays;
+
     /// <summary>
     /// Значок в начале заголовка пересылаемых сообщений; пустая строка убирает значок.
     /// </summary>
@@ -150,17 +158,24 @@ public sealed class BridgeOptions
             throw new InvalidOperationException($"Задайте Bridge:{name}:Token через User Secrets или переменные окружения.");
         }
 
-        if (name == "Telegram" && requireToken &&
-            !System.Text.RegularExpressions.Regex.IsMatch(options.Token, @"^\d+:[A-Za-z0-9_-]+$"))
+        if (name == "Telegram"
+            && requireToken
+            && !TelegramTokenRegex().IsMatch(options.Token))
         {
             throw new InvalidOperationException("Bridge:Telegram:Token имеет неверный формат.");
         }
 
-        if (!string.IsNullOrWhiteSpace(options.ProxyUrl) &&
-            (!Uri.TryCreate(options.ProxyUrl, UriKind.Absolute, out Uri? uri) ||
-             uri.Scheme is not ("http" or "https" or "socks5")))
+        if (!string.IsNullOrWhiteSpace(options.ProxyUrl)
+            && (!Uri.TryCreate(options.ProxyUrl, UriKind.Absolute, out Uri? uri)
+                || uri.Scheme is not ("http" or "https" or "socks5")))
         {
             throw new InvalidOperationException($"Bridge:{name}:ProxyUrl должен быть адресом с протоколом http, https или socks5.");
         }
     }
+
+    /// <summary>
+    /// Регулярное выражение для проверки формата токена Telegram Bot API.
+    /// </summary>
+    [GeneratedRegex(@"^\d+:[A-Za-z0-9_-]+$")]
+    private static partial Regex TelegramTokenRegex();
 }

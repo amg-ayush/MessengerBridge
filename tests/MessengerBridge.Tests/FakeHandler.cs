@@ -10,7 +10,7 @@ internal sealed class FakeHandler(Func<HttpRequestMessage, Task<HttpResponseMess
     /// Передаёт запрос тестовому обработчику без обращения к сети.
     /// </summary>
     /// <param name="request">HTTP-запрос клиента мессенджера.</param>
-    /// <param name="ct">Токен отмены; подставной обработчик его не использует.</param>
+    /// <param name="cancellationToken">Токен отмены; подставной обработчик его не использует.</param>
     /// <returns>Задача с ответом тестового обработчика.</returns>
-    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) => send(request);
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => send(request);
 }

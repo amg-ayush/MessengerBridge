@@ -92,8 +92,10 @@ public static class PollTextFormatter
     /// <remarks>Приватная ссылка доступна только пользователям с доступом к исходной супергруппе.</remarks>
     private static string? OriginalLink(JsonElement message)
     {
-        if (message.Number("message_id") is not { } messageId || messageId <= 0 ||
-            !message.TryGetProperty("chat", out JsonElement chat) || chat.ValueKind != JsonValueKind.Object)
+        if (message.Number("message_id") is not { } messageId
+            || messageId <= 0
+            || !message.TryGetProperty("chat", out JsonElement chat)
+            || chat.ValueKind != JsonValueKind.Object)
         {
             return null;
         }
@@ -104,8 +106,9 @@ public static class PollTextFormatter
         }
 
         string? chatId = chat.Number("id")?.ToString(CultureInfo.InvariantCulture);
-        if (chat.Text("type") is "supergroup" or "channel" && chatId is { Length: > 4 } &&
-            chatId.StartsWith("-100", StringComparison.Ordinal))
+        if (chat.Text("type") is "supergroup" or "channel"
+            && chatId is { Length: > 4 }
+            && chatId.StartsWith("-100", StringComparison.Ordinal))
         {
             return $"https://t.me/c/{chatId[4..]}/{messageId.ToString(CultureInfo.InvariantCulture)}";
         }

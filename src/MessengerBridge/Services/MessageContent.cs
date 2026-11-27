@@ -61,14 +61,15 @@ public static class MessageContent
 
         if (message.TryGetProperty("story", out JsonElement story) && story.ValueKind == JsonValueKind.Object)
         {
-            string owner = story.TryGetProperty("chat", out JsonElement storyChat) ? storyChat.ChatName() : "";
-            text += "\n" + (string.IsNullOrWhiteSpace(owner)
+            string owner = (story.TryGetProperty("chat", out JsonElement storyChat)) ? storyChat.ChatName() : "";
+            string storyLabel = (string.IsNullOrWhiteSpace(owner))
                 ? "[Пересланная история Telegram]"
-                : $"[Пересланная история Telegram от {owner}]");
+                : $"[Пересланная история Telegram от {owner}]";
+            text += "\n" + storyLabel;
         }
 
-        if (message.TryGetProperty("reply_markup", out JsonElement keyboard) &&
-            keyboard.TryGetProperty("inline_keyboard", out JsonElement rows))
+        if (message.TryGetProperty("reply_markup", out JsonElement keyboard)
+            && keyboard.TryGetProperty("inline_keyboard", out JsonElement rows))
         {
             text = AddButtons(text, rows);
         }
@@ -165,16 +166,21 @@ public static class MessageContent
         foreach (JsonElement item in Attachments(body))
         {
             string? type = item.Text("type");
-            JsonElement payload = item.TryGetProperty("payload", out JsonElement value) ? value : item;
+            JsonElement payload = (item.TryGetProperty("payload", out JsonElement value)) ? value : item;
             switch (type)
             {
                 case "share":
+                {
                     text = AddLink(text, payload.Text("url"));
                     break;
+                }
                 case "location":
-                    text = AddLocation(text, item.TryGetProperty("latitude", out _) ? item : payload);
+                {
+                    text = AddLocation(text, (item.TryGetProperty("latitude", out _)) ? item : payload);
                     break;
+                }
                 case "contact":
+                {
                     text += $"\nКонтакт: {payload.Text("name")}\n{payload.Text("vcf_info")}";
                     if (payload.TryGetProperty("max_info", out JsonElement user))
                     {
@@ -182,24 +188,33 @@ public static class MessageContent
                     }
 
                     break;
+                }
                 case "inline_keyboard":
+                {
                     if (payload.TryGetProperty("buttons", out JsonElement buttons))
                     {
                         text = AddButtons(text, buttons);
                     }
 
                     break;
+                }
                 case "sticker" when string.IsNullOrWhiteSpace(payload.Text("url")):
+                {
                     text += $"\n[Стикер MAX: {payload.Text("code")}]";
                     break;
+                }
                 case "poll":
+                {
                     text += "\n[Опрос MAX: публичный API не описывает перенос нативного опроса и голосов. Откройте исходный чат MAX для голосования.]";
                     break;
+                }
                 case "image" or "video" or "audio" or "file" or "sticker":
                     break;
                 default:
+                {
                     text += $"\n[Вложение MAX: {type ?? "неизвестный тип"}]";
                     break;
+                }
             }
         }
 
@@ -213,12 +228,12 @@ public static class MessageContent
     public static IReadOnlyList<MessageAttachment> MaxAttachments(JsonElement body, string? messageId = null)
     {
         List<MessageAttachment> result = [];
-        string? resolvedMessageId = !string.IsNullOrWhiteSpace(messageId) ? messageId : body.Text("mid");
+        string? resolvedMessageId = (!string.IsNullOrWhiteSpace(messageId)) ? messageId : body.Text("mid");
         foreach (JsonElement item in Attachments(body))
         {
             string? type = item.Text("type");
-            if (type is not ("image" or "video" or "audio" or "file" or "sticker") ||
-                !item.TryGetProperty("payload", out JsonElement payload))
+            if (type is not ("image" or "video" or "audio" or "file" or "sticker")
+                || !item.TryGetProperty("payload", out JsonElement payload))
             {
                 continue;
             }
@@ -229,7 +244,7 @@ public static class MessageContent
                 continue;
             }
 
-            string kind = type == "sticker" ? "file" : type;
+            string kind = (type == "sticker") ? "file" : type;
             string? fileName = item.Text("filename");
             result.Add(new MessageAttachment(kind, Url: url, FileName: fileName, Size: item.Number("size"),
                 Token: payload.Text("token"), MessageId: resolvedMessageId));
@@ -248,7 +263,7 @@ public static class MessageContent
             string? type = origin.Text("type");
             string name = type switch
             {
-                "user" => origin.TryGetProperty("sender_user", out JsonElement user) ? user.ChatName() : "",
+                "user" => (origin.TryGetProperty("sender_user", out JsonElement user)) ? user.ChatName() : "",
                 "hidden_user" => origin.Text("sender_user_name")?.Trim() ?? "",
                 "chat" => FormatOriginChat(origin, "sender_chat"),
                 "channel" => FormatOriginChat(origin, "chat"),
@@ -260,7 +275,7 @@ public static class MessageContent
         if (message.TryGetProperty("forward_from_chat", out JsonElement fwdChat) && fwdChat.ValueKind == JsonValueKind.Object)
         {
             string chatName = WithSignature(fwdChat.ChatName(), message.Text("forward_signature"));
-            string? chatType = fwdChat.Text("type") == "channel" ? "channel" : "chat";
+            string? chatType = (fwdChat.Text("type") == "channel") ? "channel" : "chat";
             return FormatForwardLabelByKind(chatType, chatName);
         }
 
@@ -274,7 +289,7 @@ public static class MessageContent
             return FormatForwardLabelByKind("hidden_user", hiddenName.Trim());
         }
 
-        return message.Number("forward_date") is not null ? "Пересланное сообщение" : null;
+        return (message.Number("forward_date") is not null) ? "Пересланное сообщение" : null;
     }
 
     /// <summary>Формирует строку источника пересланного сообщения MAX из объекта link.</summary>
@@ -282,13 +297,13 @@ public static class MessageContent
     /// <returns>Заголовок источника пересылки.</returns>
     public static string MaxForwardLabel(JsonElement link)
     {
-        string senderName = link.TryGetProperty("sender", out JsonElement sender) ? sender.ChatName() : "";
+        string senderName = (link.TryGetProperty("sender", out JsonElement sender)) ? sender.ChatName() : "";
         if (string.IsNullOrWhiteSpace(senderName))
         {
             senderName = link.Text("chatName")?.Trim() ?? "";
         }
 
-        return !string.IsNullOrWhiteSpace(senderName) ? $"Переслано от {senderName}" : "Пересланное сообщение";
+        return (!string.IsNullOrWhiteSpace(senderName)) ? $"Переслано от {senderName}" : "Пересланное сообщение";
     }
 
     /// <summary>Объединяет подпись источника пересылки, текст пересланного сообщения и признак наличия медиа.</summary>
@@ -308,7 +323,7 @@ public static class MessageContent
             return originLabel;
         }
 
-        return originLabel == "Пересланное сообщение"
+        return (originLabel == "Пересланное сообщение")
             ? "[Пересланное сообщение без доступного содержимого]"
             : $"{originLabel}:\n[Пересланное сообщение без доступного содержимого]";
     }
@@ -316,7 +331,7 @@ public static class MessageContent
     /// <summary>Форматирует название исходного чата или канала и необязательную подпись автора.</summary>
     private static string FormatOriginChat(JsonElement origin, string chatProperty)
     {
-        string chatName = origin.TryGetProperty(chatProperty, out JsonElement chat) ? chat.ChatName() : "";
+        string chatName = (origin.TryGetProperty(chatProperty, out JsonElement chat)) ? chat.ChatName() : "";
         return WithSignature(chatName, origin.Text("author_signature"));
     }
 
@@ -329,7 +344,7 @@ public static class MessageContent
             return $"{name} ({trimmed})";
         }
 
-        return !string.IsNullOrWhiteSpace(name) ? name : trimmed ?? "";
+        return (!string.IsNullOrWhiteSpace(name)) ? name : trimmed ?? "";
     }
 
     /// <summary>Формирует текст подписи пересылки в зависимости от типа источника Telegram.</summary>
@@ -362,8 +377,11 @@ public static class MessageContent
     /// <param name="body">Содержимое MAX.</param>
     /// <returns>Вложения без изменения исходного JSON.</returns>
     private static JsonElement.ArrayEnumerator Attachments(JsonElement body) =>
-        body.ValueKind == JsonValueKind.Object && body.TryGetProperty("attachments", out JsonElement array) &&
-        array.ValueKind == JsonValueKind.Array ? array.EnumerateArray() : default;
+        (body.ValueKind == JsonValueKind.Object
+            && body.TryGetProperty("attachments", out JsonElement array)
+            && array.ValueKind == JsonValueKind.Array)
+            ? array.EnumerateArray()
+            : default;
 
     /// <summary>Читает размер изображения для выбора наибольшего варианта.</summary>
     /// <param name="item">JSON-объект изображения.</param>
@@ -375,7 +393,7 @@ public static class MessageContent
     /// <param name="text">Исходный текст.</param>
     /// <param name="url">URL либо null.</param>
     /// <returns>Текст с доступным адресом ссылки.</returns>
-    private static string AddLink(string text, string? url) => string.IsNullOrWhiteSpace(url) || text.Contains(url, StringComparison.Ordinal)
+    private static string AddLink(string text, string? url) => (string.IsNullOrWhiteSpace(url) || text.Contains(url, StringComparison.Ordinal))
         ? text : text + "\n" + url;
 
     /// <summary>Дописывает географические координаты и ссылку на карту.</summary>
@@ -384,8 +402,9 @@ public static class MessageContent
     /// <returns>Текст с местоположением.</returns>
     private static string AddLocation(string text, JsonElement location)
     {
-        if (location.ValueKind != JsonValueKind.Object || !location.TryGetProperty("latitude", out JsonElement latitude) ||
-            !location.TryGetProperty("longitude", out JsonElement longitude))
+        if (location.ValueKind != JsonValueKind.Object
+            || !location.TryGetProperty("latitude", out JsonElement latitude)
+            || !location.TryGetProperty("longitude", out JsonElement longitude))
         {
             return text;
         }
