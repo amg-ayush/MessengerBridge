@@ -33,16 +33,8 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="ct">Токен отмены операции.</param>
     /// <returns>Результат вызова Telegram API.</returns>
     /// <exception cref="ApiException">HTTP-ответ или поле ok указывают на ошибку API.</exception>
-    private async Task<JsonElement> CallAsync(string method, object body, CancellationToken ct)
-    {
-        JsonElement root = await ApiTransport.ReadAsync(await http.PostAsJsonAsync(Method(method), body, ct), ct);
-        if (!root.GetProperty("ok").GetBoolean())
-        {
-            throw new ApiException(root.TryGetProperty("error_code", out JsonElement code) ? code.GetInt32() : 500);
-        }
-
-        return root.GetProperty("result");
-    }
+    private async Task<JsonElement> CallAsync(string method, object body, CancellationToken ct) =>
+        await ApiTransport.ReadTelegramAsync(await http.PostAsJsonAsync(Method(method), body, ct), ct);
 
     /// <summary>
     /// Проверяет доступ к группе Telegram, права бота и отсутствие активного Webhook.
@@ -280,11 +272,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         content.Headers.ContentType = MediaTypeHeaderValue.TryParse(file.ContentType, out MediaTypeHeaderValue? mime)
             ? mime : new MediaTypeHeaderValue("application/octet-stream");
         form.Add(content, field, file.FileName);
-        JsonElement root = await ApiTransport.ReadAsync(await http.PostAsync(Method(method), form, ct), ct);
-        if (!root.GetProperty("ok").GetBoolean())
-        {
-            throw new ApiException(root.TryGetProperty("error_code", out JsonElement code) ? code.GetInt32() : 500);
-        }
-        return root.GetProperty("result").GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture);
+        JsonElement result = await ApiTransport.ReadTelegramAsync(await http.PostAsync(Method(method), form, ct), ct);
+        return result.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture);
     }
 }

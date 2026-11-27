@@ -353,6 +353,43 @@ public sealed class BridgeTests : IDisposable
     }
 
     /// <summary>
+    /// Проверяет извлечение retry_after, migrate_to_chat_id и Retry-After при HTTP 200 OK с ok=false в Telegram.
+    /// </summary>
+    /// <returns>Задача выполнения проверки.</returns>
+    [Fact]
+    public async Task TelegramOkFalseWith200ExtractsRetryAfterAndMigration()
+    {
+        int call = 0;
+        using FakeHandler handler = new(_ => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(++call == 1
+                ? """{"ok":false,"error_code":429,"parameters":{"retry_after":42}}"""
+                : """{"ok":false,"error_code":400,"parameters":{"migrate_to_chat_id":-1005369085414}}""")
+        }));
+        using TelegramClient client = new(new HttpClient(handler) { BaseAddress = new Uri("https://example.invalid/") },
+            new BridgeOptions { Telegram = new EndpointOptions { Token = "1:fake", ChatId = -5369085414 } });
+
+        ApiException rateLimit = await Assert.ThrowsAsync<ApiException>(() => client.SendAsync(-5369085414, "test", default));
+        Assert.Equal(429, rateLimit.Status);
+        Assert.True(rateLimit.Transient);
+        Assert.Equal(42, rateLimit.RetryAfterSeconds);
+
+        ApiException migration = await Assert.ThrowsAsync<ApiException>(() => client.PollAsync(null, default));
+        Assert.Equal(400, migration.Status);
+        Assert.False(migration.Transient);
+        Assert.Equal(-1005369085414, migration.MigratedChatId);
+
+        using HttpResponseMessage headerResponse = new(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""{"ok":false}""")
+        };
+        headerResponse.Headers.RetryAfter = new System.Net.Http.Headers.RetryConditionHeaderValue(TimeSpan.FromSeconds(12));
+        ApiException fallback = await Assert.ThrowsAsync<ApiException>(() => ApiTransport.ReadTelegramAsync(headerResponse, default));
+        Assert.Equal(500, fallback.Status);
+        Assert.Equal(12, fallback.RetryAfterSeconds);
+    }
+
+    /// <summary>
     /// Проверяет заголовок авторизации MAX, передачу marker и идентификатор отправленного сообщения.
     /// </summary>
     /// <returns>Задача выполнения проверки.</returns>

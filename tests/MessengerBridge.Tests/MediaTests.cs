@@ -322,6 +322,29 @@ public sealed class MediaTests
         Assert.Equal("123", await telegram.SendAttachmentAsync(-1, "[MAX] Борис\nПодпись https://example.com", attachment, max, default));
     }
 
+    /// <summary>Проверяет извлечение retry_after при HTTP 200 OK с ok=false в SendAttachmentAsync Telegram.</summary>
+    /// <returns>Задача проверки обработки ошибки.</returns>
+    [Fact]
+    public async Task TelegramSendAttachmentOkFalseWith200ExtractsRetryAfter()
+    {
+        using FakeHandler maxHandler = new(_ => Task.FromResult(
+            new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([1, 2]) }));
+        using FakeHandler telegramHandler = new(_ => Task.FromResult(
+            Response("""{"ok":false,"error_code":429,"parameters":{"retry_after":17}}""")));
+        BridgeOptions options = new()
+        {
+            Telegram = new EndpointOptions { Token = "1:fake" },
+            Max = new EndpointOptions { Token = "max-secret" }
+        };
+        using MaxClient max = new(new HttpClient(maxHandler) { BaseAddress = new Uri("https://max.example/") }, options);
+        using TelegramClient telegram = new(new HttpClient(telegramHandler) { BaseAddress = new Uri("https://telegram.example/") }, options);
+        ApiException error = await Assert.ThrowsAsync<ApiException>(() =>
+            telegram.SendAttachmentAsync(-1, "caption", new("image", Url: "https://cdn.example/a.jpg"), max, default));
+        Assert.Equal(429, error.Status);
+        Assert.True(error.Transient);
+        Assert.Equal(17, error.RetryAfterSeconds);
+    }
+
     /// <summary>Проверяет обновление истёкшей ссылки по сообщению MAX, выбор нужного файла и удаление временного файла.</summary>
     /// <returns>Задача проверки загрузки.</returns>
     [Fact]
