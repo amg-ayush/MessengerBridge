@@ -13,6 +13,16 @@ public static class MediaTransfer
     public const long MaxBytes = 50L * 1024 * 1024;
 
     /// <summary>
+    /// Максимально допустимое число HTTPS-перенаправлений при скачивании вложения.
+    /// </summary>
+    private const int _maxRedirects = 5;
+
+    /// <summary>
+    /// Размер буфера потокового копирования файла в байтах.
+    /// </summary>
+    private const int _copyBufferSize = 81920;
+
+    /// <summary>
     /// Проверяет абсолютный HTTPS-адрес без встроенных учётных данных.
     /// </summary>
     /// <param name="url">Ссылка, полученная от API мессенджера.</param>
@@ -48,7 +58,7 @@ public static class MediaTransfer
         }
 
         Uri address = Address(url);
-        for (int redirect = 0; redirect <= 5; redirect++)
+        for (int redirect = 0; redirect <= _maxRedirects; redirect++)
         {
             using HttpResponseMessage response = await http.GetAsync(address, HttpCompletionOption.ResponseHeadersRead, ct);
             if (response.StatusCode is HttpStatusCode.MovedPermanently or HttpStatusCode.Redirect or
@@ -81,11 +91,11 @@ public static class MediaTransfer
 
             string mime = attachment.ContentType ?? response.Content.Headers.ContentType?.MediaType ?? "application/octet-stream";
             FileStream output = new(Path.Combine(Path.GetTempPath(), "bridge-media-" + Guid.NewGuid().ToString("N")),
-                FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, 81920, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
+                FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, _copyBufferSize, FileOptions.Asynchronous | FileOptions.DeleteOnClose);
             try
             {
                 await using Stream input = await response.Content.ReadAsStreamAsync(ct);
-                var buffer = new byte[81920];
+                var buffer = new byte[_copyBufferSize];
                 long total = 0;
                 int read;
                 while ((read = await input.ReadAsync(buffer, ct)) > 0)

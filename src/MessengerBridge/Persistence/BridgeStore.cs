@@ -12,6 +12,16 @@ namespace MessengerBridge.Persistence;
 public sealed class BridgeStore : IDisposable
 {
     /// <summary>
+    /// Максимальное число одновременных операций с SQLite-соединением.
+    /// </summary>
+    private const int _sqliteLockCount = 1;
+
+    /// <summary>
+    /// Время ожидания освобождения блокировки SQLite в секундах.
+    /// </summary>
+    private const int _sqliteDefaultTimeoutSeconds = 10;
+
+    /// <summary>
     /// Единственное соединение с локальной SQLite-базой.
     /// </summary>
     private readonly SqliteConnection _connection;
@@ -19,7 +29,7 @@ public sealed class BridgeStore : IDisposable
     /// <summary>
     /// Синхронизирует доступ параллельных обработчиков к соединению.
     /// </summary>
-    private readonly SemaphoreSlim _gate = new(1);
+    private readonly SemaphoreSlim _gate = new(_sqliteLockCount);
 
     /// <summary>
     /// Значок в начале заголовка сообщений, которые ставятся в очередь.
@@ -40,7 +50,7 @@ public sealed class BridgeStore : IDisposable
         {
             DataSource = fullPath,
             Pooling = false,
-            DefaultTimeout = 10
+            DefaultTimeout = _sqliteDefaultTimeoutSeconds
         };
         _connection = new SqliteConnection(builder.ToString());
         _connection.Open();

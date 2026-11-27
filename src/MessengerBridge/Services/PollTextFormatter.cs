@@ -10,6 +10,11 @@ namespace MessengerBridge.Services;
 public static class PollTextFormatter
 {
     /// <summary>
+    /// Строковый префикс идентификаторов супергрупп и каналов Telegram.
+    /// </summary>
+    private const string _supergroupIdPrefix = "-100";
+
+    /// <summary>
     /// Сохраняет вопрос, варианты, режим и снимок доступных результатов опроса.
     /// </summary>
     /// <param name="message">Сообщение Telegram с полем poll и реквизитами исходного чата.</param>
@@ -113,10 +118,11 @@ public static class PollTextFormatter
 
         string? chatId = chat.Number("id")?.ToString(CultureInfo.InvariantCulture);
         if (chat.Text("type") is "supergroup" or "channel"
-            && chatId is { Length: > 4 }
-            && chatId.StartsWith("-100", StringComparison.Ordinal))
+            && chatId is not null
+            && chatId.Length > _supergroupIdPrefix.Length
+            && chatId.StartsWith(_supergroupIdPrefix, StringComparison.Ordinal))
         {
-            return $"https://t.me/c/{chatId[4..]}/{messageId.ToString(CultureInfo.InvariantCulture)}";
+            return $"https://t.me/c/{chatId[_supergroupIdPrefix.Length..]}/{messageId.ToString(CultureInfo.InvariantCulture)}";
         }
 
         return null;

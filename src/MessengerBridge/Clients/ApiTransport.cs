@@ -10,6 +10,16 @@ namespace MessengerBridge.Clients;
 public static class ApiTransport
 {
     /// <summary>
+    /// Тайм-аут HTTP-запросов к API мессенджеров и проверок подключения в секундах.
+    /// </summary>
+    public const int RequestTimeoutSeconds = 90;
+
+    /// <summary>
+    /// Задержка повтора по умолчанию в секундах при временной неготовности вложения MAX.
+    /// </summary>
+    private const int _attachmentNotReadyRetrySeconds = 3;
+
+    /// <summary>
     /// Создаёт HTTP-клиент с явной настройкой прокси, проверкой TLS и запретом перенаправлений.
     /// </summary>
     /// <param name="options">Параметры подключения; пустой адрес прокси отключает также системный прокси.</param>
@@ -28,7 +38,11 @@ public static class ApiTransport
             handler.Proxy = new WebProxy(options.ProxyUrl);
         }
 
-        return new HttpClient(handler) { BaseAddress = baseAddress, Timeout = TimeSpan.FromSeconds(90) };
+        return new HttpClient(handler)
+        {
+            BaseAddress = baseAddress,
+            Timeout = TimeSpan.FromSeconds(RequestTimeoutSeconds)
+        };
     }
 
     /// <summary>
@@ -67,7 +81,7 @@ public static class ApiTransport
                     && code.ValueKind == JsonValueKind.Number
                     && code.TryGetInt32(out int errorCode))
                     ? errorCode
-                    : 500;
+                    : (int)HttpStatusCode.InternalServerError;
                 throw CreateException(root, status, headerRetryAfter);
             }
 
@@ -106,8 +120,8 @@ public static class ApiTransport
             }
         }
 
-        return new ApiException(attachmentNotReady ? 503 : status,
-            attachmentNotReady ? seconds ?? 3 : seconds, migrate);
+        return new ApiException(attachmentNotReady ? (int)HttpStatusCode.ServiceUnavailable : status,
+            attachmentNotReady ? seconds ?? _attachmentNotReadyRetrySeconds : seconds, migrate);
     }
 
     /// <summary>

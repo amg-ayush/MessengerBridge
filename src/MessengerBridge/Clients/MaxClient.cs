@@ -28,6 +28,11 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     private readonly BridgeOptions _options = options;
 
     /// <summary>
+    /// Максимальное число событий MAX за один запрос long polling.
+    /// </summary>
+    private const int _pollBatchLimit = 100;
+
+    /// <summary>
     /// Приоритетный порядок полей качества видео при разборе ответов MAX.
     /// </summary>
     private static readonly string[] _videoQualityFields = ["mp4_1080", "mp4_720", "mp4_480", "mp4_360", "mp4_240", "mp4_144"];
@@ -82,7 +87,9 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     public async Task<PollBatch> PollAsync(long? cursor, CancellationToken cancellationToken)
     {
         string marker = (cursor is { } value) ? "&marker=" + value.ToString(CultureInfo.InvariantCulture) : "";
-        JsonElement root = await GetAsync($"updates?limit=100&timeout={_options.PollTimeoutSeconds}&types=message_created{marker}", cancellationToken);
+        JsonElement root = await GetAsync(
+            $"updates?limit={_pollBatchLimit}&timeout={_options.PollTimeoutSeconds}&types=message_created{marker}",
+            cancellationToken);
         return ParseUpdates(root, _options.Max.ChatId);
     }
 

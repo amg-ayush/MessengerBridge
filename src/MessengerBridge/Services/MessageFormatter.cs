@@ -22,6 +22,16 @@ public static class MessageFormatter
     public const int MaxIconLength = 32;
 
     /// <summary>
+    /// Максимальная длина отображаемого имени автора в кодовых единицах UTF-16.
+    /// </summary>
+    public const int MaxAuthorLength = 100;
+
+    /// <summary>
+    /// Максимальная длина подписи к медиафайлу в кодовых единицах UTF-16.
+    /// </summary>
+    public const int MaxCaptionLength = 1000;
+
+    /// <summary>
     /// Формирует части сообщения с заголовком автора без разрыва суррогатных пар UTF-16.
     /// </summary>
     /// <param name="source">Платформа, из которой получено сообщение.</param>
@@ -34,9 +44,9 @@ public static class MessageFormatter
     {
         string author = string.Join(" ", message.Author.Split((char[]?)null,
             StringSplitOptions.RemoveEmptyEntries));
-        if (author.Length > 100)
+        if (author.Length > MaxAuthorLength)
         {
-            author = author[..SafeLength(author, 100)];
+            author = author[..SafeLength(author, MaxAuthorLength)];
         }
 
         if (author.Length == 0)
@@ -48,7 +58,7 @@ public static class MessageFormatter
         string prefix = (icon.Length > 0) ? icon + " " : "";
         string header = $"{prefix}{author} из {((source == Platform.Max) ? "МАХ" : "Телеграм")}\n\n";
         bool hasMedia = message.Attachments is { Count: > 0 };
-        int limit = hasMedia ? 1000 : MaxLength;
+        int limit = hasMedia ? MaxCaptionLength : MaxLength;
         List<string> parts = [];
         string remaining = message.Text;
         if (remaining.Length == 0 && hasMedia)

@@ -489,7 +489,7 @@ public sealed class MediaTests
             new("file", Size: MediaTransfer.MaxBytes + 1), default));
         using TelegramClient telegram = new(new HttpClient(handler) { BaseAddress = new Uri("https://telegram.example/") },
             new BridgeOptions { Telegram = new EndpointOptions { Token = "1:fake" } });
-        await Assert.ThrowsAsync<AttachmentException>(() => telegram.DownloadAsync(new("file", FileId: "large", Size: (20L * 1024 * 1024) + 1), default));
+        await Assert.ThrowsAsync<AttachmentException>(() => telegram.DownloadAsync(new("file", FileId: "large", Size: TelegramClient.MaxDownloadBytes + 1), default));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("http://cdn.example/file"));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("https://localhost/file"));
         Assert.Throws<AttachmentException>(() => MediaTransfer.Address("https://secret@cdn.example/file"));

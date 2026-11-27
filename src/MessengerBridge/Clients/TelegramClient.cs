@@ -15,6 +15,31 @@ namespace MessengerBridge.Clients;
 public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMessengerClient, IDisposable
 {
     /// <summary>
+    /// Предел размера скачиваемого файла через облачный Telegram Bot API в байтах.
+    /// </summary>
+    public const long MaxDownloadBytes = 20L * 1024 * 1024;
+
+    /// <summary>
+    /// Максимальное число обновлений Telegram за один запрос long polling.
+    /// </summary>
+    private const int _pollBatchLimit = 100;
+
+    /// <summary>
+    /// Предел размера изображения для отправки методом sendPhoto в байтах.
+    /// </summary>
+    private const long _maxPhotoBytes = 10L * 1024 * 1024;
+
+    /// <summary>
+    /// Идентификатор служебного бота анонимных администраторов группы Telegram.
+    /// </summary>
+    private const long _groupAnonymousBotId = 1087968824;
+
+    /// <summary>
+    /// Идентификатор служебного бота автопересылки сообщений каналов в Telegram.
+    /// </summary>
+    private const long _channelBotId = 136817688;
+
+    /// <summary>
     /// Список типов обновлений Telegram, запрашиваемых при long polling.
     /// </summary>
     private static readonly string[] _allowedUpdates = ["message"];
@@ -68,7 +93,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         JsonElement updates = await CallAsync("getUpdates", new
         {
             offset = cursor,
-            limit = 100,
+            limit = _pollBatchLimit,
             timeout = options.PollTimeoutSeconds,
             allowed_updates = _allowedUpdates
         }, cancellationToken);
@@ -164,7 +189,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <exception cref="AttachmentException">Размер превышает предел скачивания Telegram или файл недоступен.</exception>
     public async Task<MediaFile> DownloadAsync(MessageAttachment attachment, CancellationToken ct)
     {
-        if (attachment.Size > 20L * 1024 * 1024)
+        if (attachment.Size > MaxDownloadBytes)
         {
             throw new AttachmentException("Облачный Telegram Bot API позволяет скачивать файлы размером не более 20 МиБ.");
         }
@@ -201,7 +226,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         using MediaFile file = await source.DownloadAsync(attachment, ct);
         string field = attachment.Type switch
         {
-            "image" when file.Content.Length <= 10L * 1024 * 1024
+            "image" when file.Content.Length <= _maxPhotoBytes
                 && !new[] { ".heic", ".tif", ".tiff", ".bmp" }.Contains(Path.GetExtension(file.FileName).ToLowerInvariant()) => "photo",
             "video" when !new[] { ".webm", ".mkv", ".mov" }.Contains(Path.GetExtension(file.FileName).ToLowerInvariant()) => "video",
             "audio" when file.ContentType.StartsWith("audio/ogg", StringComparison.OrdinalIgnoreCase)
@@ -255,7 +280,7 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     /// <param name="sender">JSON-объект отправителя from.</param>
     /// <returns>true для GroupAnonymousBot и Channel_Bot.</returns>
     private static bool IsTelegramPseudoBot(JsonElement sender) =>
-        sender.Number("id") is 1087968824 or 136817688
+        sender.Number("id") is _groupAnonymousBotId or _channelBotId
             || sender.Text("username") is "GroupAnonymousBot" or "Channel_Bot";
 
     /// <summary>

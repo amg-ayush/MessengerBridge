@@ -34,6 +34,21 @@ public sealed partial class BridgeOptions
     public const int DefaultRetentionDays = 30;
 
     /// <summary>
+    /// Тайм-аут ожидания событий long polling в секундах по умолчанию.
+    /// </summary>
+    public const int DefaultPollTimeoutSeconds = 30;
+
+    /// <summary>
+    /// Минимально допустимый тайм-аут ожидания событий long polling в секундах.
+    /// </summary>
+    public const int MinPollTimeoutSeconds = 1;
+
+    /// <summary>
+    /// Максимально допустимый тайм-аут ожидания событий long polling в секундах.
+    /// </summary>
+    public const int MaxPollTimeoutSeconds = 60;
+
+    /// <summary>
     /// Настройки подключения к Telegram и идентификатор исходной группы.
     /// </summary>
     public EndpointOptions Telegram { get; set; } = new();
@@ -51,7 +66,7 @@ public sealed partial class BridgeOptions
     /// <summary>
     /// Тайм-аут ожидания событий long polling в секундах, от 1 до 60.
     /// </summary>
-    public int PollTimeoutSeconds { get; set; } = 30;
+    public int PollTimeoutSeconds { get; set; } = DefaultPollTimeoutSeconds;
 
     /// <summary>
     /// Начальный marker MAX при отсутствии сохранённого курсора; null оставляет выбор API.
@@ -92,9 +107,10 @@ public sealed partial class BridgeOptions
     /// <exception cref="InvalidOperationException">Настройки содержат недопустимое значение или не содержат обязательного параметра.</exception>
     public void Validate(bool requireTokens)
     {
-        if (PollTimeoutSeconds is < 1 or > 60)
+        if (PollTimeoutSeconds is < MinPollTimeoutSeconds or > MaxPollTimeoutSeconds)
         {
-            throw new InvalidOperationException("Bridge:PollTimeoutSeconds должен быть в диапазоне от 1 до 60.");
+            throw new InvalidOperationException(
+                $"Bridge:PollTimeoutSeconds должен быть в диапазоне от {MinPollTimeoutSeconds} до {MaxPollTimeoutSeconds}.");
         }
 
         if (SendIntervalMilliseconds < 0)

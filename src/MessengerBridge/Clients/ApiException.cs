@@ -1,3 +1,5 @@
+using System.Net;
+
 namespace MessengerBridge.Clients;
 
 // No URL, response body, token or message content is retained in exceptions.
@@ -10,6 +12,11 @@ namespace MessengerBridge.Clients;
 public sealed class ApiException(int status, int? retryAfterSeconds = null, long? migratedChatId = null)
     : Exception($"Ошибка API: {status}")
 {
+    /// <summary>
+    /// Код состояния HTTP 425 Too Early для временной ошибки.
+    /// </summary>
+    private const int _tooEarlyStatusCode = 425;
+
     /// <summary>
     /// Код ошибки API.
     /// </summary>
@@ -28,5 +35,9 @@ public sealed class ApiException(int status, int? retryAfterSeconds = null, long
     /// <summary>
     /// Признак временной ошибки, для которой следует запланировать повторную попытку.
     /// </summary>
-    public bool Transient => Status is 408 or 409 or 425 or 429 or >= 500;
+    public bool Transient => Status is (int)HttpStatusCode.RequestTimeout
+        or (int)HttpStatusCode.Conflict
+        or _tooEarlyStatusCode
+        or (int)HttpStatusCode.TooManyRequests
+        or >= (int)HttpStatusCode.InternalServerError;
 }

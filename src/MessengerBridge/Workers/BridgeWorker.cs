@@ -17,6 +17,31 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
     BridgeOptions options, ILogger<BridgeWorker> logger, IHostApplicationLifetime lifetime) : BackgroundService
 {
     /// <summary>
+    /// Код завершения процесса при неисправимой ошибке конфигурации.
+    /// </summary>
+    private const int _failureExitCode = 1;
+
+    /// <summary>
+    /// Пауза между итерациями опроса обновлений в миллисекундах.
+    /// </summary>
+    private const int _pollDelayMilliseconds = 500;
+
+    /// <summary>
+    /// Пауза ожидания при пустой очереди отправки в миллисекундах.
+    /// </summary>
+    private const int _emptyQueueDelayMilliseconds = 500;
+
+    /// <summary>
+    /// Максимальный шаг ожидания до времени следующей попытки в миллисекундах.
+    /// </summary>
+    private const int _maxRetryWaitSliceMilliseconds = 1000;
+
+    /// <summary>
+    /// Интервал периодической очистки и уплотнения базы данных в часах.
+    /// </summary>
+    private const int _cleanupIntervalHours = 6;
+
+    /// <summary>
     /// Запускает два цикла приёма и два независимых цикла отправки до остановки приложения.
     /// </summary>
     /// <param name="stoppingToken">Токен остановки фонового сервиса.</param>
@@ -38,7 +63,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
         catch (Exception ex)
         {
             logger.LogCritical("Bridge stopped: {Reason}", SafeError.Describe(ex));
-            Environment.ExitCode = 1;
+            Environment.ExitCode = _failureExitCode;
             lifetime.StopApplication();
         }
     }
@@ -52,7 +77,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
     {
         logger.LogCritical("{Platform}: {Reason}. Fix configuration and restart.",
             platform, SafeError.Describe(ex));
-        Environment.ExitCode = 1;
+        Environment.ExitCode = _failureExitCode;
         lifetime.StopApplication();
     }
 
@@ -97,7 +122,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
                     LogQueuedMessages(logger, client.Platform, count);
                 }
                 // Prevent busy polling if the API returns immediately (including filtered bot events).
-                await Task.Delay(TimeSpan.FromMilliseconds(500), ct);
+                await Task.Delay(TimeSpan.FromMilliseconds(_pollDelayMilliseconds), ct);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
@@ -142,14 +167,14 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
                 OutboxItem? item = await store.GetNextAsync(source, ct);
                 if (item is null)
                 {
-                    await Task.Delay(500, ct);
+                    await Task.Delay(_emptyQueueDelayMilliseconds, ct);
                     continue;
                 }
 
                 long wait = item.NextAttemptAt - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
                 if (wait > 0)
                 {
-                    await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(wait, 1000)), ct);
+                    await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(wait, _maxRetryWaitSliceMilliseconds)), ct);
                     continue;
                 }
 
@@ -226,7 +251,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
                     LogDatabaseCompacted(logger, deleted);
                 }
 
-                await Task.Delay(TimeSpan.FromHours(6), ct);
+                await Task.Delay(TimeSpan.FromHours(_cleanupIntervalHours), ct);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested)
             {
@@ -235,7 +260,7 @@ public sealed partial class BridgeWorker(TelegramClient telegram, MaxClient max,
             catch (Exception ex)
             {
                 logger.LogWarning("Database cleanup failed: {Reason}.", SafeError.Describe(ex));
-                await Task.Delay(TimeSpan.FromHours(6), ct);
+                await Task.Delay(TimeSpan.FromHours(_cleanupIntervalHours), ct);
             }
         }
     }

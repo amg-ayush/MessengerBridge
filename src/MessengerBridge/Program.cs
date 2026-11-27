@@ -11,6 +11,21 @@ namespace MessengerBridge;
 public static class Program
 {
     /// <summary>
+    /// Код успешного завершения процесса.
+    /// </summary>
+    private const int _exitSuccess = 0;
+
+    /// <summary>
+    /// Код завершения процесса при ошибке запуска или выполнения.
+    /// </summary>
+    private const int _exitFailure = 1;
+
+    /// <summary>
+    /// Код завершения процесса при неверных аргументах командной строки.
+    /// </summary>
+    private const int _exitUsageError = 2;
+
+    /// <summary>
     /// Выполняет запуск приложения, проверку подключений или обслуживание очереди.
     /// </summary>
     /// <param name="args">Аргументы командной строки: --check, --status, --retry-failed либо пустой список.</param>
@@ -22,7 +37,8 @@ public static class Program
             if (args.Length > 1 || (args.Length == 1 && args[0] is not ("--check" or "--status" or "--retry-failed")))
             {
                 Console.Error.WriteLine("Usage: MessengerBridge [--check | --status | --retry-failed]");
-                return 2;
+
+                return _exitUsageError;
             }
 
             string? mode = args.FirstOrDefault();
@@ -60,12 +76,13 @@ public static class Program
 
             if (mode == "--check")
             {
-                using CancellationTokenSource cts = new(TimeSpan.FromSeconds(90));
+                using CancellationTokenSource cts = new(TimeSpan.FromSeconds(ApiTransport.RequestTimeoutSeconds));
                 await host.Services.GetRequiredService<TelegramClient>().VerifyAsync(cts.Token);
                 Console.WriteLine("Telegram: OK (bot, group, administrator, no Webhook).");
                 await host.Services.GetRequiredService<MaxClient>().VerifyAsync(cts.Token);
                 Console.WriteLine("MAX: OK (TLS, bot, group, administrator, no Webhook).");
-                return 0;
+
+                return _exitSuccess;
             }
 
             BridgeStore store = host.Services.GetRequiredService<BridgeStore>();
@@ -73,7 +90,8 @@ public static class Program
             {
                 int count = await store.RetryFailedAsync(options.Telegram.ChatId, options.Max.ChatId);
                 Console.WriteLine($"Requeued {count} failed message part(s) using current ChatId settings.");
-                return 0;
+
+                return _exitSuccess;
             }
 
             if (mode == "--status")
@@ -89,12 +107,13 @@ public static class Program
                     Console.WriteLine("Queue is empty; no cursors saved yet.");
                 }
 
-                return 0;
+                return _exitSuccess;
             }
 
             Console.WriteLine("MessengerBridge: Telegram <-> MAX. Stop with Ctrl+C.");
             Console.WriteLine($"Database: {options.DatabasePath}");
             await host.RunAsync();
+
             return Environment.ExitCode;
         }
         catch (Exception ex)
@@ -106,7 +125,7 @@ public static class Program
                 Console.Error.WriteLine("Check the data path and that another bridge instance isn't running.");
             }
 
-            return 1;
+            return _exitFailure;
         }
     }
 }
