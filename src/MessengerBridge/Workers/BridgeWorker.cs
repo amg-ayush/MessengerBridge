@@ -127,6 +127,7 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
     /// <remarks>Ошибка записи результата в SQLite после успешной отправки останавливает цикл, чтобы избежать немедленной повторной отправки.</remarks>
     private async Task RelayAsync(Platform source, IMessengerClient destination, CancellationToken ct)
     {
+        int sendIntervalMilliseconds = options.GetSendIntervalMilliseconds(destination.Platform);
         try
         {
             while (!ct.IsCancellationRequested)
@@ -172,13 +173,13 @@ public sealed class BridgeWorker(TelegramClient telegram, MaxClient max, BridgeS
                         source, destination.Platform, item.Id, SafeError.Describe(ex),
                         permanent ? "saved as failed; use --retry-failed after fixing" : "retry scheduled");
                     // Respect rate limits even for messages that fail permanently.
-                    await Task.Delay(options.SendIntervalMilliseconds, ct);
+                    await Task.Delay(sendIntervalMilliseconds, ct);
                     continue;
                 }
                 // A DB failure after a successful send must stop this sender, not trigger immediate resend.
                 await store.MarkSentAsync(item.Id, targetId, ct);
                 logger.LogInformation("{Source} -> {Target}: delivered queue #{Id}.", source, destination.Platform, item.Id);
-                await Task.Delay(options.SendIntervalMilliseconds, ct);
+                await Task.Delay(sendIntervalMilliseconds, ct);
             }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { }

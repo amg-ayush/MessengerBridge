@@ -129,6 +129,8 @@ Bridge__Telegram__ChatId
 Bridge__Max__ChatId
 Bridge__Telegram__ProxyUrl
 Bridge__Max__ProxyUrl
+Bridge__Telegram__SendIntervalMilliseconds
+Bridge__Max__SendIntervalMilliseconds
 Bridge__DatabasePath
 Bridge__HeaderIcon
 ```
@@ -171,9 +173,12 @@ MAX без сохранённого `marker` отдаёт последнее о�
 После исправления причины можно явно вернуть такие записи в очередь.
 Сопоставление исходного и отправленного ID хранится в `outbox.target_message_id`.
 
-Отправка ограничена одной частью примерно в 3,1 секунды на направление. Это
-консервативный режим для групп Telegram; при всплеске сообщений растёт очередь.
-Текст делится на части до 3500 UTF-16 code units, без разрыва surrogate pair.
+Отправка настраивается отдельно по целевым платформам: в Telegram действует
+консервативный предел не менее 3100 мс (`Bridge:Telegram:SendIntervalMilliseconds`,
+по умолчанию `3100`), в MAX — быстрее (`Bridge:Max:SendIntervalMilliseconds`,
+по умолчанию `300`, минимум `100`). Прежний общий параметр `Bridge:SendIntervalMilliseconds`
+сохранён для обратной совместимости как запасное значение. При всплеске сообщений
+растёт очередь. Текст делится на части до 3500 UTF-16 code units, без разрыва surrogate pair.
 Подписи сообщений с медиа делятся на части до 1000 UTF-16 code units, чтобы
 вместе с заголовком укладываться в ограничение Telegram.
 Каждая часть содержит заголовок автора. HTML/Markdown-разметка не включается.

@@ -6,6 +6,7 @@ using MessengerBridge.Configuration;
 using MessengerBridge.Persistence;
 using MessengerBridge.Services;
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Configuration;
 using Xunit;
 
 namespace MessengerBridge.Tests;
@@ -350,6 +351,56 @@ public sealed class BridgeTests : IDisposable
         Assert.Equal("/bot1:fake/sendMessage", requests[1].Path);
         Assert.False(requests[1].Body.TryGetProperty("parse_mode", out _));
         Assert.Equal(-5369085414, requests[1].Body.GetProperty("chat_id").GetInt64());
+    }
+
+    /// <summary>
+    /// Проверяет раздельные интервалы отправки по умолчанию, обратную совместимость и границы проверки настроек.
+    /// </summary>
+    [Fact]
+    public void SendIntervalSupportsPerPlatformDefaultsLegacyFallbackAndValidation()
+    {
+        BridgeOptions defaults = new()
+        {
+            Telegram = new EndpointOptions { ChatId = -1 },
+            Max = new EndpointOptions { ChatId = -2 }
+        };
+        defaults.Validate(requireTokens: false);
+        Assert.Equal(BridgeOptions.DefaultTelegramSendIntervalMilliseconds, defaults.GetSendIntervalMilliseconds(Platform.Telegram));
+        Assert.Equal(BridgeOptions.DefaultMaxSendIntervalMilliseconds, defaults.GetSendIntervalMilliseconds(Platform.Max));
+
+        BridgeOptions legacy = new()
+        {
+            Telegram = new EndpointOptions { ChatId = -1 },
+            Max = new EndpointOptions { ChatId = -2, SendIntervalMilliseconds = 200 },
+            SendIntervalMilliseconds = 4500
+        };
+        legacy.Validate(requireTokens: false);
+        Assert.Equal(4500, legacy.GetSendIntervalMilliseconds(Platform.Telegram));
+        Assert.Equal(200, legacy.GetSendIntervalMilliseconds(Platform.Max));
+
+        BridgeOptions lowTelegram = new()
+        {
+            Telegram = new EndpointOptions { ChatId = -1, SendIntervalMilliseconds = 3099 },
+            Max = new EndpointOptions { ChatId = -2 }
+        };
+        Assert.Throws<InvalidOperationException>(() => lowTelegram.Validate(requireTokens: false));
+
+        BridgeOptions lowMax = new()
+        {
+            Telegram = new EndpointOptions { ChatId = -1 },
+            Max = new EndpointOptions { ChatId = -2, SendIntervalMilliseconds = 99 }
+        };
+        Assert.Throws<InvalidOperationException>(() => lowMax.Validate(requireTokens: false));
+
+        string appsettingsPath = Path.GetFullPath(
+            Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
+        IConfigurationRoot config = new ConfigurationBuilder()
+            .AddJsonFile(appsettingsPath, optional: false)
+            .Build();
+        BridgeOptions bound = config.GetSection("Bridge").Get<BridgeOptions>()!;
+        bound.Validate(requireTokens: false);
+        Assert.Equal(3100, bound.GetSendIntervalMilliseconds(Platform.Telegram));
+        Assert.Equal(300, bound.GetSendIntervalMilliseconds(Platform.Max));
     }
 
     /// <summary>

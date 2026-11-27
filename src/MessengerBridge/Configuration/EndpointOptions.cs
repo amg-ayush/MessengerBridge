@@ -17,4 +17,8 @@ public sealed class EndpointOptions
     /// Адрес HTTP, HTTPS или SOCKS5-прокси; пустое значение включает прямое подключение.
     /// </summary>
     public string ProxyUrl { get; set; } = "";
+    /// <summary>
+    /// Минимальная пауза между отправками сообщений в этот мессенджер в миллисекундах; null использует значение по умолчанию для платформы.
+    /// </summary>
+    public int? SendIntervalMilliseconds { get; set; }
 }

@@ -8,6 +8,26 @@ namespace MessengerBridge.Configuration;
 public sealed class BridgeOptions
 {
     /// <summary>
+    /// Консервативная пауза по умолчанию между отправками в группу Telegram в миллисекундах.
+    /// </summary>
+    public const int DefaultTelegramSendIntervalMilliseconds = 3100;
+
+    /// <summary>
+    /// Минимально допустимая пауза между отправками в группу Telegram в миллисекундах.
+    /// </summary>
+    public const int MinTelegramSendIntervalMilliseconds = 3100;
+
+    /// <summary>
+    /// Пауза по умолчанию между отправками в MAX в миллисекундах.
+    /// </summary>
+    public const int DefaultMaxSendIntervalMilliseconds = 300;
+
+    /// <summary>
+    /// Минимально допустимая пауза между отправками в MAX в миллисекундах.
+    /// </summary>
+    public const int MinMaxSendIntervalMilliseconds = 100;
+
+    /// <summary>
     /// Настройки подключения к Telegram и идентификатор исходной группы.
     /// </summary>
     public EndpointOptions Telegram { get; set; } = new();
@@ -27,15 +47,26 @@ public sealed class BridgeOptions
     /// Начальный marker MAX при отсутствии сохранённого курсора; null оставляет выбор API.
     /// </summary>
     public long? InitialMaxMarker { get; set; }
-    // Conservative group flood limit; each destination has its own sender.
     /// <summary>
-    /// Минимальная пауза между отправками в одном направлении, не менее 3100 миллисекунд.
+    /// Устаревшая общая пауза между отправками в миллисекундах; применяется как резерв для направлений без собственной настройки.
     /// </summary>
-    public int SendIntervalMilliseconds { get; set; } = 3100;
+    public int? SendIntervalMilliseconds { get; set; }
     /// <summary>
     /// Значок в начале заголовка пересылаемых сообщений; пустая строка убирает значок.
     /// </summary>
     public string HeaderIcon { get; set; } = MessageFormatter.DefaultIcon;
+
+    /// <summary>
+    /// Возвращает паузу между отправками для указанного целевого мессенджера с учётом обратной совместимости.
+    /// </summary>
+    /// <param name="destination">Целевой мессенджер отправки.</param>
+    /// <returns>Минимальная пауза между отправками в миллисекундах.</returns>
+    public int GetSendIntervalMilliseconds(Platform destination) => destination switch
+    {
+        Platform.Telegram => Telegram.SendIntervalMilliseconds ?? SendIntervalMilliseconds ?? DefaultTelegramSendIntervalMilliseconds,
+        Platform.Max => Max.SendIntervalMilliseconds ?? SendIntervalMilliseconds ?? DefaultMaxSendIntervalMilliseconds,
+        _ => throw new ArgumentOutOfRangeException(nameof(destination), destination, null)
+    };
 
     /// <summary>
     /// Проверяет допустимость общих настроек и параметров обоих мессенджеров.
@@ -49,9 +80,21 @@ public sealed class BridgeOptions
             throw new InvalidOperationException("Bridge:PollTimeoutSeconds должен быть в диапазоне от 1 до 60.");
         }
 
-        if (SendIntervalMilliseconds < 3100)
+        if (SendIntervalMilliseconds < 0)
         {
-            throw new InvalidOperationException("Bridge:SendIntervalMilliseconds должен быть не меньше 3100.");
+            throw new InvalidOperationException("Bridge:SendIntervalMilliseconds должен быть неотрицательным числом или null.");
+        }
+
+        if (GetSendIntervalMilliseconds(Platform.Telegram) < MinTelegramSendIntervalMilliseconds)
+        {
+            throw new InvalidOperationException(
+                $"Bridge:Telegram:SendIntervalMilliseconds должен быть не меньше {MinTelegramSendIntervalMilliseconds}.");
+        }
+
+        if (GetSendIntervalMilliseconds(Platform.Max) < MinMaxSendIntervalMilliseconds)
+        {
+            throw new InvalidOperationException(
+                $"Bridge:Max:SendIntervalMilliseconds должен быть не меньше {MinMaxSendIntervalMilliseconds}.");
         }
 
         if (string.IsNullOrWhiteSpace(DatabasePath))
