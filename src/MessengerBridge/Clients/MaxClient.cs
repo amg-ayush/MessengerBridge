@@ -117,28 +117,82 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         {
             if (update.Text("update_type") != "message_created" ||
                 !update.TryGetProperty("message", out JsonElement message) ||
-                !message.GetProperty("recipient").TryGetProperty("chat_id", out JsonElement recipientChat) ||
+                message.ValueKind != JsonValueKind.Object ||
+                !message.TryGetProperty("recipient", out JsonElement recipient) ||
+                !recipient.TryGetProperty("chat_id", out JsonElement recipientChat) ||
                 recipientChat.ValueKind != JsonValueKind.Number || !recipientChat.TryGetInt64(out long recipientId) ||
-                recipientId != chatId ||
-                !message.TryGetProperty("sender", out JsonElement sender) || sender.IsBot())
+                recipientId != chatId)
             {
                 continue;
             }
 
-            JsonElement body = message.GetProperty("body");
-            string text = MessageContent.MaxText(body);
-            IReadOnlyList<MessageAttachment> attachments = MessageContent.MaxAttachments(body);
-            string? mid = body.Text("mid");
+            bool hasSender = message.TryGetProperty("sender", out JsonElement sender) &&
+                sender.ValueKind == JsonValueKind.Object;
+            if (hasSender && sender.IsBot())
+            {
+                continue;
+            }
+
+            bool hasBody = message.TryGetProperty("body", out JsonElement body) &&
+                body.ValueKind == JsonValueKind.Object;
+            string? bodyMid = hasBody ? body.Text("mid") : null;
+            string bodyText = hasBody ? MessageContent.MaxText(body) : "";
+            IReadOnlyList<MessageAttachment> bodyAttachments = hasBody
+                ? MessageContent.MaxAttachments(body, bodyMid) : [];
+
+            bool isForward = message.TryGetProperty("link", out JsonElement link) &&
+                link.ValueKind == JsonValueKind.Object &&
+                string.Equals(link.Text("type"), "forward", StringComparison.OrdinalIgnoreCase);
+
+            string text = bodyText;
+            List<MessageAttachment> attachments = [.. bodyAttachments];
+            string? linkedMid = null;
+            if (isForward)
+            {
+                bool hasLinkedMessage = link.TryGetProperty("message", out JsonElement linkedBody) &&
+                    linkedBody.ValueKind == JsonValueKind.Object;
+                linkedMid = (hasLinkedMessage ? linkedBody.Text("mid") : null) ?? link.Text("mid");
+                string forwardedText = hasLinkedMessage ? MessageContent.MaxText(linkedBody) : "";
+                IReadOnlyList<MessageAttachment> forwardedAttachments = hasLinkedMessage
+                    ? MessageContent.MaxAttachments(linkedBody, bodyMid ?? linkedMid) : [];
+                attachments.AddRange(forwardedAttachments);
+                string forwardedBlock = MessageContent.FormatForwardedBlock(
+                    MessageContent.MaxForwardLabel(link), forwardedText, forwardedAttachments.Count > 0);
+                text = string.IsNullOrWhiteSpace(bodyText)
+                    ? forwardedBlock
+                    : $"{bodyText}\n\n{forwardedBlock}";
+            }
+
+            string? mid = !string.IsNullOrWhiteSpace(bodyMid) ? bodyMid : BuildForwardId(message, linkedMid);
             if ((string.IsNullOrWhiteSpace(text) && attachments.Count == 0) || string.IsNullOrWhiteSpace(mid))
             {
                 continue;
             }
 
-            messages.Add(new IncomingMessage(mid, chatId, sender.Author(), text, attachments));
+            string author = hasSender ? sender.Author() : "";
+            messages.Add(new IncomingMessage(mid, chatId, author, text, attachments));
         }
         long? next = root.TryGetProperty("marker", out JsonElement marker) && marker.ValueKind == JsonValueKind.Number
             ? marker.GetInt64() : null;
         return new PollBatch(next, messages);
+    }
+
+    /// <summary>Формирует резервный идентификатор для пересланного сообщения MAX, если body отсутствует.</summary>
+    /// <param name="message">Объект сообщения MAX.</param>
+    /// <param name="linkedMid">Идентификатор исходного сообщения в link, если доступен.</param>
+    /// <returns>Стабильный идентификатор для очереди либо null при отсутствии полей.</returns>
+    private static string? BuildForwardId(JsonElement message, string? linkedMid)
+    {
+        long? timestamp = message.Number("timestamp");
+        if (!string.IsNullOrWhiteSpace(linkedMid) && timestamp is not null)
+        {
+            return $"fwd:{linkedMid}:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
+        }
+        if (timestamp is not null)
+        {
+            return $"fwd:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
+        }
+        return !string.IsNullOrWhiteSpace(linkedMid) ? $"fwd:{linkedMid}" : null;
     }
 
     /// <summary>
@@ -173,8 +227,7 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             JsonElement result = await GetAsync("messages?message_ids=" + Uri.EscapeDataString(messageId), ct);
             if (result.TryGetProperty("messages", out JsonElement messages) && messages.GetArrayLength() > 0)
             {
-                JsonElement body = messages[0].GetProperty("body");
-                MessageAttachment? refreshed = MessageContent.MaxAttachments(body).FirstOrDefault(a =>
+                MessageAttachment? refreshed = ExtractMessageAttachments(messages[0], messageId).FirstOrDefault(a =>
                     attachment.Token is { } token ? a.Token == token : a.Type == attachment.Type && a.FileName == attachment.FileName);
                 url = refreshed?.Url ?? url;
             }
@@ -278,5 +331,25 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         }, ct);
         return root.GetProperty("message").GetProperty("body").GetProperty("mid").GetString()
             ?? throw new JsonException("В ответе API отсутствует идентификатор сообщения.");
+    }
+
+    /// <summary>Собирает вложения из основного тела сообщения и вложенного пересланного сообщения MAX.</summary>
+    /// <param name="message">Объект сообщения MAX.</param>
+    /// <param name="outerMid">Идентификатор внешнего сообщения MAX.</param>
+    /// <returns>Список вложений с привязанным идентификатором для обновления ссылок.</returns>
+    private static IEnumerable<MessageAttachment> ExtractMessageAttachments(JsonElement message, string outerMid)
+    {
+        List<MessageAttachment> items = [];
+        if (message.TryGetProperty("body", out JsonElement body) && body.ValueKind == JsonValueKind.Object)
+        {
+            items.AddRange(MessageContent.MaxAttachments(body, outerMid));
+        }
+        if (message.TryGetProperty("link", out JsonElement link) && link.ValueKind == JsonValueKind.Object &&
+            string.Equals(link.Text("type"), "forward", StringComparison.OrdinalIgnoreCase) &&
+            link.TryGetProperty("message", out JsonElement linkedBody) && linkedBody.ValueKind == JsonValueKind.Object)
+        {
+            items.AddRange(MessageContent.MaxAttachments(linkedBody, outerMid));
+        }
+        return items;
     }
 }

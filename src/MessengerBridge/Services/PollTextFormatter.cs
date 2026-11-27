@@ -28,11 +28,11 @@ public static class PollTextFormatter
             lines.Add(description);
         }
         List<string> modes = [];
-        if (Boolean(poll, "is_anonymous") is { } anonymous)
+        if (poll.Flag("is_anonymous") is { } anonymous)
         {
             modes.Add(anonymous ? "анонимный" : "неанонимный");
         }
-        if (Boolean(poll, "allows_multiple_answers") is { } multiple)
+        if (poll.Flag("allows_multiple_answers") is { } multiple)
         {
             modes.Add(multiple ? "можно выбрать несколько вариантов" : "один вариант ответа");
         }
@@ -40,7 +40,7 @@ public static class PollTextFormatter
         {
             lines.Add("Режим: " + string.Join("; ", modes) + ".");
         }
-        if (Boolean(poll, "is_closed") is { } closed)
+        if (poll.Flag("is_closed") is { } closed)
         {
             lines.Add("Статус на момент пересылки: " + (closed ? "завершён." : "открыт."));
         }
@@ -51,7 +51,7 @@ public static class PollTextFormatter
             foreach (JsonElement option in options.EnumerateArray())
             {
                 string line = (++index).ToString(CultureInfo.InvariantCulture) + ". " + (option.Text("text") ?? "[вариант недоступен]");
-                if (Number(option, "voter_count") is { } votes)
+                if (option.Number("voter_count") is { } votes)
                 {
                     line += " — голосов: " + votes.ToString(CultureInfo.InvariantCulture);
                 }
@@ -62,7 +62,7 @@ public static class PollTextFormatter
         {
             lines.Add("[Варианты ответа недоступны]");
         }
-        if (Number(poll, "total_voter_count") is { } total)
+        if (poll.Number("total_voter_count") is { } total)
         {
             lines.Add("Проголосовало участников: " + total.ToString(CultureInfo.InvariantCulture) + ".");
         }
@@ -81,7 +81,7 @@ public static class PollTextFormatter
     /// <remarks>Приватная ссылка доступна только пользователям с доступом к исходной супергруппе.</remarks>
     private static string? OriginalLink(JsonElement message)
     {
-        if (Number(message, "message_id") is not { } messageId || messageId <= 0 ||
+        if (message.Number("message_id") is not { } messageId || messageId <= 0 ||
             !message.TryGetProperty("chat", out JsonElement chat) || chat.ValueKind != JsonValueKind.Object)
         {
             return null;
@@ -90,7 +90,7 @@ public static class PollTextFormatter
         {
             return $"https://t.me/{Uri.EscapeDataString(username)}/{messageId.ToString(CultureInfo.InvariantCulture)}";
         }
-        string? chatId = Number(chat, "id")?.ToString(CultureInfo.InvariantCulture);
+        string? chatId = chat.Number("id")?.ToString(CultureInfo.InvariantCulture);
         if (chat.Text("type") is "supergroup" or "channel" && chatId is { Length: > 4 } &&
             chatId.StartsWith("-100", StringComparison.Ordinal))
         {
@@ -98,20 +98,4 @@ public static class PollTextFormatter
         }
         return null;
     }
-
-    /// <summary>Читает необязательный флаг без подстановки вымышленных значений.</summary>
-    /// <param name="item">JSON-объект.</param>
-    /// <param name="field">Имя флага.</param>
-    /// <returns>Значение флага либо null.</returns>
-    private static bool? Boolean(JsonElement item, string field) =>
-        item.ValueKind == JsonValueKind.Object && item.TryGetProperty(field, out JsonElement value) &&
-        value.ValueKind is JsonValueKind.True or JsonValueKind.False ? value.GetBoolean() : null;
-
-    /// <summary>Читает необязательный идентификатор или число голосов.</summary>
-    /// <param name="item">JSON-объект.</param>
-    /// <param name="field">Имя поля.</param>
-    /// <returns>Целое число либо null.</returns>
-    private static long? Number(JsonElement item, string field) =>
-        item.ValueKind == JsonValueKind.Object && item.TryGetProperty(field, out JsonElement value) &&
-        value.ValueKind == JsonValueKind.Number && value.TryGetInt64(out long number) ? number : null;
 }

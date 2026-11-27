@@ -121,9 +121,16 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
             {
                 throw new ConfigurationException($"Группа Telegram преобразована в супергруппу: задайте ChatId={migrated.GetInt64()} (см. README).");
             }
-            // Ignore all bots, anonymous admins/channel senders and service messages.
-            if (message.TryGetProperty("sender_chat", out _) ||
-                !message.TryGetProperty("from", out JsonElement sender) || sender.IsBot())
+            bool hasSenderChat = message.TryGetProperty("sender_chat", out JsonElement senderChat) &&
+                senderChat.ValueKind == JsonValueKind.Object;
+            bool hasFrom = message.TryGetProperty("from", out JsonElement sender) &&
+                sender.ValueKind == JsonValueKind.Object;
+            // Ignore regular bots and service messages without a user/chat sender; allow anonymous admins, channels and auto-forwards.
+            if (!hasSenderChat && (!hasFrom || sender.IsBot()))
+            {
+                continue;
+            }
+            if (hasSenderChat && hasFrom && sender.IsBot() && !IsTelegramPseudoBot(sender))
             {
                 continue;
             }
@@ -135,11 +142,55 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
                 continue;
             }
 
+            string author = ResolveAuthor(message, hasSenderChat, senderChat, hasFrom, sender);
             messages.Add(new IncomingMessage(
                 message.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture),
-                chatId, sender.Author(), text, attachments));
+                chatId, author, text, attachments));
         }
         return new PollBatch(next, messages);
+    }
+
+    /// <summary>Проверяет служебные псевдо-боты Telegram, представляющие анонимных администраторов и каналы.</summary>
+    /// <param name="sender">JSON-объект отправителя from.</param>
+    /// <returns>true для GroupAnonymousBot и Channel_Bot.</returns>
+    private static bool IsTelegramPseudoBot(JsonElement sender) =>
+        sender.Number("id") is 1087968824 or 136817688 ||
+        sender.Text("username") is "GroupAnonymousBot" or "Channel_Bot";
+
+    /// <summary>Выбирает отображаемое имя отправителя с учётом каналов, анонимных администраторов и подписи.</summary>
+    /// <param name="message">Объект сообщения Telegram.</param>
+    /// <param name="hasSenderChat">Признак наличия поля sender_chat.</param>
+    /// <param name="senderChat">Объект чата-отправителя.</param>
+    /// <param name="hasFrom">Признак наличия поля from.</param>
+    /// <param name="sender">Объект пользователя from.</param>
+    /// <returns>Имя отправителя или пустая строка.</returns>
+    private static string ResolveAuthor(JsonElement message, bool hasSenderChat, JsonElement senderChat,
+        bool hasFrom, JsonElement sender)
+    {
+        if (!hasSenderChat)
+        {
+            return hasFrom ? sender.Author() : "";
+        }
+        string chatName = senderChat.ChatName();
+        string? signature = message.Text("author_signature")?.Trim();
+        if (!string.IsNullOrWhiteSpace(chatName))
+        {
+            return string.IsNullOrWhiteSpace(signature) ? chatName : $"{chatName} ({signature})";
+        }
+        if (!string.IsNullOrWhiteSpace(signature))
+        {
+            return signature;
+        }
+        if (hasFrom && !sender.IsBot())
+        {
+            string fromName = sender.Author();
+            if (!string.IsNullOrWhiteSpace(fromName))
+            {
+                return fromName;
+            }
+        }
+        return senderChat.Text("type") == "channel" ? "Канал"
+            : hasFrom && IsTelegramPseudoBot(sender) ? "Администратор" : "";
     }
 
     /// <summary>

@@ -25,10 +25,10 @@ public sealed class BridgeTests : IDisposable
     private string Db => Path.Combine(_directory, "test.db");
 
     /// <summary>
-    /// Проверяет фильтрацию событий Telegram с продвижением offset по всем полученным событиям.
+    /// Проверяет фильтрацию обычных ботов и чужих чатов с допуском sender_chat и продвижением offset.
     /// </summary>
     [Fact]
-    public void TelegramFiltersBotsOtherGroupsAndAnonymousSendersButAdvancesOffset()
+    public void TelegramFiltersBotsAndOtherGroupsAllowsSenderChatAndAdvancesOffset()
     {
         JsonElement root = Json("""
             [
@@ -36,15 +36,92 @@ public sealed class BridgeTests : IDisposable
               {"update_id":11,"message":{"message_id":2,"chat":{"id":-5369085414},"from":{"is_bot":true},"text":"echo"}},
               {"update_id":12,"message":{"message_id":3,"chat":{"id":99},"from":{"is_bot":false},"text":"private"}},
               {"update_id":13,"edited_message":{"text":"ignored"}},
-              {"update_id":14,"message":{"message_id":4,"chat":{"id":-5369085414},"sender_chat":{"id":-10099},"from":{"is_bot":false},"text":"anonymous"}},
-              {"update_id":15,"message":{"message_id":5,"chat":{"id":-5369085414},"from":{"is_bot":false},"photo":[{}]}}
+              {"update_id":14,"message":{"message_id":4,"chat":{"id":-5369085414},"sender_chat":{"id":-10099,"title":"Анонимный чат","type":"supergroup"},"from":{"id":1087968824,"is_bot":true,"username":"GroupAnonymousBot"},"author_signature":"Админ","text":"anonymous"}},
+              {"update_id":15,"message":{"message_id":5,"chat":{"id":-5369085414},"sender_chat":{"id":-10077,"title":"Другой бот","type":"channel"},"from":{"id":999999,"is_bot":true},"text":"bot-with-sender-chat"}},
+              {"update_id":16,"message":{"message_id":6,"chat":{"id":-5369085414},"from":{"is_bot":false},"photo":[{}]}}
             ]
             """);
         PollBatch batch = TelegramClient.ParseUpdates(root, -5369085414, null);
-        Assert.Equal(16, batch.NextCursor);
-        IncomingMessage message = Assert.Single(batch.Messages);
-        Assert.Equal("Виски и Пепси", message.Text);
-        Assert.Equal("Amgalan", message.Author);
+        Assert.Equal(17, batch.NextCursor);
+        Assert.Equal(2, batch.Messages.Count);
+        Assert.Equal("Виски и Пепси", batch.Messages[0].Text);
+        Assert.Equal("Amgalan", batch.Messages[0].Author);
+        Assert.Equal("Анонимный чат (Админ)", batch.Messages[1].Author);
+        Assert.Equal("anonymous", batch.Messages[1].Text);
+    }
+
+    /// <summary>
+    /// Проверяет разбор всех типов forward_origin, автопересылок, каналов-отправителей и историй Telegram.
+    /// </summary>
+    [Fact]
+    public void TelegramParsesForwardedMessagesStoriesAndChannelAutoForwards()
+    {
+        JsonElement root = Json("""
+            [
+              {"update_id":1,"message":{"message_id":10,"chat":{"id":-1},"from":{"is_bot":false,"first_name":"Анна"},
+                "forward_origin":{"type":"user","date":1700000000,"sender_user":{"first_name":"Борис","last_name":"Иванов"}},"text":"Текст от пользователя"}},
+              {"update_id":2,"message":{"message_id":11,"chat":{"id":-1},"from":{"is_bot":false,"first_name":"Анна"},
+                "forward_origin":{"type":"hidden_user","date":1700000001,"sender_user_name":"Скрытый автор"},"text":"Скрытый текст"}},
+              {"update_id":3,"message":{"message_id":12,"chat":{"id":-1},"from":{"is_bot":false,"first_name":"Анна"},
+                "forward_origin":{"type":"chat","date":1700000002,"sender_chat":{"id":-200,"title":"Рабочая группа"},"author_signature":"Иван"},"text":"Из чата"}},
+              {"update_id":4,"message":{"message_id":13,"chat":{"id":-1},"sender_chat":{"id":-10055,"title":"Новости","type":"channel"},
+                "from":{"id":777000,"is_bot":false,"first_name":"Telegram"},"is_automatic_forward":true,
+                "forward_origin":{"type":"channel","date":1700000003,"chat":{"id":-10055,"title":"Новости"},"message_id":42,"author_signature":"Редактор"},"text":"Пост канала"}},
+              {"update_id":5,"message":{"message_id":14,"chat":{"id":-1},"sender_chat":{"id":-10088,"title":"Партнёр","type":"channel"},
+                "from":{"id":136817688,"is_bot":true,"username":"Channel_Bot"},"text":"Сообщение от канала"}},
+              {"update_id":6,"message":{"message_id":15,"chat":{"id":-1},"from":{"is_bot":false,"first_name":"Анна"},
+                "story":{"chat":{"id":-300,"title":"Блог"},"id":7}}}
+            ]
+            """);
+        PollBatch batch = TelegramClient.ParseUpdates(root, -1, null);
+        Assert.Equal(7, batch.NextCursor);
+        Assert.Equal(6, batch.Messages.Count);
+        Assert.Equal("Переслано от Борис Иванов:\nТекст от пользователя", batch.Messages[0].Text);
+        Assert.Equal("Переслано от Скрытый автор:\nСкрытый текст", batch.Messages[1].Text);
+        Assert.Equal("Переслано из чата Рабочая группа (Иван):\nИз чата", batch.Messages[2].Text);
+        Assert.Equal("Новости", batch.Messages[3].Author);
+        Assert.Equal("Переслано из канала Новости (Редактор):\nПост канала", batch.Messages[3].Text);
+        Assert.Equal("Партнёр", batch.Messages[4].Author);
+        Assert.Equal("Сообщение от канала", batch.Messages[4].Text);
+        Assert.Equal("[Пересланная история Telegram от Блог]", batch.Messages[5].Text);
+    }
+
+    /// <summary>
+    /// Проверяет разбор пересланных сообщений MAX: без комментария, с комментарием, при null-body, от канала и с reply.
+    /// </summary>
+    [Fact]
+    public void MaxParsesForwardedMessagesWithAndWithoutBodyAndIgnoresReplyContext()
+    {
+        JsonElement root = Json("""
+            {"marker":50,"updates":[
+              {"update_type":"message_created","message":{"recipient":{"chat_id":-2},"sender":{"is_bot":false,"name":"Амгалан"},"timestamp":1000,
+                "link":{"type":"forward","sender":{"is_bot":false,"first_name":"Борис"},"chat_id":-99,"message":{"mid":"mid.orig1","text":"Оригинал без комментария","markup":[{"type":"link","url":"https://example.com/orig"}]}},
+                "body":{"mid":"mid.1","seq":1,"text":"","attachments":[]}}},
+              {"update_type":"message_created","message":{"recipient":{"chat_id":-2},"sender":{"is_bot":false,"name":"Амгалан"},"timestamp":1001,
+                "link":{"type":"forward","sender":{"is_bot":false,"name":"Виктор"},"message":{"mid":"mid.orig2","text":"Вложенный текст"}},
+                "body":{"mid":"mid.2","seq":2,"text":"Мой комментарий"}}},
+              {"update_type":"message_created","message":{"recipient":{"chat_id":-2},"sender":{"is_bot":false,"name":"Амгалан"},"timestamp":1002,
+                "link":{"type":"forward","message":null},
+                "body":null}},
+              {"update_type":"message_created","message":{"recipient":{"chat_id":-2},"timestamp":1003,
+                "link":{"type":"forward","chat_id":-77,"message":{"mid":"mid.orig4","text":"Пост канала"}},
+                "body":{"mid":"mid.4","seq":4}}},
+              {"update_type":"message_created","message":{"recipient":{"chat_id":-2},"sender":{"is_bot":false,"name":"Амгалан"},"timestamp":1004,
+                "link":{"type":"reply","sender":{"is_bot":false,"name":"Кто-то"},"message":{"mid":"mid.prev","text":"Старое сообщение"}},
+                "body":{"mid":"mid.5","seq":5,"text":"Ответ"}}}
+            ]}
+            """);
+        PollBatch batch = MaxClient.ParseUpdates(root, -2);
+        Assert.Equal(50, batch.NextCursor);
+        Assert.Equal(5, batch.Messages.Count);
+        Assert.Equal("mid.1", batch.Messages[0].SourceId);
+        Assert.Equal("Переслано от Борис:\nОригинал без комментария\nhttps://example.com/orig", batch.Messages[0].Text);
+        Assert.Equal("Мой комментарий\n\nПереслано от Виктор:\nВложенный текст", batch.Messages[1].Text);
+        Assert.Equal("fwd:1002", batch.Messages[2].SourceId);
+        Assert.Equal("[Пересланное сообщение без доступного содержимого]", batch.Messages[2].Text);
+        Assert.Equal("", batch.Messages[3].Author);
+        Assert.Equal("Пересланное сообщение:\nПост канала", batch.Messages[3].Text);
+        Assert.Equal("Ответ", batch.Messages[4].Text);
     }
 
     /// <summary>

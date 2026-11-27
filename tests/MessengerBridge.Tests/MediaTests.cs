@@ -358,6 +358,62 @@ public sealed class MediaTests
         Assert.False(File.Exists(temporaryPath));
     }
 
+    /// <summary>Проверяет пересылку медиа из MAX в link.message и обновление ссылки через внешнее сообщение.</summary>
+    /// <returns>Задача проверки пересланного вложения MAX.</returns>
+    [Fact]
+    public async Task MaxForwardedAttachmentIsExtractedAndRefreshesFromLinkMessage()
+    {
+        JsonElement updates = Json("""
+            {"marker":10,"updates":[{"update_type":"message_created","message":{
+              "recipient":{"chat_id":-2},"sender":{"is_bot":false,"name":"Амгалан"},"timestamp":1000,
+              "link":{"type":"forward","sender":{"is_bot":false,"first_name":"Борис"},"message":{
+                "mid":"mid.orig","attachments":[{"type":"image","payload":{"url":"https://expired.example/old.jpg","token":"fwd-img"}}]}},
+              "body":{"mid":"mid.outer","seq":5}}}]}
+            """);
+        PollBatch batch = MaxClient.ParseUpdates(updates, -2);
+        IncomingMessage message = Assert.Single(batch.Messages);
+        Assert.Equal("Переслано от Борис", message.Text);
+        MessageAttachment attachment = Assert.Single(message.Attachments!);
+        Assert.Equal("mid.outer", attachment.MessageId);
+        Assert.Equal("fwd-img", attachment.Token);
+
+        using FakeHandler handler = new(request =>
+        {
+            if (request.RequestUri!.Host == "max.example")
+            {
+                Assert.Equal("/messages?message_ids=mid.outer", request.RequestUri.PathAndQuery);
+                return Task.FromResult(Response("""
+                    {"messages":[{"body":{"mid":"mid.outer"},"link":{"type":"forward","message":{"mid":"mid.orig","attachments":[
+                      {"type":"image","payload":{"url":"https://cdn.example/fresh-fwd.jpg","token":"fwd-img"}}]}}}]}
+                    """));
+            }
+            Assert.Equal("https://cdn.example/fresh-fwd.jpg", request.RequestUri.AbsoluteUri);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([7, 8]) });
+        });
+        using MaxClient max = new(new HttpClient(handler) { BaseAddress = new Uri("https://max.example/") },
+            new BridgeOptions { Max = new EndpointOptions { Token = "max-secret" } });
+        using MediaFile file = await max.DownloadAsync(attachment, default);
+        Assert.Equal("fresh-fwd.jpg", file.FileName);
+        byte[] bytes = new byte[2];
+        Assert.Equal(2, await file.Content.ReadAsync(bytes));
+        Assert.Equal(new byte[] { 7, 8 }, bytes);
+    }
+
+    /// <summary>Проверяет подпись источника пересылки для пересланного фото Telegram без текста.</summary>
+    [Fact]
+    public void TelegramForwardedPhotoWithoutCaptionIncludesForwardOrigin()
+    {
+        JsonElement updates = Json("""
+            [{"update_id":1,"message":{"message_id":20,"chat":{"id":-1},"from":{"is_bot":false,"first_name":"Анна"},
+              "forward_origin":{"type":"channel","date":1700000000,"chat":{"id":-1005,"title":"Канал"}},
+              "photo":[{"file_id":"fwd-photo","width":640,"height":480}]}}]
+            """);
+        PollBatch batch = TelegramClient.ParseUpdates(updates, -1, null);
+        IncomingMessage message = Assert.Single(batch.Messages);
+        Assert.Equal("Переслано из канала Канал", message.Text);
+        Assert.Equal("fwd-photo", Assert.Single(message.Attachments!).FileId);
+    }
+
     /// <summary>Проверяет ограничение размеров до сетевого запроса и запрет небезопасных URL.</summary>
     /// <returns>Задача проверки ограничений.</returns>
     [Fact]

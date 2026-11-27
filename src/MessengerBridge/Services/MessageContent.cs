@@ -7,7 +7,7 @@ namespace MessengerBridge.Services;
 /// <summary>Извлекает медиа, подписи и ссылки без потери нетекстового содержимого.</summary>
 public static class MessageContent
 {
-    /// <summary>Читает подпись, скрытые ссылки и текстовые представления специальных сообщений Telegram.</summary>
+    /// <summary>Читает подпись, скрытые ссылки, источник пересылки и текстовые представления специальных сообщений Telegram.</summary>
     /// <param name="message">Объект сообщения Telegram.</param>
     /// <returns>Текст, пригодный для пересылки без привязки к разметке платформы.</returns>
     public static string TelegramText(JsonElement message)
@@ -45,16 +45,34 @@ public static class MessageContent
         {
             text += "\n" + PollTextFormatter.FormatTelegram(message);
         }
-        if (message.TryGetProperty("dice", out JsonElement dice))
+        if (message.TryGetProperty("dice", out JsonElement dice) && dice.ValueKind == JsonValueKind.Object)
         {
-            text += $"\n{dice.Text("emoji")} {dice.GetProperty("value")}";
+            string? diceEmoji = dice.Text("emoji");
+            long? diceValue = dice.Number("value");
+            if (!string.IsNullOrWhiteSpace(diceEmoji) || diceValue is not null)
+            {
+                text += $"\n{diceEmoji} {diceValue}".TrimEnd();
+            }
+        }
+        if (message.TryGetProperty("story", out JsonElement story) && story.ValueKind == JsonValueKind.Object)
+        {
+            string owner = story.TryGetProperty("chat", out JsonElement storyChat) ? storyChat.ChatName() : "";
+            text += "\n" + (string.IsNullOrWhiteSpace(owner)
+                ? "[Пересланная история Telegram]"
+                : $"[Пересланная история Telegram от {owner}]");
         }
         if (message.TryGetProperty("reply_markup", out JsonElement keyboard) &&
             keyboard.TryGetProperty("inline_keyboard", out JsonElement rows))
         {
             text = AddButtons(text, rows);
         }
-        return text.Trim();
+        string body = text.Trim();
+        if (TelegramForwardLabel(message) is { } forwardLabel)
+        {
+            bool hasAttachments = TelegramAttachments(message).Any(a => !string.IsNullOrWhiteSpace(a.FileId));
+            return FormatForwardedBlock(forwardLabel, body, hasAttachments);
+        }
+        return body;
     }
 
     /// <summary>Выбирает исходный файл Telegram, включая наибольший размер фотографии.</summary>
@@ -112,12 +130,12 @@ public static class MessageContent
 
     /// <summary>Читает текст MAX, скрытые ссылки, контакты, геопозиции и пояснения неподдерживаемых вложений.</summary>
     /// <param name="body">Объект содержимого сообщения MAX.</param>
-    /// <returns>Текст сообщения с доступными внешними ссылками.</returns>
+    /// <returns>Текст сообщения с доступными внешними ссылками; пустая строка, если тело отсутствует.</returns>
     public static string MaxText(JsonElement body)
     {
         if (body.ValueKind != JsonValueKind.Object)
         {
-            return "[Пересланное сообщение без доступного содержимого]";
+            return "";
         }
         string text = body.Text("text") ?? "";
         if (body.TryGetProperty("markup", out JsonElement markup) && markup.ValueKind == JsonValueKind.Array)
@@ -170,10 +188,12 @@ public static class MessageContent
 
     /// <summary>Извлекает все доступные файлы MAX; видео сохраняет токен для получения MP4.</summary>
     /// <param name="body">Содержимое сообщения MAX.</param>
+    /// <param name="messageId">Идентификатор внешнего сообщения MAX для обновления ссылки; null использует mid из body.</param>
     /// <returns>Упорядоченный список медиафайлов.</returns>
-    public static IReadOnlyList<MessageAttachment> MaxAttachments(JsonElement body)
+    public static IReadOnlyList<MessageAttachment> MaxAttachments(JsonElement body, string? messageId = null)
     {
         List<MessageAttachment> result = [];
+        string? resolvedMessageId = !string.IsNullOrWhiteSpace(messageId) ? messageId : body.Text("mid");
         foreach (JsonElement item in Attachments(body))
         {
             string? type = item.Text("type");
@@ -189,10 +209,111 @@ public static class MessageContent
             }
             string kind = type == "sticker" ? "file" : type;
             string? fileName = item.Text("filename");
-            result.Add(new MessageAttachment(kind, Url: url, FileName: fileName, Size: OptionalNumber(item, "size"),
-                Token: payload.Text("token"), MessageId: body.Text("mid")));
+            result.Add(new MessageAttachment(kind, Url: url, FileName: fileName, Size: item.Number("size"),
+                Token: payload.Text("token"), MessageId: resolvedMessageId));
         }
         return result;
+    }
+
+    /// <summary>Формирует строку источника пересланного сообщения Telegram из forward_origin или устаревших полей.</summary>
+    /// <param name="message">Объект сообщения Telegram.</param>
+    /// <returns>Заголовок источника пересылки либо null, если сообщение не пересылалось.</returns>
+    public static string? TelegramForwardLabel(JsonElement message)
+    {
+        if (message.TryGetProperty("forward_origin", out JsonElement origin) && origin.ValueKind == JsonValueKind.Object)
+        {
+            string? type = origin.Text("type");
+            string name = type switch
+            {
+                "user" => origin.TryGetProperty("sender_user", out JsonElement user) ? user.ChatName() : "",
+                "hidden_user" => origin.Text("sender_user_name")?.Trim() ?? "",
+                "chat" => FormatOriginChat(origin, "sender_chat"),
+                "channel" => FormatOriginChat(origin, "chat"),
+                _ => ""
+            };
+            return FormatForwardLabelByKind(type, name);
+        }
+        if (message.TryGetProperty("forward_from_chat", out JsonElement fwdChat) && fwdChat.ValueKind == JsonValueKind.Object)
+        {
+            string chatName = WithSignature(fwdChat.ChatName(), message.Text("forward_signature"));
+            string? chatType = fwdChat.Text("type") == "channel" ? "channel" : "chat";
+            return FormatForwardLabelByKind(chatType, chatName);
+        }
+        if (message.TryGetProperty("forward_from", out JsonElement fwdUser) && fwdUser.ValueKind == JsonValueKind.Object)
+        {
+            return FormatForwardLabelByKind("user", fwdUser.ChatName());
+        }
+        if (message.Text("forward_sender_name") is { Length: > 0 } hiddenName)
+        {
+            return FormatForwardLabelByKind("hidden_user", hiddenName.Trim());
+        }
+        return message.Number("forward_date") is not null ? "Пересланное сообщение" : null;
+    }
+
+    /// <summary>Формирует строку источника пересланного сообщения MAX из объекта link.</summary>
+    /// <param name="link">Объект LinkedMessage с типом forward.</param>
+    /// <returns>Заголовок источника пересылки.</returns>
+    public static string MaxForwardLabel(JsonElement link)
+    {
+        string senderName = link.TryGetProperty("sender", out JsonElement sender) ? sender.ChatName() : "";
+        if (string.IsNullOrWhiteSpace(senderName))
+        {
+            senderName = link.Text("chatName")?.Trim() ?? "";
+        }
+        return !string.IsNullOrWhiteSpace(senderName) ? $"Переслано от {senderName}" : "Пересланное сообщение";
+    }
+
+    /// <summary>Объединяет подпись источника пересылки, текст пересланного сообщения и признак наличия медиа.</summary>
+    /// <param name="originLabel">Строка вида «Переслано от ...» или «Пересланное сообщение».</param>
+    /// <param name="bodyText">Текст пересланного сообщения.</param>
+    /// <param name="hasAttachments">Есть ли у пересланного сообщения вложения.</param>
+    /// <returns>Готовый блок пересланного сообщения.</returns>
+    public static string FormatForwardedBlock(string originLabel, string bodyText, bool hasAttachments)
+    {
+        if (!string.IsNullOrWhiteSpace(bodyText))
+        {
+            return $"{originLabel}:\n{bodyText}";
+        }
+        if (hasAttachments)
+        {
+            return originLabel;
+        }
+        return originLabel == "Пересланное сообщение"
+            ? "[Пересланное сообщение без доступного содержимого]"
+            : $"{originLabel}:\n[Пересланное сообщение без доступного содержимого]";
+    }
+
+    /// <summary>Форматирует название исходного чата или канала и необязательную подпись автора.</summary>
+    private static string FormatOriginChat(JsonElement origin, string chatProperty)
+    {
+        string chatName = origin.TryGetProperty(chatProperty, out JsonElement chat) ? chat.ChatName() : "";
+        return WithSignature(chatName, origin.Text("author_signature"));
+    }
+
+    /// <summary>Добавляет подпись автора к названию чата или канала, если оба присутствуют.</summary>
+    private static string WithSignature(string name, string? signature)
+    {
+        string? trimmed = signature?.Trim();
+        if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(trimmed))
+        {
+            return $"{name} ({trimmed})";
+        }
+        return !string.IsNullOrWhiteSpace(name) ? name : trimmed ?? "";
+    }
+
+    /// <summary>Формирует текст подписи пересылки в зависимости от типа источника Telegram.</summary>
+    private static string FormatForwardLabelByKind(string? type, string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return "Пересланное сообщение";
+        }
+        return type switch
+        {
+            "channel" => $"Переслано из канала {name}",
+            "chat" => $"Переслано из чата {name}",
+            _ => $"Переслано от {name}"
+        };
     }
 
     /// <summary>Создаёт описание файла Telegram с именем, типом и размером.</summary>
@@ -203,7 +324,7 @@ public static class MessageContent
     /// <returns>Описание для последующего вызова getFile.</returns>
     private static MessageAttachment TelegramFile(JsonElement file, string type, string name, string mime) =>
         new(type, FileId: file.Text("file_id"), FileName: file.Text("file_name") ?? name,
-            Size: OptionalNumber(file, "file_size"), ContentType: file.Text("mime_type") ?? mime);
+            Size: file.Number("file_size"), ContentType: file.Text("mime_type") ?? mime);
 
     /// <summary>Возвращает массив вложений либо пустой список.</summary>
     /// <param name="body">Содержимое MAX.</param>
@@ -212,19 +333,11 @@ public static class MessageContent
         body.ValueKind == JsonValueKind.Object && body.TryGetProperty("attachments", out JsonElement array) &&
         array.ValueKind == JsonValueKind.Array ? array.EnumerateArray() : [];
 
-    /// <summary>Читает необязательное целое число.</summary>
-    /// <param name="item">JSON-объект.</param>
-    /// <param name="field">Имя поля.</param>
-    /// <returns>Число либо null.</returns>
-    private static long? OptionalNumber(JsonElement item, string field) =>
-        item.TryGetProperty(field, out JsonElement value) && value.ValueKind == JsonValueKind.Number &&
-        value.TryGetInt64(out long number) ? number : null;
-
     /// <summary>Читает размер изображения для выбора наибольшего варианта.</summary>
     /// <param name="item">JSON-объект изображения.</param>
     /// <param name="field">Ширина или высота.</param>
     /// <returns>Значение поля либо 0.</returns>
-    private static long Number(JsonElement item, string field) => OptionalNumber(item, field) ?? 0;
+    private static long Number(JsonElement item, string field) => item.Number(field) ?? 0;
 
     /// <summary>Дописывает скрытую ссылку, если она ещё не присутствует в тексте.</summary>
     /// <param name="text">Исходный текст.</param>
