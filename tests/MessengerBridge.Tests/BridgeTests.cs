@@ -592,6 +592,44 @@ public sealed class BridgeTests : IDisposable
     }
 
     /// <summary>
+    /// Проверяет, что ответ 404 при проверке группы MAX указывает на настройку группы без данных запроса.
+    /// </summary>
+    /// <returns>Задача выполнения проверки.</returns>
+    [Fact]
+    public async Task MaxVerificationReportsConfiguredGroupWhenChatReturnsNotFound()
+    {
+        const long chatId = -12345;
+        const string token = "fake-max-token";
+        const string responseDetail = "private-response-detail";
+        string chatPath = $"/chats/{chatId}";
+        List<string> requests = [];
+        using FakeHandler handler = new(request =>
+        {
+            string path = request.RequestUri!.AbsolutePath;
+            requests.Add(path);
+            HttpResponseMessage response = path switch
+            {
+                "/me" => new(HttpStatusCode.OK) { Content = new StringContent("{}") },
+                "/subscriptions" => new(HttpStatusCode.OK) { Content = new StringContent("""{"subscriptions":[]}""") },
+                _ => new(HttpStatusCode.NotFound) { Content = new StringContent(responseDetail) }
+            };
+
+            return Task.FromResult(response);
+        });
+        using MaxClient client = new(new HttpClient(handler) { BaseAddress = new Uri("https://example.invalid/") },
+            new BridgeOptions { Max = new EndpointOptions { Token = token, ChatId = chatId } });
+
+        ConfigurationException failure = await Assert.ThrowsAsync<ConfigurationException>(() => client.VerifyAsync(default));
+
+        Assert.Equal(["/me", "/subscriptions", chatPath], requests);
+        Assert.Contains("HTTP 404", failure.Message);
+        Assert.Contains("Bridge:Max:ChatId", failure.Message);
+        Assert.DoesNotContain(token, failure.ToString());
+        Assert.DoesNotContain(responseDetail, failure.ToString());
+        Assert.DoesNotContain(chatPath, failure.ToString());
+    }
+
+    /// <summary>
     /// Проверяет привязку appsettings.json, переопределение интервалов и отключение RetentionDays через конфигурацию.
     /// </summary>
     [Fact]

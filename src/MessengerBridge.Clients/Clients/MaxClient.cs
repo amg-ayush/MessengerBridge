@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -58,7 +59,17 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
             throw new ConfigurationException("В MAX настроены активные подписки Webhook. Удалите их перед запуском опроса событий.");
         }
 
-        JsonElement chat = await GetAsync($"chats/{_options.Max.ChatId}", cancellationToken);
+        JsonElement chat;
+        try
+        {
+            chat = await GetAsync($"chats/{_options.Max.ChatId}", cancellationToken);
+        }
+        catch (ApiException exception) when (exception.Status == (int)HttpStatusCode.NotFound)
+        {
+            throw new ConfigurationException(
+                $"MAX вернул HTTP {exception.Status} при проверке группы. Проверьте Bridge:Max:ChatId и доступ бота к группе.");
+        }
+
         if (chat.Text("type") != "chat")
         {
             throw new ConfigurationException("ChatId MAX должен указывать на групповой чат.");
