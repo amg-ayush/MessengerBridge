@@ -49,7 +49,7 @@ public static class Program
                 ContentRootPath = AppContext.BaseDirectory
             });
             // Load for local dotnet run even if DOTNET_ENVIRONMENT isn't Development.
-            builder.Configuration.AddUserSecrets<BridgeOptions>(optional: true).AddEnvironmentVariables();
+            builder.Configuration.AddUserSecrets(typeof(Program).Assembly, optional: true).AddEnvironmentVariables();
             BridgeOptions options = builder.Configuration.GetSection("Bridge").Get<BridgeOptions>() ?? new BridgeOptions();
             options.Validate(requireTokens: mode is not ("--status" or "--retry-failed"));
             options.DatabasePath = Path.GetFullPath(options.DatabasePath, AppContext.BaseDirectory);

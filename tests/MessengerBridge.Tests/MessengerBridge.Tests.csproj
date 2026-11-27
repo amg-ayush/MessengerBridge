@@ -13,5 +13,6 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <ProjectReference Include="../../src/MessengerBridge/MessengerBridge.csproj" />
+    <ProjectReference Include="../../src/MessengerBridge.Core/MessengerBridge.Core.csproj" />
   </ItemGroup>
 </Project>
