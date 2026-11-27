@@ -6,6 +6,7 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.11" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../MessengerBridge.Clients/MessengerBridge.Clients.csproj" />
     <ProjectReference Include="../MessengerBridge.Core/MessengerBridge.Core.csproj" />
     <ProjectReference Include="../MessengerBridge.Persistence/MessengerBridge.Persistence.csproj" />
   </ItemGroup>
