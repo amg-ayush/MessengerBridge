@@ -25,24 +25,6 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     public Platform Platform => Platform.Telegram;
 
     /// <summary>
-    /// Формирует относительный путь метода Telegram с токеном бота.
-    /// </summary>
-    /// <param name="method">Имя метода Bot API.</param>
-    /// <returns>Путь запроса; содержит секрет и не должен попадать в журнал.</returns>
-    private string Method(string method) => $"/bot{options.Telegram.Token}/{method}";
-
-    /// <summary>
-    /// Вызывает метод Telegram через POST и извлекает поле result.
-    /// </summary>
-    /// <param name="method">Имя метода Bot API.</param>
-    /// <param name="body">Объект для сериализации в JSON-тело запроса.</param>
-    /// <param name="ct">Токен отмены операции.</param>
-    /// <returns>Результат вызова Telegram API.</returns>
-    /// <exception cref="ApiException">HTTP-ответ или поле ok указывают на ошибку API.</exception>
-    private async Task<JsonElement> CallAsync(string method, object body, CancellationToken ct) =>
-        await ApiTransport.ReadTelegramAsync(await http.PostAsJsonAsync(Method(method), body, ct), ct);
-
-    /// <summary>
     /// Проверяет доступ к группе Telegram, права бота и отсутствие активного Webhook.
     /// </summary>
     /// <param name="cancellationToken">Токен отмены операции.</param>
@@ -152,57 +134,6 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
     }
 
     /// <summary>
-    /// Проверяет служебные псевдо-боты Telegram, представляющие анонимных администраторов и каналы.
-    /// </summary>
-    /// <param name="sender">JSON-объект отправителя from.</param>
-    /// <returns>true для GroupAnonymousBot и Channel_Bot.</returns>
-    private static bool IsTelegramPseudoBot(JsonElement sender) =>
-        sender.Number("id") is 1087968824 or 136817688
-            || sender.Text("username") is "GroupAnonymousBot" or "Channel_Bot";
-
-    /// <summary>
-    /// Выбирает отображаемое имя отправителя с учётом каналов, анонимных администраторов и подписи.
-    /// </summary>
-    /// <param name="message">Объект сообщения Telegram.</param>
-    /// <param name="hasSenderChat">Признак наличия поля sender_chat.</param>
-    /// <param name="senderChat">Объект чата-отправителя.</param>
-    /// <param name="hasFrom">Признак наличия поля from.</param>
-    /// <param name="sender">Объект пользователя from.</param>
-    /// <returns>Имя отправителя или пустая строка.</returns>
-    private static string ResolveAuthor(JsonElement message, bool hasSenderChat, JsonElement senderChat,
-        bool hasFrom, JsonElement sender)
-    {
-        if (!hasSenderChat)
-        {
-            return hasFrom ? sender.Author() : "";
-        }
-
-        string chatName = senderChat.ChatName();
-        string? signature = message.Text("author_signature")?.Trim();
-        if (!string.IsNullOrWhiteSpace(chatName))
-        {
-            return (string.IsNullOrWhiteSpace(signature)) ? chatName : $"{chatName} ({signature})";
-        }
-
-        if (!string.IsNullOrWhiteSpace(signature))
-        {
-            return signature;
-        }
-
-        if (hasFrom && !sender.IsBot())
-        {
-            string fromName = sender.Author();
-            if (!string.IsNullOrWhiteSpace(fromName))
-            {
-                return fromName;
-            }
-        }
-
-        return (senderChat.Text("type") == "channel") ? "Канал"
-            : (hasFrom && IsTelegramPseudoBot(sender)) ? "Администратор" : "";
-    }
-
-    /// <summary>
     /// Отправляет обычный текст от имени бота Telegram.
     /// </summary>
     /// <param name="chatId">Идентификатор целевого группового чата.</param>
@@ -298,5 +229,74 @@ public sealed class TelegramClient(HttpClient http, BridgeOptions options) : IMe
         form.Add(content, field, file.FileName);
         JsonElement result = await ApiTransport.ReadTelegramAsync(await http.PostAsync(Method(method), form, ct), ct);
         return result.GetProperty("message_id").GetInt64().ToString(CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>
+    /// Формирует относительный путь метода Telegram с токеном бота.
+    /// </summary>
+    /// <param name="method">Имя метода Bot API.</param>
+    /// <returns>Путь запроса; содержит секрет и не должен попадать в журнал.</returns>
+    private string Method(string method) => $"/bot{options.Telegram.Token}/{method}";
+
+    /// <summary>
+    /// Вызывает метод Telegram через POST и извлекает поле result.
+    /// </summary>
+    /// <param name="method">Имя метода Bot API.</param>
+    /// <param name="body">Объект для сериализации в JSON-тело запроса.</param>
+    /// <param name="ct">Токен отмены операции.</param>
+    /// <returns>Результат вызова Telegram API.</returns>
+    /// <exception cref="ApiException">HTTP-ответ или поле ok указывают на ошибку API.</exception>
+    private async Task<JsonElement> CallAsync(string method, object body, CancellationToken ct) =>
+        await ApiTransport.ReadTelegramAsync(await http.PostAsJsonAsync(Method(method), body, ct), ct);
+
+    /// <summary>
+    /// Проверяет служебные псевдо-боты Telegram, представляющие анонимных администраторов и каналы.
+    /// </summary>
+    /// <param name="sender">JSON-объект отправителя from.</param>
+    /// <returns>true для GroupAnonymousBot и Channel_Bot.</returns>
+    private static bool IsTelegramPseudoBot(JsonElement sender) =>
+        sender.Number("id") is 1087968824 or 136817688
+            || sender.Text("username") is "GroupAnonymousBot" or "Channel_Bot";
+
+    /// <summary>
+    /// Выбирает отображаемое имя отправителя с учётом каналов, анонимных администраторов и подписи.
+    /// </summary>
+    /// <param name="message">Объект сообщения Telegram.</param>
+    /// <param name="hasSenderChat">Признак наличия поля sender_chat.</param>
+    /// <param name="senderChat">Объект чата-отправителя.</param>
+    /// <param name="hasFrom">Признак наличия поля from.</param>
+    /// <param name="sender">Объект пользователя from.</param>
+    /// <returns>Имя отправителя или пустая строка.</returns>
+    private static string ResolveAuthor(JsonElement message, bool hasSenderChat, JsonElement senderChat,
+        bool hasFrom, JsonElement sender)
+    {
+        if (!hasSenderChat)
+        {
+            return hasFrom ? sender.Author() : "";
+        }
+
+        string chatName = senderChat.ChatName();
+        string? signature = message.Text("author_signature")?.Trim();
+        if (!string.IsNullOrWhiteSpace(chatName))
+        {
+            return (string.IsNullOrWhiteSpace(signature)) ? chatName : $"{chatName} ({signature})";
+        }
+
+        if (!string.IsNullOrWhiteSpace(signature))
+        {
+            return signature;
+        }
+
+        if (hasFrom && !sender.IsBot())
+        {
+            string fromName = sender.Author();
+            if (!string.IsNullOrWhiteSpace(fromName))
+            {
+                return fromName;
+            }
+        }
+
+        return (senderChat.Text("type") == "channel") ? "Канал"
+            : (hasFrom && IsTelegramPseudoBot(sender)) ? "Администратор" : "";
     }
 }

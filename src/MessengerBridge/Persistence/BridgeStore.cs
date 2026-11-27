@@ -117,26 +117,6 @@ public sealed class BridgeStore : IDisposable
     }
 
     /// <summary>
-    /// Выполняет синхронную операцию с базой под общей асинхронной блокировкой.
-    /// </summary>
-    /// <typeparam name="T">Тип результата операции.</typeparam>
-    /// <param name="action">Операция, выполняемая после захвата блокировки.</param>
-    /// <param name="ct">Токен отмены ожидания блокировки; не прерывает уже начатый SQL-запрос.</param>
-    /// <returns>Результат переданной операции.</returns>
-    private async Task<T> LockedAsync<T>(Func<T> action, CancellationToken ct)
-    {
-        await _gate.WaitAsync(ct);
-        try
-        {
-            return action();
-        }
-        finally
-        {
-            _gate.Release();
-        }
-    }
-
-    /// <summary>
     /// Читает сохранённый курсор заданной платформы.
     /// </summary>
     /// <param name="source">Платформа, для которой запрашивается курсор.</param>
@@ -533,5 +513,25 @@ public sealed class BridgeStore : IDisposable
     {
         _connection.Dispose();
         _gate.Dispose();
+    }
+
+    /// <summary>
+    /// Выполняет синхронную операцию с базой под общей асинхронной блокировкой.
+    /// </summary>
+    /// <typeparam name="T">Тип результата операции.</typeparam>
+    /// <param name="action">Операция, выполняемая после захвата блокировки.</param>
+    /// <param name="ct">Токен отмены ожидания блокировки; не прерывает уже начатый SQL-запрос.</param>
+    /// <returns>Результат переданной операции.</returns>
+    private async Task<T> LockedAsync<T>(Func<T> action, CancellationToken ct)
+    {
+        await _gate.WaitAsync(ct);
+        try
+        {
+            return action();
+        }
+        finally
+        {
+            _gate.Release();
+        }
     }
 }

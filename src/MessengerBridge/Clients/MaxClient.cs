@@ -38,34 +38,6 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
     public Platform Platform => Platform.Max;
 
     /// <summary>
-    /// Выполняет авторизованный GET-запрос к API MAX.
-    /// </summary>
-    /// <param name="path">Относительный путь с параметрами запроса.</param>
-    /// <param name="ct">Токен отмены операции.</param>
-    /// <returns>Корневой JSON-элемент ответа API.</returns>
-    private Task<JsonElement> GetAsync(string path, CancellationToken ct) => ApiAsync(HttpMethod.Get, path, null, ct);
-
-    /// <summary>
-    /// Вызывает API MAX с авторизацией только для запросов к его базовому адресу.
-    /// </summary>
-    /// <param name="method">Метод HTTP.</param>
-    /// <param name="path">Относительный путь API.</param>
-    /// <param name="body">Тело JSON либо null.</param>
-    /// <param name="ct">Токен отмены.</param>
-    /// <returns>Корневой элемент JSON-ответа.</returns>
-    private async Task<JsonElement> ApiAsync(HttpMethod method, string path, object? body, CancellationToken ct)
-    {
-        using HttpRequestMessage request = new(method, path);
-        request.Headers.Add("Authorization", _options.Max.Token);
-        if (body is not null)
-        {
-            request.Content = JsonContent.Create(body);
-        }
-
-        return await ApiTransport.ReadAsync(await _http.SendAsync(request, ct), ct);
-    }
-
-    /// <summary>
     /// Проверяет доступ к группе MAX, права бота и отсутствие активного Webhook.
     /// </summary>
     /// <param name="cancellationToken">Токен отмены операции.</param>
@@ -187,28 +159,6 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         long? next = (root.TryGetProperty("marker", out JsonElement marker) && marker.ValueKind == JsonValueKind.Number)
             ? marker.GetInt64() : null;
         return new PollBatch(next, messages);
-    }
-
-    /// <summary>
-    /// Формирует резервный идентификатор для пересланного сообщения MAX, если body отсутствует.
-    /// </summary>
-    /// <param name="message">Объект сообщения MAX.</param>
-    /// <param name="linkedMid">Идентификатор исходного сообщения в link, если доступен.</param>
-    /// <returns>Стабильный идентификатор для очереди либо null при отсутствии полей.</returns>
-    private static string? BuildForwardId(JsonElement message, string? linkedMid)
-    {
-        long? timestamp = message.Number("timestamp");
-        if (!string.IsNullOrWhiteSpace(linkedMid) && timestamp is not null)
-        {
-            return $"fwd:{linkedMid}:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
-        }
-
-        if (timestamp is not null)
-        {
-            return $"fwd:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
-        }
-
-        return (!string.IsNullOrWhiteSpace(linkedMid)) ? $"fwd:{linkedMid}" : null;
     }
 
     /// <summary>
@@ -362,6 +312,56 @@ public sealed class MaxClient(HttpClient http, BridgeOptions options) : IMesseng
         }, ct);
         return root.GetProperty("message").GetProperty("body").GetProperty("mid").GetString()
             ?? throw new JsonException("В ответе API отсутствует идентификатор сообщения.");
+    }
+
+    /// <summary>
+    /// Выполняет авторизованный GET-запрос к API MAX.
+    /// </summary>
+    /// <param name="path">Относительный путь с параметрами запроса.</param>
+    /// <param name="ct">Токен отмены операции.</param>
+    /// <returns>Корневой JSON-элемент ответа API.</returns>
+    private Task<JsonElement> GetAsync(string path, CancellationToken ct) => ApiAsync(HttpMethod.Get, path, null, ct);
+
+    /// <summary>
+    /// Вызывает API MAX с авторизацией только для запросов к его базовому адресу.
+    /// </summary>
+    /// <param name="method">Метод HTTP.</param>
+    /// <param name="path">Относительный путь API.</param>
+    /// <param name="body">Тело JSON либо null.</param>
+    /// <param name="ct">Токен отмены.</param>
+    /// <returns>Корневой элемент JSON-ответа.</returns>
+    private async Task<JsonElement> ApiAsync(HttpMethod method, string path, object? body, CancellationToken ct)
+    {
+        using HttpRequestMessage request = new(method, path);
+        request.Headers.Add("Authorization", _options.Max.Token);
+        if (body is not null)
+        {
+            request.Content = JsonContent.Create(body);
+        }
+
+        return await ApiTransport.ReadAsync(await _http.SendAsync(request, ct), ct);
+    }
+
+    /// <summary>
+    /// Формирует резервный идентификатор для пересланного сообщения MAX, если body отсутствует.
+    /// </summary>
+    /// <param name="message">Объект сообщения MAX.</param>
+    /// <param name="linkedMid">Идентификатор исходного сообщения в link, если доступен.</param>
+    /// <returns>Стабильный идентификатор для очереди либо null при отсутствии полей.</returns>
+    private static string? BuildForwardId(JsonElement message, string? linkedMid)
+    {
+        long? timestamp = message.Number("timestamp");
+        if (!string.IsNullOrWhiteSpace(linkedMid) && timestamp is not null)
+        {
+            return $"fwd:{linkedMid}:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
+        }
+
+        if (timestamp is not null)
+        {
+            return $"fwd:{timestamp.Value.ToString(CultureInfo.InvariantCulture)}";
+        }
+
+        return (!string.IsNullOrWhiteSpace(linkedMid)) ? $"fwd:{linkedMid}" : null;
     }
 
     /// <summary>

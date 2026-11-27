@@ -612,17 +612,6 @@ public sealed class BridgeTests : IDisposable
     }
 
     /// <summary>
-    /// Разбирает тестовый JSON и возвращает копию его корневого элемента.
-    /// </summary>
-    /// <param name="text">JSON-строка тестового сценария.</param>
-    /// <returns>Корневой элемент, доступный после освобождения JSON-документа.</returns>
-    private static JsonElement Json(string text)
-    {
-        using var doc = JsonDocument.Parse(text);
-        return doc.RootElement.Clone();
-    }
-
-    /// <summary>
     /// Удаляет временный каталог теста вместе с файлами SQLite, если он был создан.
     /// </summary>
     public void Dispose()
@@ -631,5 +620,16 @@ public sealed class BridgeTests : IDisposable
         {
             Directory.Delete(_directory, true);
         }
+    }
+
+    /// <summary>
+    /// Разбирает тестовый JSON и возвращает копию его корневого элемента.
+    /// </summary>
+    /// <param name="text">JSON-строка тестового сценария.</param>
+    /// <returns>Корневой элемент, доступный после освобождения JSON-документа.</returns>
+    private static JsonElement Json(string text)
+    {
+        using var doc = JsonDocument.Parse(text);
+        return doc.RootElement.Clone();
     }
 }
